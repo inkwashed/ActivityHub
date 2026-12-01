@@ -45,22 +45,20 @@
       if (sauce && !sauce.empty) {
         surface.style.setProperty('--sauce-color', sauce.color);
         surface.style.setProperty('--sauce-highlight', sauce.highlight);
-        // Fixed geometry: reveal by measured SVG-unit length, without pathLength
-        // normalization or reparsing a growing path on every animation frame.
-        const points = [],lengths=[0];let previous;
-        for (let i = 0; i <= 720; i++) {
-          const progress = i / 720;
-          const angle = progress * Math.PI * 7 - Math.PI / 2;
-          const radius = progress * 57;
+        // One connected path grows from the center. No dash pattern or
+        // pathLength interpretation is involved in revealing the sauce.
+        const points=[],coordinates=[],ends=[];let end=0;
+        for(let i=0;i<=720;i++){
+          const progress=i/720,angle=progress*Math.PI*7-Math.PI/2,radius=progress*57;
           const x=Number((50+Math.cos(angle)*radius).toFixed(2)),y=Number((50+Math.sin(angle)*radius).toFixed(2));
-          if(previous)lengths.push(lengths.at(-1)+Math.hypot(x-previous.x,y-previous.y));
-          previous={x,y};points.push(`${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`);
+          const command=`${i?'L':'M'}${x.toFixed(2)} ${y.toFixed(2)}`;
+          end+=command.length+(i?1:0);ends.push(end);points.push(command);coordinates.push({x,y});
         }
-        // Keep the next repeating dash beyond the entire path even when SVG
-        // length arithmetic differs slightly between engines.
-        const path = points.join(' '),length=lengths.at(-1),dashSpan=length+32;
+        // Cache the full geometry once; frames take a prefix and interpolate
+        // only the current tip instead of rebuilding all previous segments.
+        const path=points.join(' ');
         const maskId = `sauce-spread-${window.FoodBuilder.nextMaskId++}`;
-        surface.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><path class="sauce-reveal" d="${path}" stroke-dasharray="${dashSpan} ${dashSpan}" stroke-dashoffset="${dashSpan}" fill="none" stroke="white" stroke-width="0" stroke-linecap="round"/></mask><radialGradient id="${maskId}-color" cx="35%" cy="30%" r="75%"><stop stop-color="${sauce.highlight}"/><stop offset="1" stop-color="${sauce.color}"/></radialGradient><clipPath id="${maskId}-edge"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${maskId}-edge)" mask="url(#${maskId})"><circle cx="50" cy="50" r="50" fill="url(#${maskId}-color)"/><path d="${path}" fill="none" stroke="${sauce.highlight}" stroke-opacity=".3" stroke-width="1.2" stroke-linecap="round"/></g></svg>`;
+        surface.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><path class="sauce-reveal" d="${points[0]}" fill="none" stroke="white" stroke-width="0" stroke-linecap="round"/></mask><radialGradient id="${maskId}-color" cx="35%" cy="30%" r="75%"><stop stop-color="${sauce.highlight}"/><stop offset="1" stop-color="${sauce.color}"/></radialGradient><clipPath id="${maskId}-edge" clipPathUnits="userSpaceOnUse"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${maskId}-edge)" mask="url(#${maskId})"><circle cx="50" cy="50" r="50" fill="url(#${maskId}-color)"/><path d="${path}" fill="none" stroke="${sauce.highlight}" stroke-opacity=".3" stroke-width="1.2" stroke-linecap="round"/></g></svg>`;
         const reveal = surface.querySelector('.sauce-reveal');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let started;
@@ -69,8 +67,13 @@
           const progress = (!animate || reducedMotion.matches) ? 1 : Math.min((now - started) / 1900, 1);
           // Follow the spiral at a steady angular pace; overlap each previous turn.
           const position=progress*(points.length-1),index=Math.floor(position);
-          const visible=lengths[index]+((lengths[index+1]??length)-lengths[index])*(position-index);
-          reveal.setAttribute('stroke-dashoffset',String(Math.max(0,dashSpan-visible)));
+          let visible=path.slice(0,ends[index]);
+          const fraction=position-index;
+          if(fraction>0&&index+1<coordinates.length){
+            const a=coordinates[index],b=coordinates[index+1];
+            visible+=` L${(a.x+(b.x-a.x)*fraction).toFixed(2)} ${(a.y+(b.y-a.y)*fraction).toFixed(2)}`;
+          }
+          reveal.setAttribute('d',visible);
           reveal.setAttribute('stroke-width', String(19 * Math.min(progress / .10, 1)));
           if (progress < 1) this.sauceFrame = requestAnimationFrame(draw);
           else {this.sauceFrame = null;onComplete?.();}
