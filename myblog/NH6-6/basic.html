@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save the Animals · Basic Mode</title>
+<script src="../../shared/theme.js?v=2608f49a27f9"></script>
+<link rel="stylesheet" href="../../shared/tokens.css?v=f79c5313466a">
+<link rel="stylesheet" href="../../shared/controls.css?v=ec0c649698aa">
+<link rel="stylesheet" href="basic.css?v=f9e7ccc6261c">
+<script defer src="animals.js?v=6e1ea8f7841e"></script>
+<script defer src="dictionary.js?v=484c37567c4c"></script>
+<script defer src="basic.js?v=bc173df28008"></script>
+</head>
+<body class="basic-blog">
+<main>
+<header>
+<h1 lang="en">Save the Animals</h1>
+<p data-ja="基本モードでは、動物について読んで、文を入力できます。">Basic Mode lets you read about animals and type your post.</p>
+<p><a class="ah-button" href="index.html" data-ja="通常モードを開く">Try full mode</a></p>
+<nav aria-label="My Blog"><a href="#read" lang="en">Read</a> <a href="#write" lang="en">Write</a></nav>
+</header>
+<section id="read">
+<h2 lang="en">Read</h2>
+<label for="basic-animal" data-ja="動物を選ぶ">Choose an animal</label>
+<select id="basic-animal" lang="en"></select>
+<article id="basic-profile"></article>
+<details>
+<summary data-ja="辞書">Dictionary</summary>
+<label for="basic-search" data-ja="単語を検索">Search words</label>
+<input id="basic-search" type="search" autocomplete="off">
+<div id="basic-words"></div>
+</details>
+</section>
+<section id="write">
+<h2 lang="en">Write</h2>
+<p data-ja="動物について、英語で4つの文を書きましょう。">Write four sentences about an animal.</p>
+<div id="basic-sentences" lang="en">
+<label>Let’s save the … <textarea rows="2" maxlength="320"></textarea></label>
+<label>… live in … <textarea rows="2" maxlength="320"></textarea></label>
+<label>… is a big problem. <textarea rows="2" maxlength="320"></textarea></label>
+<label>We can … <textarea rows="2" maxlength="320"></textarea></label>
+</div>
+<p id="basic-save-status" role="status"></p>
+<details>
+<summary data-ja="文章のプレビュー">Text preview</summary>
+<div id="basic-preview" lang="en"></div>
+</details>
+</section>
+</main>
+</body>
+</html>

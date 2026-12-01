@@ -222,8 +222,6 @@
    if($('blog-save-error')){const node=$('blog-save-error');node.hidden=saved;label(node,saved?'':'This browser could not save your post. Keep this tab open.');}
    else if(!saved)status('This browser could not save your post. Keep this tab open.');}
   const scheduleSave=()=>{clearTimeout(saveTimer);saveTimer=setTimeout(persist,250);};
-  window.addEventListener('pagehide',persist);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();});
   const writingMeasure=document.createElement('canvas').getContext('2d');
   function sizeInput(input){if(config.mode==='guided'){
    const field=config.fields.find(f=>f.id===input.dataset.field);
@@ -519,6 +517,8 @@
    $('blog-sample').onclick=()=>dialog.showModal();
    dialog.querySelector('.dialog-close').onclick=()=>dialog.close();
   }
+  window.addEventListener('pagehide',persist);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();});
   window.AppStartup?.ready();
   return {capture:()=>structuredClone(state)};
  }};

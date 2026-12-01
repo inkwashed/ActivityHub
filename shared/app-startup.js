@@ -1,6 +1,7 @@
 /* Load synchronously before activity dependencies. No storage or network writes. */
 (function () {
  var bootstrapURL=document.currentScript.src;
+ var basicPage=document.currentScript.getAttribute('data-basic-page');
  var recoveryLesson=null;
  if(location.pathname.endsWith('/shared/app-recover.html')){
   var candidate=new URL(location.href).searchParams.get('lesson');
@@ -20,6 +21,7 @@
  window.addEventListener('unhandledrejection',function(){record('A startup operation failed.');});
  function show(){
   if(ready||!document.body)return;
+  if(basicPage){openBasic();return;}
   var existing=document.getElementById('app-startup-error');if(existing)return;
   var ja=((recoveryLesson?navigator.language:document.documentElement.lang)||navigator.language||'').indexOf('ja')===0;
   var box=document.createElement('section');box.id='app-startup-error';box.setAttribute('role','alert');
@@ -64,7 +66,15 @@
   box.appendChild(title);box.appendChild(text);box.appendChild(retry);box.appendChild(fresh);box.appendChild(recoveryStatus);box.appendChild(guidance);box.appendChild(details);document.body.appendChild(box);
  }
  function finish(){if(mounted&&!failures.length&&!missing.length){ready=true;clearTimeout(timer);var box=document.getElementById('app-startup-error');if(box)box.remove();}else show();}
- window.AppStartup={isReady:function(){return ready;},ready:function(){mounted=true;if(document.readyState==='complete')finish();}};
+ var fallingBack=false;
+ function openBasic(){
+  if(fallingBack)return;
+  fallingBack=true;
+  clearTimeout(timer);
+  location.replace(basicPage);
+ }
+ window.AppStartup={isReady:function(){return ready;},isFallingBack:function(){return fallingBack;},ready:function(){mounted=true;if(document.readyState==='complete')finish();}};
+ if(basicPage&&missing.length){openBasic();return;}
  window.addEventListener('load',finish);
  timer=setTimeout(show,30000);
  if(recoveryLesson){show();document.getElementById('app-load-fresh').click();}
