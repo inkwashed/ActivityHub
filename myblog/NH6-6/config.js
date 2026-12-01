@@ -33,7 +33,7 @@ window.AnimalBlogConfig={
  migrateDraft(raw){
   if(Array.isArray(raw?.typedRows)||typeof raw?.fields?.body!=='string')return raw;
   const lines=raw.fields.body.trim().split(/\r?\n/).filter(line=>line.trim());
-  const sentences=lines.flatMap(line=>line.split(/(?<=[.!?])\s+/));
+  const sentences=lines.flatMap(line=>line.replace(/([.!?])\s+/g,'$1\n').split('\n'));
   const rows=[...sentences.slice(0,3),sentences.slice(3).join(' ')];
   return {...raw,showHelp:true,typedRows:rows};
  },
@@ -57,7 +57,7 @@ window.AnimalBlogConfig={
    if(profile[section.id].image)return profile[section.id].image;
    if(section.id==='habitat')return profile.image;
    if(section.id==='problem'){
-    const tag=[].concat(profile.problem.note).find(tag=>Object.hasOwn(this.problemImages,tag));
+    const tag=[].concat(profile.problem.note).find(tag=>Object.prototype.hasOwnProperty.call(this.problemImages,tag));
     return this.problemImages[tag];
    }
   },

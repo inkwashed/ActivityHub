@@ -41,8 +41,8 @@
   if(!window.ActivityAutosave?.write(key,1,ledger))return false;
   window.dispatchEvent(new Event('letseigo:achievementschange'));return true;
  }
- function blogProgress(){const count=Object.keys(read().completed).length;return {count,rank:ranks.filter(rank=>count>=rank.count).at(-1)||null,next:ranks.find(rank=>count<rank.count)||null};}
- function builderProgress(id){const count=read().builders[id]?.count||0;return {count,rank:ranks.filter(rank=>count>=rank.count).at(-1)||null,next:ranks.find(rank=>count<rank.count)||null};}
+ function blogProgress(){const count=Object.keys(read().completed).length;return {count,rank:ranks.filter(rank=>count>=rank.count).pop()||null,next:ranks.find(rank=>count<rank.count)||null};}
+ function builderProgress(id){const count=read().builders[id]?.count||0;return {count,rank:ranks.filter(rank=>count>=rank.count).pop()||null,next:ranks.find(rank=>count<rank.count)||null};}
  function recordBuilder(id,now=Date.now()){
   if(!builderBadges.some(b=>b.id===id)||!Number.isFinite(now)||now<0)return false;
   const ledger=read(),previous=ledger.builders[id];

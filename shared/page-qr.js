@@ -49,7 +49,7 @@
   dialog.append(heading,help);
   try{
    const png=canvasFor(url).toDataURL('image/png'),image=document.createElement('img');image.className='page-qr-image';image.src=png;image.alt=t('QR code for this app');dialog.append(image);
-   const download=document.createElement('a');download.className='ah-button ah-button-secondary';download.href=png;download.download=`letseigo-${path.split('/').filter(Boolean).at(-1)||'home'}-qr.png`;actionLabel(download,'Download','download');actions.append(download);
+   const download=document.createElement('a');download.className='ah-button ah-button-secondary';download.href=png;download.download=`letseigo-${path.split('/').filter(Boolean).pop()||'home'}-qr.png`;actionLabel(download,'Download','download');actions.append(download);
   }catch{status.textContent=t('QR unavailable. You can still copy the link.');}
   const copy=document.createElement('button');copy.type='button';copy.className='ah-button';actionLabel(copy,'Copy','duplicate');
   copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url);status.textContent=t('Link copied.')}catch{link.focus();link.select();status.textContent=t('Select and copy the link above.')}});

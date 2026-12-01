@@ -7,7 +7,7 @@
   raw=config.migrateDraft?.(raw)??raw;
   const fields={};
   for(const field of config.fields) fields[field.id]=typeof raw?.fields?.[field.id]==='string'?(field.multiline?raw.fields[field.id].replace(/\r\n?/g,'\n'):raw.fields[field.id].replace(/[\r\n\t]/g,' ')).slice(0,field.maxLength||80):field.default;
-  if(config.mode==='guided'&&raw?.fields&&!Object.hasOwn(raw,'showHelp')){
+  if(config.mode==='guided'&&raw?.fields&&!Object.prototype.hasOwnProperty.call(raw,'showHelp')){
    // One-time migration: preserve old repeated country answers, then edit independently.
    for(const key of ['country2','country3'])if(raw.fields[key]===undefined)fields[key]=fields.country;
   }
@@ -150,7 +150,7 @@
    const names=field.hintNames.map(normalizePhrase);
    const entries=field.allowList?value.split(/\s*,\s*(?:and\s+)?|\s+and\s+/):[value];
    const known=entries.every(entry=>names.includes(entry));
-   const partial=entries.slice(0,-1).every(entry=>names.includes(entry))&&names.some(name=>name.startsWith(entries.at(-1)));
+   const partial=entries.slice(0,-1).every(entry=>names.includes(entry))&&names.some(name=>name.startsWith(entries[entries.length-1]));
    const ended=/[.!?]/.test(rest);
    const complete=boundary>=0||ended||blurred||(!next&&/\s$/.test(rest)&&!partial);
    if(value&&!known&&complete)warnings.push({start:cursor,end:cursor+candidate.length});
