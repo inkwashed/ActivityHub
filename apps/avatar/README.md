@@ -121,3 +121,9 @@ After changing assets or scripts, refresh their registered consumers with `node 
 ## Header and overflow
 
 This app loads `shared/app-shell.css` last: navigation stays outside the named activity scroll region, while narrow/short screens and long content retain necessary scrolling. Scrollbar appearance comes from shared controls.css. See [the shared contract](../../docs/STYLE-GUIDE.md#app-headers-and-overflow) and run `node tests/check-app-scroll-browser.cjs` for shell changes.
+
+## Basic Mode fallback
+
+`basic.html` opens automatically through the early startup guard when required browser features are missing, initialization fails, or startup stalls. The normal page also offers a manual Basic Mode link. Shared `builder-basic-catalog.js` reads this app's maintained vocabulary/art, while `builder-basic.js/css` provide reduced choices and a fixed-flow preview without dialogs, container sizing, drag/pinch or photo export. Basic drafts use a separate key and never replace full-mode creations or Profile. My Town's direction exercise is phrase practice, not automatic map routing. See docs/WORKFLOW.md → Builder Basic Mode for shared ownership and limitations.
+
+Verification: `node tests/check-builder-basic.cjs` covers catalogue helpers, choices/art, reload/reset, isolated/blocked storage and automatic redirect conditions using DOM fixtures. Real-browser and older physical-device checks remain separate requirements.

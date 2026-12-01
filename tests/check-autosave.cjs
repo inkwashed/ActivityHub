@@ -11,6 +11,7 @@ value={n:3,play:true};docEvents.change();value={n:4,play:false};pending();assert
 value={n:0};events.pagehide();assert.equal(JSON.parse(memory.get('letseigo.app.one')).value.n,0);
 memory.set('letseigo.app.bad','broken JSON');assert.doesNotThrow(()=>context.window.ActivityAutosave.connect('bad',{capture:()=>({}),restore:()=>assert.fail()}));
 memory.set('letseigo.app.future',JSON.stringify({version:99,value:{}}));assert.equal(context.window.ActivityAutosave.read('letseigo.app.future',1),null);
+context.window.AppStartup={isFallingBack:()=>true};value={n:99};events.pagehide();assert.equal(JSON.parse(memory.get('letseigo.app.one')).value.n,0,'fallback pagehide preserves the full draft');delete context.window.AppStartup;
 context.localStorage.setItem=()=>{throw Error('blocked')};assert.doesNotThrow(()=>events.pagehide());
 console.log('PASS: local autosave debounce, reload, reset, pagehide, corrupt/versioned data, and blocked storage.');
 // Exercise restoration against the actual builders/editor using their existing mock fixtures.

@@ -10,7 +10,7 @@
    restoreFailed=true;console.error('[ActivityAutosave] Restore failed; existing saved creation is protected from overwriting.',error);onRestoreError();
   }}
   let timer;
-  const flush=()=>{clearTimeout(timer);try{if(!restoreFailed&&canSave()){const value=capture();if(write(key,version,value))onSave(value);}}catch{}};
+  const flush=()=>{clearTimeout(timer);try{if(!window.AppStartup?.isFallingBack?.()&&!restoreFailed&&canSave()){const value=capture();if(write(key,version,value))onSave(value);}}catch{}};
   const schedule=()=>{clearTimeout(timer);timer=setTimeout(flush,200)};
   sessions.push(flush);
   for(const event of ['click','input','change','pointerup','pointercancel','keyup'])document.addEventListener(event,schedule);

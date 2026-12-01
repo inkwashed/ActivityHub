@@ -4,6 +4,7 @@
   const usableRect=rect=>rect&&[rect.width,rect.height].every(n=>Number.isFinite(n)&&n>0)&&[rect.left??0,rect.top??0].every(Number.isFinite);
   class CreativeBuilder {
     constructor(builder, options = {}) {
+      this.pixelSizing=!window.CSS?.supports?.('width','1cqw');
       this.options=options;this.catalog=options.catalog||builder.config.toppings;
       this.builder = builder; this.active = false; this.items = []; this.sizes=builder.config.creativeSizes; this.nextId = 1; this.selected = null;
       this.freeState = { sauce: null, toppings: Object.fromEntries(builder.config.toppings.map(x => [x.id, 0])) };
@@ -101,6 +102,7 @@
         if(!usableRect(scene)||!usableRect(area))return;
         // Bound the rotated visible artwork to the usable canvas, excluding tools.
         const size=(this.topping(item).creativeSize ?? this.topping(item).size)*item.scale;
+      const pixelSize=this.pixelSizing?size*(this.layer.clientWidth||this.pizza.clientWidth||this.pizza.getBoundingClientRect?.().width||100)/100:44;
         const box=item.artBounds||{x:0,y:0,width:1,height:1};
         const angle=(item.rotate||0)*Math.PI/180;
         const dx=(box.x+box.width/2-.5)*size*(item.flip?-1:1),dy=(box.y+box.height/2-.5)*size;
@@ -165,8 +167,9 @@
       this.trimArtwork(item);
       if(constrain&&this.pizza.closest?.('.builder-art-area, .builder-play-area'))this.constrain(item);
       const size=(this.topping(item).creativeSize ?? this.topping(item).size)*item.scale;
+      const pixelSize=this.pixelSizing?size*(this.layer.clientWidth||this.pizza.clientWidth||this.pizza.getBoundingClientRect?.().width||100)/100:44;
       item.node.setAttribute('aria-label',`${window.FoodBuilder.sizeBand(item.scale,this.sizes)} ${this.topping(item).countSingular||this.topping(item).label}`);
-      item.node.style.cssText=`left:${item.x}%;top:${item.y}%;z-index:${item.stackIndex??this.items.indexOf(item)+1};--food-size:${size};--angle:${item.rotate}deg;--flip:${item.flip?-1:1}`;
+      item.node.style.cssText=`left:${item.x}%;top:${item.y}%;z-index:${item.stackIndex??this.items.indexOf(item)+1};--food-size:${size};--food-px:${pixelSize}px;--angle:${item.rotate}deg;--flip:${item.flip?-1:1}`;
     }
     trimArtwork(item){
       if(item.measuredArt===item.renderedArt)return;

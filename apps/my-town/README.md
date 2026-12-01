@@ -101,3 +101,9 @@ The question uses the shared pronunciation button (“What do you have in your t
 All 81 Town recordings were approved and integrated on November 17, 2026, including corrected restaurant/restaurants. The shared library covers all 97 required clips, inventories, destination questions and complete multi-sentence directions. Empty/incomplete route prompts retain whole-text speech fallback.
 
 Run `node scripts/audio/audit.cjs`, `node tests/check-audio-expansion.cjs`, `node tests/check-my-town-audio.cjs` and existing playback checks. Source/mock checks are separate from audible iPad playback. See assets/audio/README.md for provenance. Local integration only; nothing committed or deployed.
+
+## Basic Mode fallback
+
+`basic.html` opens automatically through the early startup guard when required browser features are missing, initialization fails, or startup stalls. The normal page also offers a manual Basic Mode link. Shared `builder-basic-catalog.js` reads this app's maintained vocabulary/art, while `builder-basic.js/css` provide reduced choices and a fixed-flow preview without dialogs, container sizing, drag/pinch or photo export. Basic drafts use a separate key and never replace full-mode creations or Profile. My Town's direction exercise is phrase practice, not automatic map routing. See docs/WORKFLOW.md → Builder Basic Mode for shared ownership and limitations.
+
+Verification: `node tests/check-builder-basic.cjs` covers catalogue helpers, choices/art, reload/reset, isolated/blocked storage and automatic redirect conditions using DOM fixtures. Real-browser and older physical-device checks remain separate requirements.

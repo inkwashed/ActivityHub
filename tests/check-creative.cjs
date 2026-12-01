@@ -136,4 +136,12 @@ for(const language of ['en','ja']){
 }
 context.window.ActivityHubI18n.setLanguage('en');
 console.log('PASS: PLAY button pressed state follows selection, clearing, duplication and deletion without changing labels.');
+
+{
+ const piece=free.items[0],size=(free.topping(piece).creativeSize??free.topping(piece).size)*piece.scale;
+ free.pixelSizing=true;free.layer.clientWidth=320;free.paint(piece,false);assert.ok(piece.node.style.cssText.includes('--food-px:'+size*3.2+'px'));
+ free.layer.clientWidth=640;free.paint(piece,false);assert.ok(piece.node.style.cssText.includes('--food-px:'+size*6.4+'px'));
+ free.pixelSizing=false;free.paint(piece,false);assert.ok(piece.node.style.cssText.includes('--food-px:44px'));free.layer.clientWidth=undefined;
+ console.log('PASS: fallback artwork pixel size follows untransformed layer width and resize; native container sizing remains separate.');
+}
 `,{require,console});

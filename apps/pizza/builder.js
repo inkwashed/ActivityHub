@@ -52,13 +52,15 @@
           const progress = i / 720;
           const angle = progress * Math.PI * 7 - Math.PI / 2;
           const radius = progress * 57;
-          const x=50+Math.cos(angle)*radius,y=50+Math.sin(angle)*radius;
+          const x=Number((50+Math.cos(angle)*radius).toFixed(2)),y=Number((50+Math.sin(angle)*radius).toFixed(2));
           if(previous)lengths.push(lengths.at(-1)+Math.hypot(x-previous.x,y-previous.y));
           previous={x,y};points.push(`${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`);
         }
-        const path = points.join(' '),length=lengths.at(-1);
+        // Keep the next repeating dash beyond the entire path even when SVG
+        // length arithmetic differs slightly between engines.
+        const path = points.join(' '),length=lengths.at(-1),dashSpan=length+32;
         const maskId = `sauce-spread-${window.FoodBuilder.nextMaskId++}`;
-        surface.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><path class="sauce-reveal" d="${path}" stroke-dasharray="${length} ${length}" stroke-dashoffset="${length}" fill="none" stroke="white" stroke-width="0" stroke-linecap="round"/></mask><radialGradient id="${maskId}-color" cx="35%" cy="30%" r="75%"><stop stop-color="${sauce.highlight}"/><stop offset="1" stop-color="${sauce.color}"/></radialGradient><clipPath id="${maskId}-edge"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${maskId}-edge)" mask="url(#${maskId})"><circle cx="50" cy="50" r="50" fill="url(#${maskId}-color)"/><path d="${path}" fill="none" stroke="${sauce.highlight}" stroke-opacity=".3" stroke-width="1.2" stroke-linecap="round"/></g></svg>`;
+        surface.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="${maskId}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><path class="sauce-reveal" d="${path}" stroke-dasharray="${dashSpan} ${dashSpan}" stroke-dashoffset="${dashSpan}" fill="none" stroke="white" stroke-width="0" stroke-linecap="round"/></mask><radialGradient id="${maskId}-color" cx="35%" cy="30%" r="75%"><stop stop-color="${sauce.highlight}"/><stop offset="1" stop-color="${sauce.color}"/></radialGradient><clipPath id="${maskId}-edge"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${maskId}-edge)" mask="url(#${maskId})"><circle cx="50" cy="50" r="50" fill="url(#${maskId}-color)"/><path d="${path}" fill="none" stroke="${sauce.highlight}" stroke-opacity=".3" stroke-width="1.2" stroke-linecap="round"/></g></svg>`;
         const reveal = surface.querySelector('.sauce-reveal');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let started;
@@ -68,7 +70,7 @@
           // Follow the spiral at a steady angular pace; overlap each previous turn.
           const position=progress*(points.length-1),index=Math.floor(position);
           const visible=lengths[index]+((lengths[index+1]??length)-lengths[index])*(position-index);
-          reveal.setAttribute('stroke-dashoffset',String(Math.max(0,length-visible)));
+          reveal.setAttribute('stroke-dashoffset',String(Math.max(0,dashSpan-visible)));
           reveal.setAttribute('stroke-width', String(19 * Math.min(progress / .10, 1)));
           if (progress < 1) this.sauceFrame = requestAnimationFrame(draw);
           else {this.sauceFrame = null;onComplete?.();}

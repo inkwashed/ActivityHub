@@ -82,3 +82,9 @@ This app now uses the shared one-step layer arrows instead of TOP, with the comm
 Cross is an X-shaped cut-out (railroad-crossing style); club and spade use original card-suit silhouettes. Each supports both modes, recoloring, duplication and exports. New defaults are red/green/black respectively; existing shape and letter defaults remain unchanged. The plural of cross is crosses.
 
 Audio expansion approved and integrated November 17, 2026: all 69 additional clips, including the final normal-speed R, are in the shared library. All 124 required clips are available. Plural letter names use dedicated recordings; singular letter A resolves separately from article a. See assets/audio/README.md for provenance and checks. Local integration only; nothing committed or deployed.
+
+## Basic Mode fallback
+
+`basic.html` opens automatically through the early startup guard when required browser features are missing, initialization fails, or startup stalls. The normal page also offers a manual Basic Mode link. Shared `builder-basic-catalog.js` reads this app's maintained vocabulary/art, while `builder-basic.js/css` provide reduced choices and a fixed-flow preview without dialogs, container sizing, drag/pinch or photo export. Basic drafts use a separate key and never replace full-mode creations or Profile. My Town's direction exercise is phrase practice, not automatic map routing. See docs/WORKFLOW.md → Builder Basic Mode for shared ownership and limitations.
+
+Verification: `node tests/check-builder-basic.cjs` covers catalogue helpers, choices/art, reload/reset, isolated/blocked storage and automatic redirect conditions using DOM fixtures. Real-browser and older physical-device checks remain separate requirements.

@@ -38,11 +38,18 @@ for(const item of app.config.toppings){
 for(const sauce of app.config.sauces){app.setSauce(sauce.id);assert.equal(app.state.sauce,sauce.id);assert.equal(elements['#sauce-options'].children.filter(x=>x.attrs['aria-pressed']==='true').length,1)}
 app.setSauce('tomato');assert.equal(elements['#sauce'].hidden,false);assert(elements['#sauce'].html.includes('sauce-reveal'));
 const surface=elements['#sauce'];
+const revealPath=surface.html.match(/class="sauce-reveal" d="([^"]+)"/)[1];
+const pointsForCheck=[...revealPath.matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map(m=>[+m[1],+m[2]]);
+const renderedLength=pointsForCheck.slice(1).reduce((sum,p,i)=>sum+Math.hypot(p[0]-pointsForCheck[i][0],p[1]-pointsForCheck[i][1]),0);
+const dashSpanForCheck=+surface.html.match(/stroke-dasharray="([\d.]+)/)[1];
+assert(Math.abs(dashSpanForCheck-renderedLength-32)<1e-8,'dash uses rounded rendered geometry plus safety margin');
+for(const visible of [0,1,100,renderedLength])assert(dashSpanForCheck+visible>renderedLength,'next dash cannot appear anywhere on the spiral');
+
 const step=t=>{const pending=[...frames.values()];frames.clear();pending.forEach(fn=>fn(t))};
 step(0);assert.equal(surface.reveal.attrs['stroke-width'],'0');
 step(200);const early=Number(surface.reveal.attrs['stroke-dashoffset']);assert(early>0);
 step(900);assert(Number(surface.reveal.attrs['stroke-dashoffset'])<early);assert.equal(surface.reveal.attrs.d,undefined,'animation never rewrites path geometry');
-step(1900);assert.equal(surface.reveal.attrs['stroke-dashoffset'],'0');assert(surface.html.includes('clip-path=')&&surface.html.includes('stroke-dasharray='));assert.equal(surface.reveal.attrs['stroke-width'],'19');assert.equal(frames.size,0);
+step(1900);assert(Math.abs(Number(surface.reveal.attrs['stroke-dashoffset'])-32)<1e-8);assert(surface.html.includes('clip-path=')&&surface.html.includes('stroke-dasharray='));assert.equal(surface.reveal.attrs['stroke-width'],'19');assert.equal(frames.size,0);
 app.setSauce('bbq');assert.equal(frames.size,1);
 app.setSauce('none');assert.equal(frames.size,0);assert.equal(elements['#sauce'].hidden,true);
 reduce=true;app.setSauce('alfredo');assert.equal(frames.size,0);assert.equal(surface.reveal.attrs['stroke-width'],'19');reduce=false;

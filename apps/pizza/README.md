@@ -51,7 +51,7 @@ For those measured rectangles, the raw-area export squares (before any farther p
 
 LEARN reloads restore data first, animate the sauce, then sprinkle toppings in batches of 12 every 180ms. PLAY reloads, mode switches and Reset/Restore remain immediate. Editing during the replay reveals the remaining toppings immediately and cancels their queue. Reduced motion skips the replay. Normal student-triggered sauce and topping animations remain unchanged.
 
-Sauce reveal uses one fixed spiral path and numeric SVG-unit dash offsets, avoiding per-frame path-string rebuilding. Cumulative segment lengths preserve the original angular timing without SVG pathLength normalization. A circular clip contains the highlight, and the larger mask bounds avoid cutting off the round reveal cap. Physical iPad/Safari smoothness remains a device check.
+Sauce reveal uses one fixed spiral path and numeric SVG-unit dash offsets, avoiding per-frame path-string rebuilding. Cumulative segment lengths use the same rounded coordinates as the rendered path and preserve angular timing without SVG pathLength normalization. A 32-unit dash/gap safety margin keeps the next repeated dash beyond the path throughout the reveal, avoiding a second starting patch when engines differ in length precision. A circular clip contains the highlight, and the larger mask bounds avoid cutting off the round reveal cap. Physical iPad/Safari smoothness remains a device check.
 
 ### Practice badges
 Creation edits now earn a local first-builder badge, with higher ranks after 5/10/15/20 qualifying sessions, at most once per 30 minutes. Opening/restoring alone does not award credit. Reset does not remove earned badges. See docs/WORKFLOW.md → Local achievements and app visits for shared ownership and checks.
@@ -64,3 +64,9 @@ This app loads `shared/app-shell.css` last: navigation stays outside the named a
 ### Layer-arrow rollout — 2026-11-16
 
 This app now uses the shared one-step layer arrows instead of TOP, with the common nine-control workspace layout. The ordering/layout contract is owned by docs/WORKFLOW.md and docs/STYLE-GUIDE.md; `node tests/check-layer-order.cjs` covers the migrated consumers. Automated checks pass; rendered layout and physical-device touch review remain pending. Nothing committed or deployed.
+
+## Basic Mode fallback
+
+`basic.html` opens automatically through the early startup guard when required browser features are missing, initialization fails, or startup stalls. The normal page also offers a manual Basic Mode link. Shared `builder-basic-catalog.js` reads this app's maintained vocabulary/art, while `builder-basic.js/css` provide reduced choices and a fixed-flow preview without dialogs, container sizing, drag/pinch or photo export. Basic drafts use a separate key and never replace full-mode creations or Profile. My Town's direction exercise is phrase practice, not automatic map routing. See docs/WORKFLOW.md → Builder Basic Mode for shared ownership and limitations.
+
+Verification: `node tests/check-builder-basic.cjs` covers catalogue helpers, choices/art, reload/reset, isolated/blocked storage and automatic redirect conditions using DOM fixtures. Real-browser and older physical-device checks remain separate requirements.
