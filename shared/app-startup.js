@@ -74,7 +74,7 @@
   location.replace(basicPage);
  }
  window.AppStartup={isReady:function(){return ready;},isFallingBack:function(){return fallingBack;},ready:function(){mounted=true;if(document.readyState==='complete')finish();}};
- if(basicPage&&missing.length){openBasic();return;}
+ if(basicPage&&(missing.length||/[?&]basic=1(?:&|$)/.test(location.search))){openBasic();return;}
  window.addEventListener('load',finish);
  timer=setTimeout(show,30000);
  if(recoveryLesson){show();document.getElementById('app-load-fresh').click();}

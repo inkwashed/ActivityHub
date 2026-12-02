@@ -7,44 +7,59 @@
 <script src="../../shared/theme.js?v=2608f49a27f9"></script>
 <link rel="stylesheet" href="../../shared/tokens.css?v=f79c5313466a">
 <link rel="stylesheet" href="../../shared/controls.css?v=0e9bb1b0aefe">
-<link rel="stylesheet" href="basic.css?v=f9e7ccc6261c">
-<script defer src="animals.js?v=6e1ea8f7841e"></script>
+<link rel="stylesheet" href="basic.css?v=8f5fae39c922">
+<script defer src="animals.js?v=55f246a9a9af"></script>
 <script defer src="dictionary.js?v=484c37567c4c"></script>
-<script defer src="basic.js?v=bc173df28008"></script>
+<script defer src="basic.js?v=8cbca44ee9f5"></script>
 </head>
 <body class="basic-blog">
-<main>
-<header>
-<h1 lang="en">Save the Animals</h1>
-<p data-ja="基本モードでは、動物について読んで、文を入力できます。">Basic Mode lets you read about animals and type your post.</p>
-<p><a class="ah-button" href="index.html" data-ja="通常モードを開く">Try full mode</a></p>
-<nav aria-label="My Blog"><a href="#read" lang="en">Read</a> <a href="#write" lang="en">Write</a></nav>
+<div class="basic-navigation">
+<header class="basic-header">
+<div class="basic-brand">
+<a class="ah-button ah-button-icon basic-back" href="../../#new-horizon-6" aria-label="Back to textbook activities" data-ja-label="教科書の活動に戻る">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>
+</a>
+<img src="icon.svg?v=45b85344694d" width="30" height="30" alt="">
+<a href="#basic-intro" class="basic-brand-title" lang="en">MY BLOG</a>
+</div>
+<span class="basic-edition" lang="en">NEW HORIZON Elementary 6 · Unit 6</span>
 </header>
+<nav class="basic-tabs" aria-label="Post sections" data-ja-label="投稿のセクション">
+<a href="#read" lang="en">Read</a>
+<a href="#write" lang="en">Write</a>
+<a href="#dictionary" data-ja="辞書">Dictionary</a>
+</nav>
+<p class="basic-mode-notice"><span aria-hidden="true">⚠</span> <span data-ja="現在は基本モードです。ブラウザーが古いか、通常モードに対応していない可能性があります。">You are currently in Basic Mode. Your browser may be outdated or incompatible with the full app.</span> <a href="index.html" data-ja="ここをクリックしてもう一度お試しください。">Click here to try again.</a></p>
+</div>
+<main>
 <section id="read">
+<h1 id="basic-intro" lang="en">Save the Animals</h1>
 <h2 lang="en">Read</h2>
 <label for="basic-animal" data-ja="動物を選ぶ">Choose an animal</label>
 <select id="basic-animal" lang="en"></select>
-<article id="basic-profile"></article>
 <details>
-<summary data-ja="辞書">Dictionary</summary>
-<label for="basic-search" data-ja="単語を検索">Search words</label>
-<input id="basic-search" type="search" autocomplete="off">
-<div id="basic-words"></div>
+<summary data-ja="動物の写真から選ぶ">Browse animal pictures</summary>
+<div id="basic-animals" class="basic-grid"></div>
 </details>
+<article id="basic-profile" tabindex="-1"></article>
 </section>
 <section id="write">
 <h2 lang="en">Write</h2>
 <p data-ja="動物について、英語で4つの文を書きましょう。">Write four sentences about an animal.</p>
 <div id="basic-sentences" lang="en">
-<label>Let’s save the … <textarea rows="2" maxlength="320"></textarea></label>
-<label>… live in … <textarea rows="2" maxlength="320"></textarea></label>
-<label>… is a big problem. <textarea rows="2" maxlength="320"></textarea></label>
-<label>We can … <textarea rows="2" maxlength="320"></textarea></label>
+<div class="basic-sentence"><div class="basic-frame">Let’s save the <input type="text" maxlength="140" placeholder="__________" aria-label="Animal to save">.</div><textarea hidden rows="2" maxlength="320" aria-label="Animal to save sentence"></textarea></div>
+<div class="basic-sentence"><div class="basic-frame"><input type="text" maxlength="140" placeholder="__________" aria-label="Animal name"> live in <input type="text" maxlength="140" placeholder="__________" aria-label="Habitat">.</div><textarea hidden rows="2" maxlength="320" aria-label="Habitat sentence"></textarea></div>
+<div class="basic-sentence"><div class="basic-frame"><input type="text" maxlength="140" placeholder="__________" aria-label="Problem"> is a big problem.</div><textarea hidden rows="2" maxlength="320" aria-label="Problem sentence"></textarea></div>
+<div class="basic-sentence"><div class="basic-frame">We can <input type="text" maxlength="140" placeholder="__________" aria-label="Action">.</div><textarea hidden rows="2" maxlength="320" aria-label="Action sentence"></textarea></div>
 </div>
 <p id="basic-save-status" role="status"></p>
-<details>
-<summary data-ja="文章のプレビュー">Text preview</summary>
-<div id="basic-preview" lang="en"></div>
+</section>
+<section id="dictionary">
+<details id="basic-dictionary">
+<summary data-ja="辞書">Dictionary</summary>
+<label for="basic-search" data-ja="単語を検索">Search words</label>
+<input id="basic-search" type="search" autocomplete="off">
+<div id="basic-words"></div>
 </details>
 </section>
 </main>

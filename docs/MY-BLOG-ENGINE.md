@@ -120,6 +120,8 @@ The bootstrap checks native dialog support, ResizeObserver and basic modern brow
 
 ### Save the Animals Basic Mode
 
-The Save the Animals entrypoint opts into `basic.html` via `data-basic-page` on the early startup script. The startup guard opens that page for missing required capabilities, a failed startup, or a startup timeout. Other lessons keep the existing recovery screen. The basic page offers a profile selector, searchable text dictionary, four sentence fields and a plain-text preview. It loads the existing animal and dictionary data directly and can run without the full Blog engine or native dialogs.
+To test Basic Mode on a compatible browser, open `myblog/NH6-6/?basic=1` (or append `?basic=1` to the local `index.html` URL). The shortcut opens the same `basic.html` page as automatic fallback. It uses the real draft on that browser, so typed edits carry over. **Click here to try again.** returns to the usual lesson without the test flag.
+
+The Save the Animals entrypoint opts into `basic.html` via `data-basic-page` on the early startup script. The startup guard opens that page for missing required capabilities, a failed startup, or a startup timeout. Other lessons keep the existing recovery screen. The basic page offers an illustrated animal picker and profile cards, four sentence fields, and a searchable illustrated dictionary. It loads the existing animal and dictionary data directly and can run without the full Blog engine or native dialogs.
 
 Basic Mode reads the normal version-1 draft. It saves on sentence edits, updating the typed rows and body in the latest stored record so handwriting, images, and layout remain available in full mode. Startup must never flush an unrestored full-mode draft when navigating to the fallback. Verify missing-dialog startup, failed dependency downloads, reading and word search, draft restoration after reload, and preservation of full-mode fields with the Blog startup browser suite.

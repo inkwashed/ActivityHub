@@ -253,3 +253,26 @@ window.AnimalBlogCatalog=[
   sources:['https://simbio.mma.gob.cl/PlanesRecoge/Details/1015','https://foxprotectioninternational.org/foxes/darwins-fox/']
  }
 ];
+
+/* Shared artwork selection for the full and basic encyclopedias. */
+window.AnimalBlogImage=(function(){
+ var problemImages={
+   'plastic pollution':'art/sea-turtles-problem.webp',
+   'forest loss':'art/giant-pandas-problem.webp',
+   'global warming':'art/polar-bears-problem.webp',
+   overfishing:'art/humphead-wrasses-problem.webp',
+   'traffic accidents':'art/fish-owls-problem.webp',
+   'mudflat loss':'art/mudflat-loss.webp',
+   'water shortage':'art/drought.webp'
+  };
+ return function(profile,section){
+  if(profile[section].image)return profile[section].image;
+  if(section==='habitat')return profile.image;
+  if(section==='problem'){
+   var tags=[].concat(profile.problem.note);
+   for(var i=0;i<tags.length;i++){
+    if(Object.prototype.hasOwnProperty.call(problemImages,tags[i]))return problemImages[tags[i]];
+   }
+  }
+ };
+})();

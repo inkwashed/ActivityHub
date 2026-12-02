@@ -44,23 +44,7 @@ window.AnimalBlogConfig={
   dictionary:window.AnimalBlogDictionary,
   vocabulary:['nature','sea animals','animals',...habitats,...animals,...problems,...actions,
    'hunted','reused','reduced','recycled','refused'],
-  problemImages:{
-   'plastic pollution':'art/sea-turtles-problem.webp',
-   'forest loss':'art/giant-pandas-problem.webp',
-   'global warming':'art/polar-bears-problem.webp',
-   overfishing:'art/humphead-wrasses-problem.webp',
-   'traffic accidents':'art/fish-owls-problem.webp',
-   'mudflat loss':'art/mudflat-loss.webp',
-   'water shortage':'art/drought.webp'
-  },
-  imageFor(profile,section){
-   if(profile[section.id].image)return profile[section.id].image;
-   if(section.id==='habitat')return profile.image;
-   if(section.id==='problem'){
-    const tag=[].concat(profile.problem.note).find(tag=>Object.prototype.hasOwnProperty.call(this.problemImages,tag));
-    return this.problemImages[tag];
-   }
-  },
+  imageFor(profile,section){return window.AnimalBlogImage(profile,section.id);},
   footer:'My Encyclopedia - Animals',
   prompt:'Learn about endangered animals from around the world. Save notes with the {bookmark} button.',
   sections:[
