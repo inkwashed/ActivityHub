@@ -7,12 +7,14 @@
 <script src="../../shared/theme.js?v=2608f49a27f9"></script>
 <link rel="stylesheet" href="../../shared/tokens.css?v=f79c5313466a">
 <link rel="stylesheet" href="../../shared/controls.css?v=0e9bb1b0aefe">
-<link rel="stylesheet" href="basic.css?v=8f5fae39c922">
-<script defer src="animals.js?v=55f246a9a9af"></script>
-<script defer src="dictionary.js?v=484c37567c4c"></script>
-<script defer src="basic.js?v=8cbca44ee9f5"></script>
+<link rel="stylesheet" href="../../shared/basic-shell.css?v=e49bd127715e">
+<link rel="stylesheet" href="basic.css?v=45488bead772">
+<script defer src="animals.js?v=591000f4669b"></script>
+<script defer src="dictionary.js?v=fbdb1a0a9849"></script>
+<script defer src="basic.js?v=e7e39f8c900b"></script>
+<script defer src="../../shared/basic-navigation.js?v=a46c19c8cf3b"></script>
 </head>
-<body class="basic-blog">
+<body class="basic-blog basic-shell">
 <div class="basic-navigation">
 <header class="basic-header">
 <div class="basic-brand">
@@ -25,26 +27,56 @@
 <span class="basic-edition" lang="en">NEW HORIZON Elementary 6 · Unit 6</span>
 </header>
 <nav class="basic-tabs" aria-label="Post sections" data-ja-label="投稿のセクション">
+<div class="basic-tab-group basic-reference-tabs">
+<a href="#encyclopedia">
+<svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="16" cy="14" r="11.5"/><ellipse cx="16" cy="14" rx="5" ry="11.5"/><path d="M4.5 14h23"/><path class="basic-icon-page" d="M16 21c-4-3-8-4-13-3v10c5-1 9 0 13 2 4-2 8-3 13-2V18c-5-1-9 0-13 3Z"/><path d="M16 21v9"/></svg>
+<span data-ja="図鑑">Encyclopedia</span>
+</a>
+<a href="#dictionary">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6m-6 4h6"/></svg>
+<span data-ja="辞書">Dictionary</span>
+</a>
+</div>
+<div class="basic-tab-group">
 <a href="#read" lang="en">Read</a>
 <a href="#write" lang="en">Write</a>
-<a href="#dictionary" data-ja="辞書">Dictionary</a>
-</nav>
-<p class="basic-mode-notice"><span aria-hidden="true">⚠</span> <span data-ja="現在は基本モードです。ブラウザーが古いか、通常モードに対応していない可能性があります。">You are currently in Basic Mode. Your browser may be outdated or incompatible with the full app.</span> <a href="index.html" data-ja="ここをクリックしてもう一度お試しください。">Click here to try again.</a></p>
 </div>
-<main>
-<section id="read">
-<h1 id="basic-intro" lang="en">Save the Animals</h1>
-<h2 lang="en">Read</h2>
-<label for="basic-animal" data-ja="動物を選ぶ">Choose an animal</label>
-<select id="basic-animal" lang="en"></select>
-<details>
-<summary data-ja="動物の写真から選ぶ">Browse animal pictures</summary>
-<div id="basic-animals" class="basic-grid"></div>
-</details>
+</nav>
+<p class="basic-mode-notice"><span aria-hidden="true">⚠</span> <span data-ja="基本モードでは、動物について読んだり、文を入力したり、辞書を使ったりできます。">In Basic Mode, you can read about animals, type your sentences, and use the dictionary.</span> <a data-basic-full href="index.html" data-ja="ここをクリックしてもう一度お試しください。">Click here to try again.</a></p>
+</div>
+<main class="basic-content" tabindex="0" aria-label="Activity content" data-ja-label="活動の内容">
+<div class="basic-reference-pane" role="region" tabindex="0" aria-label="Encyclopedia and dictionary" data-ja-label="図鑑と辞書">
+<section id="encyclopedia" tabindex="-1">
+<h2 data-ja="図鑑">Encyclopedia</h2>
+<label for="basic-animal-search" data-ja="動物を検索">Search animals</label>
+<input id="basic-animal-search" type="search" autocomplete="off">
+<div id="basic-animals"></div>
+</section>
+<section id="dictionary" tabindex="-1">
+<h2 data-ja="辞書">Dictionary</h2>
+<label for="basic-search" data-ja="単語を検索">Search words</label>
+<input id="basic-search" type="search" autocomplete="off">
+<div id="basic-words"></div>
+</section>
+</div>
+<div class="basic-writing-pane" role="region" tabindex="0" aria-label="Animal profile and writing" data-ja-label="動物の情報と作文">
+<section id="read" tabindex="-1">
 <article id="basic-profile" tabindex="-1"></article>
 </section>
-<section id="write">
-<h2 lang="en">Write</h2>
+<section id="write" tabindex="-1">
+<h1 id="basic-intro" lang="en">Save the Animals</h1>
+<div class="basic-notes" aria-labelledby="basic-notes-title" role="region">
+<h3 id="basic-notes-title" tabindex="-1" data-ja="マイメモ">My Notes</h3>
+<div class="basic-note-scroll" tabindex="0" role="region" aria-labelledby="basic-notes-title">
+<table class="basic-note-table" aria-labelledby="basic-notes-title">
+<thead>
+<tr><th scope="col" data-ja="動物">Animal</th><th scope="col" data-ja="すみか">Habitat</th><th scope="col" data-ja="問題">Problem</th><th scope="col" data-ja="できること">Action</th></tr>
+</thead>
+<tbody id="basic-notes"></tbody>
+</table>
+</div>
+<p id="basic-research-status" role="status"></p>
+</div>
 <p data-ja="動物について、英語で4つの文を書きましょう。">Write four sentences about an animal.</p>
 <div id="basic-sentences" lang="en">
 <div class="basic-sentence"><div class="basic-frame">Let’s save the <input type="text" maxlength="140" placeholder="__________" aria-label="Animal to save">.</div><textarea hidden rows="2" maxlength="320" aria-label="Animal to save sentence"></textarea></div>
@@ -54,14 +86,7 @@
 </div>
 <p id="basic-save-status" role="status"></p>
 </section>
-<section id="dictionary">
-<details id="basic-dictionary">
-<summary data-ja="辞書">Dictionary</summary>
-<label for="basic-search" data-ja="単語を検索">Search words</label>
-<input id="basic-search" type="search" autocomplete="off">
-<div id="basic-words"></div>
-</details>
-</section>
+</div>
 </main>
 </body>
 </html>

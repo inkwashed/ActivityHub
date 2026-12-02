@@ -276,3 +276,46 @@ window.AnimalBlogImage=(function(){
   }
  };
 })();
+
+/* Lesson vocabulary shared by both writing interfaces. */
+window.AnimalBlogVocabulary=(function(){
+ var habitatNouns=['desert','forest','rainforest','lake','mountain','river','savanna','wetland'];
+ var animalNouns=[
+ 'whale','dolphin','penguin','sea turtle','shark','crab','bear','elephant','tiger','lion',
+ 'horse','zebra','camel','giraffe','gorilla','monkey','orangutan','panda','koala','dog','cat',
+ 'rabbit','crocodile','snake','frog','bird','polar bear'
+];
+ var animalVariants=['fox','foxes','mouse','mice','fish','jellyfish','fishes','jellyfishes'];
+ var problems=['forest loss','global warming','plastic','hunting','overfishing','air pollution','chemicals','traffic accidents','plastic pollution'];
+ var actions=['plant trees','save energy','use eco-friendly bags','refuse','reduce','reuse','recycle','stop overfishing','stop hunting'];
+ function pluralForms(words){
+  var forms=[];
+  words.forEach(function(word){forms.push(word,word+'s');});
+  return forms;
+ }
+ function unique(words){
+  return words.filter(function(word,index){return words.indexOf(word)===index;});
+ }
+ var profiles=window.AnimalBlogCatalog.filter(function(profile){return !profile.hidden;});
+ var habitats=pluralForms(habitatNouns).concat(['sea','ice','sea ice']);
+ var animals=pluralForms(animalNouns).concat(animalVariants);
+ function suggestions(core,section){
+  var words=core.slice();
+  profiles.forEach(function(profile){words=words.concat(profile[section].note);});
+  return unique(words);
+ }
+ var habitatNames=[];
+ suggestions(habitats,'habitat').forEach(function(term){
+  habitatNames.push(term);
+  if(term.indexOf('the ')!==0)habitatNames.push('the '+term);
+ });
+ return {
+  habitats:habitats,animals:animals,problems:problems,actions:actions,
+  answers:{
+   animal:unique(animals.concat(profiles.map(function(profile){return profile.name;}))),
+   habitat:habitatNames,
+   problem:suggestions(problems.concat('chemical pollution'),'problem'),
+   action:suggestions(actions.concat('reuse plastic bags'),'action')
+  }
+ };
+})();

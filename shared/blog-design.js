@@ -10,8 +10,12 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
  const target=document.createElement('div');
  target.className='design-drop-target';
  target.hidden=true;
- const displayRows=()=>current.rows+(touchGrid?2:0);
+ const displayRows=()=>current.rows+(touchGrid?(drag?.floating?2:1):0);
  const gridHeight=()=>displayRows()*(current.rowHeight+current.gap)-current.gap;
+ function sizeGridRows(){
+  grid.style.gridTemplateRows=`repeat(${displayRows()},minmax(0,1fr))`;
+  grid.style.aspectRatio=`${current.width} / ${gridHeight()}`;
+ }
 
  const elementPreview=document.createElement('div');
  elementPreview.className='design-element-preview';
@@ -82,8 +86,7 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
   if(!current.blocks.some(b=>b.key===selected))selected=null;
   $('design-picker').replaceChildren(option('',t('Select an element')),...current.blocks.map(block=>option(block.key,name(block.key))));
   grid.style.gridTemplateColumns=`repeat(${columns},minmax(0,1fr))`;
-  grid.style.gridTemplateRows=`repeat(${displayRows()},minmax(0,1fr))`;
-  grid.style.aspectRatio=`${current.width} / ${gridHeight()}`;
+  sizeGridRows();
   grid.style.setProperty('--design-row-step',`${100*(current.rowHeight+current.gap)/current.width}cqw`);
   grid.style.setProperty('--design-column-step',`${100*(current.column+current.gap)/current.width}cqw`);
   grid.replaceChildren(...current.blocks.map(block=>{
@@ -132,6 +135,7 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
   document.body.append(floating);
   node.classList.add('is-picked-up');
   drag.floating=floating;
+  sizeGridRows();
  }
  function previewDrag(event){
   if(drag?.id!==event.pointerId)return;
@@ -186,6 +190,7 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
    [...grid.querySelectorAll('.design-block')].find(node=>node.dataset.key===selected)?.querySelector('.design-select').focus({preventScroll:true});
    message('Layout updated.');
   }else if(refreshPending)refresh();
+  else if(previous.floating)sizeGridRows();
  }
  if(touchGrid){
   grid.addEventListener('pointermove',previewDrag);

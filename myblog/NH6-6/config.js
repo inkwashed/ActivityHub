@@ -1,33 +1,19 @@
 (() => {
 const catalog=window.AnimalBlogCatalog||[];
 const profiles=catalog.filter(profile=>!profile.hidden);
-const habitatNouns=['desert','forest','rainforest','lake','mountain','river','savanna','wetland'];
-const animalNouns=[
- 'whale','dolphin','penguin','sea turtle','shark','crab','bear','elephant','tiger','lion',
- 'horse','zebra','camel','giraffe','gorilla','monkey','orangutan','panda','koala','dog','cat',
- 'rabbit','crocodile','snake','frog','bird','polar bear'
-];
-const animalVariants=['fox','foxes','mouse','mice','fish','jellyfish','fishes','jellyfishes'];
-const problems=['forest loss','global warming','plastic','hunting','overfishing','air pollution','chemicals','traffic accidents','plastic pollution'];
-const actions=['plant trees','save energy','use eco-friendly bags','refuse','reduce','reuse','recycle','stop overfishing','stop hunting'];
-const pluralForms=words=>words.flatMap(word=>[word,word+'s']);
-const habitats=[...pluralForms(habitatNouns),'sea','ice','sea ice'];
-const animals=[...pluralForms(animalNouns),...animalVariants];
-const suggestions=(core,section)=>[...new Set([...core,...profiles.flatMap(profile=>profile[section].note)])];
-const habitatNames=suggestions(habitats,'habitat').flatMap(term=>term.startsWith('the ')?[term]:[term,'the '+term]);
-const animalNames=[...new Set([...animals,...profiles.map(profile=>profile.name)])];
+const {habitats,animals,problems,actions,answers}=window.AnimalBlogVocabulary;
 window.AnimalBlogConfig={
  id:'myblog-nh6-6',mode:'guided',design:true,designGridColumns:6,separateImageLimits:true,title:'Save the Animals',
  fields:[
   {id:'save',help:'Let’s save the',default:''},
-  {id:'animal1',placeholder:'sea turtles',hintNames:animalNames,default:''},
-  {id:'animal2',placeholder:'Sea turtles',hintNames:animalNames,default:''},
+  {id:'animal1',placeholder:'sea turtles',hintNames:answers.animal,default:''},
+  {id:'animal2',placeholder:'Sea turtles',hintNames:answers.animal,default:''},
   {id:'live',help:'live in',default:''},
-  {id:'habitat',placeholder:'the sea',hintNames:habitatNames,allowList:true,default:''},
-  {id:'problem',placeholder:'Plastic pollution',hintNames:suggestions([...problems,'chemical pollution'],'problem'),default:''},
+  {id:'habitat',placeholder:'the sea',hintNames:answers.habitat,allowList:true,default:''},
+  {id:'problem',placeholder:'Plastic pollution',hintNames:answers.problem,default:''},
   {id:'bigProblem',help:'is a big problem',default:''},
   {id:'weCan',help:'We can',default:''},
-  {id:'action',placeholder:'use eco-friendly bags',hintNames:suggestions([...actions,'reuse plastic bags'],'action'),default:''}
+  {id:'action',placeholder:'use eco-friendly bags',hintNames:answers.action,default:''}
  ],
  rows:[['save','animal1'],['animal2','live','habitat'],['problem','bigProblem'],['weCan','action']],
  migrateDraft(raw){

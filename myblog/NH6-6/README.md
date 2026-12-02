@@ -5,6 +5,28 @@ local/offline use. From the ActivityHub homepage, find the lesson under
 NEW HORIZON Elementary 6. The repository structure provides shared styles,
 scripts and artwork. The reader has no audio dependency.
 
+## Regular mode
+
+Use **Encyclopedia** or **Dictionary** in the reference pane to browse animals
+or vocabulary. Each list has a search field and illustrated cards. Selecting
+a card opens the animal profile or word
+definition in **Read**. On wide screens the pane also stays available in
+**Write**. On narrow screens it sits above the Read detail.
+
+## Basic Mode
+
+Open `index.html?basic=1` to preview the fallback. Encyclopedia, Read, Write and Dictionary
+jump to sections below the fixed navigation block. On wider screens, the
+Encyclopedia and Dictionary scroll on the left while the selected animal
+and writing area scroll on the right. Browse the illustrated
+habitat groups or search by animal name. Use **Bookmark animal**
+to add its Habitat, Problem and Action phrases to **My Notes** in both modes.
+Dictionary offers illustrated word search and collapsible categories. Choose a word to open its definition in Read. The four
+sentence frames highlight recognized vocabulary and accept custom wording. Typed edits are saved
+to this lesson’s regular draft on the same browser. Use **Click here to try
+again.** to reopen the full lesson. The [ES Basic Mode reference](../../docs/MY-BLOG-ENGINE.md#es-basic-mode)
+describes the patterns to reuse in other lessons.
+
 ## Lesson content
 
 Edit `animals.js` for animal names, notes, illustrations, facts and sources.

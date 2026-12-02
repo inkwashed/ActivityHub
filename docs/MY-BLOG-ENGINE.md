@@ -118,10 +118,63 @@ The bootstrap checks native dialog support, ResizeObserver and basic modern brow
 
 **Maintenance requirement:** preserve early bootstrap inclusion, the completion signal at the end of successful `BlogPost.mount`, both recovery actions, storage preservation, and the browser regression checks in new and existing lesson shells. Remove or replace these failsafes only as an intentional, documented engine change with equivalent recovery coverage; do not drop them while copying or simplifying lesson entrypoints. Journal has its own readiness integration. The generalized system also covers other activities; see WORKFLOW.md.
 
-### Save the Animals Basic Mode
+### ES Basic Mode
 
-To test Basic Mode on a compatible browser, open `myblog/NH6-6/?basic=1` (or append `?basic=1` to the local `index.html` URL). The shortcut opens the same `basic.html` page as automatic fallback. It uses the real draft on that browser, so typed edits carry over. **Click here to try again.** returns to the usual lesson without the test flag.
+Use [Save the Animals](../myblog/NH6-6/basic.html) as the first ES example. The
+[shared Basic Mode style guide](STYLE-GUIDE.md#basic-mode-navigation-sections-and-scrolling)
+defines the compact header, section links and scrolling. Reuse
+`shared/basic-shell.css`, `shared/basic-navigation.js`, tokens and controls.
+Each lesson owns its Basic markup, prompts and content adapters.
 
-The Save the Animals entrypoint opts into `basic.html` via `data-basic-page` on the early startup script. The startup guard opens that page for missing required capabilities, a failed startup, or a startup timeout. Other lessons keep the existing recovery screen. The basic page offers an illustrated animal picker and profile cards, four sentence fields, and a searchable illustrated dictionary. It loads the existing animal and dictionary data directly and can run without the full Blog engine or native dialogs.
+- **Keep the lesson goal achievable.** Use the same English prompts and guided
+  sentence frames as the full lesson, with native text fields. Include reading,
+  samples or a dictionary when students need them to write the post. Choose
+  sections from the activity itself. Save the Animals uses Encyclopedia, Read,
+  Write and Dictionary and reuses its existing animal catalogue and dictionary data.
+- **Carry research into writing.** Group illustrated choices by the same
+  primary habitat as the encyclopedia and offer a name search.
+  Show the selected animal’s pronunciation, category and Habitat / Problem /
+  Action phrases. Save **Bookmark animal** to the existing version-1
+  `.reading` record using stable profile IDs. Update only the bookmarks array
+  in the latest record. Show the kept animals and their phrases in **My Notes**
+  above the fields. Dictionary search opens matching categories, and choosing a word shows its definition in Read.
+- **Keep startup independent.** Opt in with `data-basic-page="basic.html"` on
+  the early startup script. The guard can open Basic Mode when the full lesson
+  lacks a required capability, fails to load or times out. Keep Basic Mode
+  usable with native controls and local assets. Handwriting, photo editing,
+  Design and Share stay in the full editor.
+- **Keep typed sentences with the lesson draft.** Use the lesson’s existing
+  version-1 draft key. Restore `typedRows` and handle older body-only drafts.
+  In NH6-6, saved sentences outside the current frames appear in free-text
+  fields. On input, read the latest stored record and update only the edited
+  row and the derived `fields.body`, preserving title, images, layout and ink.
+  The full editor must finish restoring a draft before it can autosave. Show
+  save status and prompt students to copy their sentences if saving fails.
+- **Offer vocabulary feedback without restricting answers.** Use the lesson’s
+  full-mode vocabulary lists to softly highlight recognized phrases in each
+  blank. Leave custom wording editable and save it normally.
+- **Keep recovery visible.** State what students can do in Basic Mode in the
+  selected interface language. Link directly to the full lesson for retry and
+  to the correct textbook section for back navigation. Use ordinary section
+  links. NH6-6’s Encyclopedia and Dictionary stay open as sections, with
+  native disclosures for their individual categories.
 
-Basic Mode reads the normal version-1 draft. It saves on sentence edits, updating the typed rows and body in the latest stored record so handwriting, images, and layout remain available in full mode. Startup must never flush an unrestored full-mode draft when navigating to the fallback. Verify missing-dialog startup, failed dependency downloads, reading and word search, draft restoration after reload, and preservation of full-mode fields with the Blog startup browser suite.
+For a lesson with frequently consulted references, keep research and writing
+visible side by side when there is room. NH6-6 gives the Encyclopedia and
+Dictionary 30% of the workspace and places the selected profile and Write
+section in the remaining pane. The top links form two groups aligned to their
+respective panes. A divider marks the boundary between the groups. Each pane
+scrolls independently above 54em
+wide and 32em high, using CSS flexbox. On narrower or shorter screens both
+panes return to natural vertical flow. Section links target the same
+elements at every size, and selecting an animal reveals its profile.
+
+Open the lesson with `?basic=1` to test the same page used by automatic
+fallback. This uses the real draft in that browser, including when the page
+was opened in Basic Mode deliberately. Test full-to-Basic-to-full draft
+round trips, including older writing and preservation of full-mode fields.
+Run `node tests/check-blog-startup-browser.cjs` for missing native dialogs,
+failed dependencies, retry, reading, shared bookmarks, search and draft restoration. Run
+`node tests/check-basic-shell-browser.cjs` for section navigation, scrolling and
+enlarged text. Check physical iPad Safari separately for touch scrolling and
+the software keyboard.

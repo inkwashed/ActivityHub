@@ -80,7 +80,7 @@ window.ActivityHubI18n.register({
  'Write four short sentences about an animal you want to help.':'守りたい動物について、短い文を4つ書こう。',
  'Learn about endangered animals from around the world. Save notes with the {bookmark} button.':'世界の絶滅のおそれがある動物について学ぼう。{bookmark} ボタンでメモを保存できるよ。',
  'bookmark':'ブックマーク',
- 'All animals':'動物一覧','Bookmark animal':'動物をブックマーク',
+ 'Bookmark animal':'動物をブックマーク',
  'My Notes':'マイメモ','Habitat':'すみか','Problem':'問題','Action':'できること',
  'Remove note':'ブックマークを解除','Keep notes in Read.':'「読む」でメモを集めよう。',
  'Sentence starters':'文のヒント','This browser could not save your notes. Keep this tab open.':'メモを保存できませんでした。このタブを開いたままにしてください。'
@@ -94,5 +94,4 @@ window.ActivityHubI18n.register({'Show Help?':'ヒントを表示'});
 
 window.ActivityHubI18n.register({'You can select up to 3 images.':'画像は3枚まで選べます。','Uploaded images':'アップロードした画像','Choose up to three uploaded images.':'アップロードする画像は合計3枚まで選べます。'});
 
-window.ActivityHubI18n.register({"Filter animals":"動物を絞り込む","All habitats":"すべてのすみか","All problems":"すべての問題","Clear filters":"絞り込みを解除","No animals match these filters.":"条件に合う動物はいません。"});
-window.ActivityHubI18n.register({"Dictionary":"辞書","Search words":"単語を検索","No matching words.":"一致する単語がありません。"});
+window.ActivityHubI18n.register({"Encyclopedia":"図鑑","Dictionary":"辞書","Search animals":"動物を検索","No matching animals.":"一致する動物がいません。","Search words":"単語を検索","No matching words.":"一致する単語がありません。"});

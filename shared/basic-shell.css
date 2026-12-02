@@ -1,0 +1,22 @@
+/* Reduced-mode navigation and scroll ownership. No full workspace dependencies. */
+.basic-shell{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;margin:0;background:var(--ah-canvas,#fff);color:var(--ah-ink,#253e50);font:1rem/1.5 var(--ah-font,system-ui)}
+.basic-shell *{box-sizing:border-box}
+.basic-navigation{flex:none;background:var(--ah-canvas,#fff)}
+.basic-header,.basic-brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.basic-header{justify-content:space-between;padding:6px 12px;border-bottom:1px solid var(--ah-divider,#ccd5db);background:var(--ah-canvas,#fff)}
+.basic-brand{min-width:0;flex:1}
+.basic-brand .basic-back{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--ah-control-size,44px);height:var(--ah-control-size,44px);padding:0;margin:0}
+.basic-back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.basic-brand>img{width:30px;height:30px;flex:none}
+.basic-brand-title{color:inherit;font-size:1rem;font-weight:700;text-decoration:none;overflow-wrap:break-word}
+.basic-brand-title:hover{text-decoration:none}
+.basic-edition{font-size:.85rem;text-align:right;overflow-wrap:break-word;max-width:100%}
+.basic-tabs{display:flex;flex-wrap:wrap;padding:0 4px;border-bottom:1px solid var(--ah-border,#8093a0)}
+.basic-tabs a{display:flex;flex:1 1 90px;align-items:center;justify-content:center;min-width:0;min-height:44px;margin:0;padding:6px 8px;color:inherit;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:break-word}
+.basic-tabs a:hover,.basic-tabs a:focus{background:var(--ah-selected,#edf5fc)}
+.basic-mode-notice{margin:0;padding:5px 12px;background:#fff4d3;color:#59430c;border-bottom:1px solid #d8bf7a;font-size:.8125rem;line-height:1.4}
+.basic-mode-notice a{color:inherit;text-decoration:underline;margin:0}
+.basic-shell>.basic-content{box-sizing:border-box;width:100%;max-width:1060px;flex:1;min-height:0;overflow:auto;margin:0 auto;padding:16px;scroll-padding:12px}
+.basic-shell :focus{outline:2px solid var(--ah-focus,#2f658c);outline-offset:2px}
+/* At extreme heights, use page flow so navigation cannot consume all content. */
+@media(max-height:300px){.basic-shell{height:auto;min-height:100vh;overflow:visible}.basic-shell>.basic-content{flex:none;overflow:visible}}

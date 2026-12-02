@@ -29,93 +29,35 @@
   image.alt='';
   return image;
  }
- function mountDictionary(groups){
-  const bookIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6m-6 4h6"/></svg>';
-  const dialog=element('dialog','ah-dialog blog-dictionary');
-  dialog.id='blog-dictionary';
-  const title=element('h2');
-  title.innerHTML=bookIcon;
-  title.append(translate(element('span'),'Dictionary'));
-  title.id='blog-dictionary-title';
-  dialog.setAttribute('aria-labelledby',title.id);
-  const header=element('div','dialog-heading');
-  const search=element('input','blog-dictionary-search');
-  search.type='search';
-  search.autocomplete='off';
-  search.spellcheck=false;
-  search.dataset.i18nAriaLabel='Search words';
-  const close=element('button','dialog-close ah-button ah-button-icon','×');
-  close.type='button';
-  close.autofocus=true;
-  close.dataset.i18nAriaLabel='Close';
-  close.setAttribute('aria-label',window.ActivityHubI18n.t('Close'));
-  const body=element('div','blog-dictionary-content');
-  header.append(title,search,close);
-  dialog.append(header,body);
-  document.body.append(dialog);
-  function render(){
-   const language=document.documentElement.lang==='ja'?'ja':'en';
-   search.placeholder=window.ActivityHubI18n.t('Search words');
-   search.setAttribute('aria-label',search.placeholder);
-   const query=search.value.trim().toLowerCase().replace(/\s+/g,' ');
-   body.replaceChildren();
-   for(const group of groups){
-    const matches=group.terms.filter(([term])=>term.toLowerCase().includes(query));
-    if(!matches.length)continue;
-    const section=element('section');
-    const heading=element('h3','',group[language]);
-    heading.lang=language;
-    const list=element('dl');
-    for(const [term,en,ja,picture] of matches){
-     const entry=element('div','blog-dictionary-entry');
-     const label=english('dt',term);
-     if(picture){
-      const thumbnail=element('span','blog-dictionary-picture');
-      thumbnail.setAttribute('aria-hidden','true');
-      if(picture.startsWith('art/')){
-       const image=art(picture);
-       image.loading='lazy';
-       thumbnail.append(image);
-      }else thumbnail.textContent=picture;
-      label.prepend(thumbnail);
-     }
-     const definition=element('dd','',language==='ja'?ja:en);
-     definition.lang=language;
-     entry.append(label,definition);
-     list.append(entry);
-    }
-    section.append(heading,list);
-    body.append(section);
-   }
-   if(!body.childElementCount){
-    const empty=translate(element('p','blog-hint'),'No matching words.');
-    empty.setAttribute('role','status');
-    body.append(empty);
-   }
+ function referenceDisclosure(label,language,cards,collapsed,onToggle){
+  const heading=element('h2');
+  const toggle=element('button','ah-button blog-reference-toggle',label);
+  toggle.lang=language;
+  toggle.type='button';
+  toggle.setAttribute('aria-controls',cards.id);
+  toggle.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+  function update(hidden){
+   cards.hidden=hidden;
+   toggle.setAttribute('aria-expanded',String(!hidden));
   }
-  let opener;
-  search.oninput=()=>{render();body.scrollTop=0;};
-  close.onclick=()=>dialog.close();
-  dialog.addEventListener('close',()=>opener?.focus({preventScroll:true}));
-  document.addEventListener('activityhub:languagechange',()=>{if(dialog.open)render();});
-  return ()=>{
-   const trigger=element('button','ah-button ah-button-icon');
-   trigger.type='button';
-   trigger.innerHTML=bookIcon;
-   trigger.dataset.i18nAriaLabel=trigger.dataset.i18nTitle='Dictionary';
-   trigger.title=window.ActivityHubI18n.t('Dictionary');
-   trigger.setAttribute('aria-label',trigger.title);
-   trigger.setAttribute('aria-haspopup','dialog');
-   trigger.setAttribute('aria-controls',dialog.id);
-   trigger.onclick=()=>{
-    opener=trigger;
-    search.value='';
-    render();
-    dialog.showModal();
-    body.scrollTop=0;
-   };
-   return trigger;
+  update(collapsed);
+  toggle.onclick=()=>{
+   update(!cards.hidden);
+   onToggle(cards.hidden);
   };
+  heading.append(toggle);
+  return heading;
+ }
+ const bookIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0 0 4h12M9 7h6m-6 4h6"/></svg>';
+ function dictionaryPicture(picture){
+  const thumbnail=element('span','blog-dictionary-picture');
+  thumbnail.setAttribute('aria-hidden','true');
+  if(picture.startsWith('art/')){
+   const image=art(picture);
+   image.loading='lazy';
+   thumbnail.append(image);
+  }else thumbnail.textContent=picture;
+  return thumbnail;
  }
  window.BlogReading={mount(config){
   const {sections,profiles,catalog=profiles,starters,prompt,footer,vocabulary=[],dictionary}=config.reading;
@@ -139,6 +81,7 @@
   const collapsed=new Set(Array.isArray(saved?.collapsedHabitats)?saved.collapsedHabitats.filter(tag=>typeof tag==='string'):[]);
   let current=profiles.find(profile=>profile.id===saved?.profile);
   let readOffset=0;
+  let selectedWord;
   const tags=(profile,section)=>[].concat(profile[section].note);
   const habitats=['the ice','the sea','forests','rainforests','mountains'];
   const labelHabitat=tag=>tag.replace(/\b\w/g,letter=>letter.toUpperCase());
@@ -173,64 +116,103 @@
   renderReadHint();
   const readContent=element('div','blog-read-content');
   readContent.tabIndex=0;
-  const search=element('button','ah-button ah-button-icon');
-  search.type='button';
-  search.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>';
-  search.dataset.i18nAriaLabel='Filter animals';
-  search.setAttribute('aria-label',window.ActivityHubI18n.t('Filter animals'));
-  search.setAttribute('aria-haspopup','dialog');
-  search.setAttribute('aria-controls','blog-animal-filters');
-  const listActions=element('div','blog-read-actions');
-  const makeDictionaryButton=dictionary?.length?mountDictionary(dictionary):null;
-  const profileDictionary=makeDictionaryButton?.();
-  if(makeDictionaryButton)listActions.append(makeDictionaryButton());
-  listActions.append(search);
-  const filters=element('dialog','ah-dialog blog-animal-filters');
-  filters.id='blog-animal-filters';
-  const filterTitle=translate(element('h2'),'Filter animals');
-  filterTitle.id='blog-filter-title';
-  filters.setAttribute('aria-labelledby',filterTitle.id);
-  const filterHeader=element('div','dialog-heading');
-  const doneFilters=button('Done');
-  filterHeader.append(filterTitle,doneFilters);
-  filters.append(filterHeader);
-  function filterSelect(section,label,allLabel){
-   const field=translate(element('label'),label);
-   const control=element('select');
-   control.id=`blog-filter-${section}`;
-   field.htmlFor=control.id;
-   const all=translate(element('option'),allLabel);
-   all.value='';
-   control.append(all);
-   for(const tag of [...new Set(profiles.flatMap(profile=>tags(profile,section)))].sort()){
-    const option=english('option',section==='habitat'?labelHabitat(tag):tag);
-    option.value=tag;
-    control.append(option);
-   }
-   control.onchange=()=>{renderAnimalList();readContent.scrollTop=0;};
-   filters.append(field,control);
+  const reference=element('aside','blog-reference');
+  const selector=element('div','blog-reference-selector');
+  function referenceButton(label,icon){
+   const control=element('button','ah-button');
+   control.type='button';
+   control.innerHTML=icon;
+   control.append(translate(element('span'),label));
    return control;
   }
-  const habitatFilter=filterSelect('habitat','Habitat','All habitats');
-  const problemFilter=filterSelect('problem','Problem','All problems');
-  const clearFilters=button('Clear filters');
-  clearFilters.onclick=()=>{
-   habitatFilter.value=problemFilter.value='';
-   renderAnimalList();
-   readContent.scrollTop=0;
-  };
-  filters.append(clearFilters);
-  document.body.append(filters);
-  search.onclick=()=>filters.showModal();
-  doneFilters.onclick=()=>filters.close();
-  filters.addEventListener('close',()=>search.focus());
+  const encyclopediaButton=referenceButton('Encyclopedia',encyclopediaIcon);
+  const dictionaryButton=referenceButton('Dictionary',bookIcon);
+  function referenceSearch(label){
+   const field=element('input','blog-reference-search');
+   field.type='search';
+   field.autocomplete='off';
+   field.spellcheck=false;
+   field.dataset.i18nAriaLabel=label;
+   field.placeholder=window.ActivityHubI18n.t(label);
+   field.setAttribute('aria-label',field.placeholder);
+   return field;
+  }
+  const animalPane=element('div','blog-reference-pane');
+  animalPane.id='blog-encyclopedia-list';
+  const animalSearch=referenceSearch('Search animals');
+  const animalList=element('div','blog-reference-list');
+  animalPane.append(animalSearch,animalList);
+  const wordPane=element('div','blog-reference-pane');
+  wordPane.id='blog-dictionary-list';
+  const wordSearch=referenceSearch('Search words');
+  const wordList=element('div','blog-reference-list');
+  wordPane.append(wordSearch,wordList);
+  encyclopediaButton.setAttribute('aria-controls',animalPane.id);
+  dictionaryButton.setAttribute('aria-controls',wordPane.id);
+  selector.append(encyclopediaButton);
+  if(dictionary?.length)selector.append(dictionaryButton);
+  const navigation=element('div','blog-reference-navigation');
+  tabs.before(navigation);
+  navigation.append(selector,tabs);
+  reference.append(animalPane,wordPane);
+  function showReference(words){
+   animalPane.hidden=words;
+   wordPane.hidden=!words;
+   encyclopediaButton.setAttribute('aria-pressed',String(!words));
+   dictionaryButton.setAttribute('aria-pressed',String(words));
+  }
+  encyclopediaButton.onclick=()=>showReference(false);
+  dictionaryButton.onclick=()=>showReference(true);
+  const collapsedWordGroups=new Set(Array.isArray(saved?.collapsedWordGroups)?saved.collapsedWordGroups.filter(group=>typeof group==='string'):[]);
+  function renderWords(){
+   const language=document.documentElement.lang==='ja'?'ja':'en';
+   wordSearch.placeholder=window.ActivityHubI18n.t('Search words');
+   wordSearch.setAttribute('aria-label',wordSearch.placeholder);
+   const query=wordSearch.value.trim().toLowerCase().replace(/\s+/g,' ');
+   wordList.replaceChildren();
+   for(const group of dictionary||[]){
+    const matches=group.terms.filter(([term])=>term.toLowerCase().includes(query));
+    if(!matches.length)continue;
+    const cards=element('div','blog-reference-grid');
+    const section=element('section','blog-dictionary-group');
+    cards.id=`blog-word-cards-${wordList.childElementCount}`;
+    const heading=referenceDisclosure(group[language],language,cards,!query&&collapsedWordGroups.has(group.en),hidden=>{
+     if(query)return;
+     if(hidden)collapsedWordGroups.add(group.en);
+     else collapsedWordGroups.delete(group.en);
+     save();
+    });
+    section.append(heading,cards);
+    wordList.append(section);
+    for(const entry of matches){
+     const [term,,,picture]=entry;
+     const choice=english('button',undefined,'ah-button ah-choice blog-reference-card');
+     choice.type='button';
+     const thumbnail=picture?dictionaryPicture(picture):element('span','blog-dictionary-picture');
+     if(!picture)thumbnail.innerHTML=bookIcon;
+     choice.append(thumbnail,element('span','',term));
+     choice.onclick=()=>{
+      selectedWord=entry;
+      showReadSelection();
+     };
+     cards.append(choice);
+    }
+   }
+   if(!wordList.childElementCount)wordList.append(translate(element('p','blog-hint'),'No matching words.'));
+  }
+  wordSearch.oninput=()=>{renderWords();wordList.scrollTop=0;};
+  showReference(false);
+  renderWords();
+  animalSearch.oninput=()=>{renderAnimalList();animalList.scrollTop=0;};
   read.append(readHeading,readContent);
   if(footer){
    const label=english('p',footer,'blog-read-footer');
    label.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>');
    read.append(label);
   }
-  document.querySelector('.blog-columns').prepend(read);
+  const columns=document.querySelector('.blog-columns');
+  columns.classList.add('blog-with-reference');
+  columns.prepend(reference,read);
 
   const writer=document.getElementById('blog-preview');
   const hints=element('div','blog-research');
@@ -268,7 +250,7 @@
   document.querySelector('.blog-workspace').append(warning);
 
   function save(){
-   warning.hidden=window.ActivityAutosave.write(key,1,{profile:current?.id,bookmarks:[...kept],collapsedHabitats:[...collapsed]});
+   warning.hidden=window.ActivityAutosave.write(key,1,{profile:current?.id,bookmarks:[...kept],collapsedHabitats:[...collapsed],collapsedWordGroups:[...collapsedWordGroups]});
   }
   function name(profile,tag){
    const heading=english(tag,profile.name);
@@ -319,94 +301,99 @@
   function updateBookmark(){
    bookmarkButton?.setAttribute('aria-pressed',String(kept.has(current?.id)));
   }
-  function select(profile,focus){
-   current=profile;
-   save();
+  function showReadSelection(){
+   tab.click();
    renderRead();
    readContent.scrollTop=0;
-   focus().focus();
+   readHeading.querySelector('h1')?.focus({preventScroll:true});
   }
   function renderAnimalList(){
-   readContent.replaceChildren();
+   animalList.replaceChildren();
+   const query=animalSearch.value.trim().toLowerCase().replace(/\s+/g,' ');
    const groups=new Map();
    for(const profile of profiles){
-    if((habitatFilter.value&&!tags(profile,'habitat').includes(habitatFilter.value))||
-       (problemFilter.value&&!tags(profile,'problem').includes(problemFilter.value)))continue;
+    if(query&&![profile.name,profile.ja,profile.pronunciation].some(label=>label?.toLowerCase().includes(query)))continue;
     const primary=tags(profile,'habitat')[0];
     if(!groups.has(primary))groups.set(primary,[]);
     groups.get(primary).push(profile);
    }
-   search.classList.toggle('is-filtered',Boolean(habitatFilter.value||problemFilter.value));
-   clearFilters.disabled=!(habitatFilter.value||problemFilter.value);
    const order=[...habitats,...[...groups.keys()].filter(habitat=>!habitats.includes(habitat)).sort()];
    for(const habitat of order){
     if(!groups.has(habitat))continue;
     const group=element('section','blog-habitat-group');
-    const cards=element('div','blog-animal-grid');
-    cards.id=`blog-habitat-cards-${readContent.childElementCount}`;
-    const heading=element('h2');
-    const toggle=english('button',labelHabitat(habitat),'ah-button blog-habitat-toggle');
-    toggle.type='button';
-    toggle.setAttribute('aria-controls',cards.id);
-    toggle.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
-    function updateDisclosure(){
-     cards.hidden=collapsed.has(habitat);
-     toggle.setAttribute('aria-expanded',String(!cards.hidden));
-    }
-    toggle.onclick=()=>{
-     if(collapsed.has(habitat))collapsed.delete(habitat);
-     else collapsed.add(habitat);
-     updateDisclosure();
+    const cards=element('div','blog-reference-grid blog-animal-grid');
+    cards.id=`blog-habitat-cards-${animalList.childElementCount}`;
+    const heading=referenceDisclosure(labelHabitat(habitat),'en',cards,!query&&collapsed.has(habitat),hidden=>{
+     if(query)return;
+     if(hidden)collapsed.add(habitat);
+     else collapsed.delete(habitat);
      save();
-    };
-    updateDisclosure();
-    heading.append(toggle);
+    });
     for(const profile of groups.get(habitat)){
-     const card=element('button','ah-button ah-choice blog-animal-card');
+     const card=element('button','ah-button ah-choice blog-reference-card blog-animal-card');
      card.type='button';
      card.dataset.animal=profile.id;
-     card.append(art(profile.image),name(profile,'span'));
-     card.onclick=()=>select(profile,()=>read.querySelector('h1'));
+     const image=art(profile.image);
+     image.loading='lazy';
+     card.append(image,name(profile,'span'));
+     card.onclick=()=>{
+      current=profile;
+      selectedWord=undefined;
+      save();
+      showReadSelection();
+     };
      cards.append(card);
     }
     group.append(heading,cards);
-    readContent.append(group);
+    animalList.append(group);
    }
-   if(!groups.size)readContent.append(translate(element('p','blog-hint'),'No animals match these filters.'));
+   if(!groups.size)animalList.append(translate(element('p','blog-hint'),'No matching animals.'));
+  }
+  function detailHeading(name,ja,kana){
+   const heading=english('h1',name);
+   if(ja){
+    const gloss=element('strong','blog-animal-gloss',` ・ ${ja}`);
+    gloss.lang='ja';
+    heading.append(gloss);
+   }
+   if(kana){
+    const pronunciation=element('small','blog-animal-pronunciation',kana);
+    pronunciation.lang='ja';
+    heading.append(pronunciation);
+   }
+   heading.tabIndex=-1;
+   return heading;
   }
   function renderRead(){
    bookmarkButton=undefined;
    readHeading.replaceChildren();
    readContent.replaceChildren();
+   if(selectedWord){
+    const [term,en,ja,picture,equivalent,kana]=selectedWord;
+    const heading=detailHeading(term,equivalent,kana);
+    const title=element('div','blog-profile-heading');
+    title.append(heading);
+    readHeading.append(title);
+    const detail=element('div','blog-profile-section blog-profile-copy blog-word-detail');
+    if(picture)detail.append(dictionaryPicture(picture));
+    const language=document.documentElement.lang==='ja'?'ja':'en';
+    const definition=element('p','',language==='ja'?ja:en);
+    definition.lang=language;
+    detail.append(definition);
+    readContent.append(detail);
+    return;
+   }
    if(!current){
-    const title=element('div','blog-read-title');
     const heading=english('h1',config.title);
-    heading.insertAdjacentHTML('afterbegin',encyclopediaIcon);
-    title.append(heading,listActions);
-    readHeading.append(title,readHint);
-    renderAnimalList();
+    heading.tabIndex=-1;
+    readHeading.append(heading,readHint);
     return;
    }
 
    const profile=current;
-   const back=element('button','ah-button ah-button-icon');
-   back.type='button';
-   back.dataset.i18nAriaLabel='All animals';
-   back.dataset.i18nTitle='All animals';
-   const backLabel=window.ActivityHubI18n.t('All animals');
-   back.setAttribute('aria-label',backLabel);
-   back.title=backLabel;
-   back.innerHTML=encyclopediaIcon;
-   back.onclick=()=>select(undefined,()=>read.querySelector(`[data-animal="${profile.id}"]`));
-   const heading=name(profile,'h1');
-   if(profile.pronunciation){
-    const pronunciation=element('small','blog-animal-pronunciation',profile.pronunciation);
-    pronunciation.lang='ja';
-    heading.insertBefore(pronunciation,heading.querySelector('.blog-animal-gloss'));
-   }
-   heading.tabIndex=-1;
+   const heading=detailHeading(profile.name,profile.ja,profile.pronunciation);
    const profileHeading=element('div','blog-profile-heading');
-   profileHeading.append(back,heading);
+   profileHeading.append(heading);
    if(profile.category){
     const badge=translate(element('span','blog-profile-category'),profile.category);
     profileHeading.append(badge);
@@ -427,7 +414,7 @@
    };
    bookmarkButton=keep;
    const profileActions=element('div','blog-read-actions');
-   if(profileDictionary)profileActions.append(profileDictionary);
+
    profileActions.append(keep);
    profileHeading.append(profileActions);
    readHeading.append(profileHeading);
@@ -530,10 +517,16 @@
    galleryBody.scrollTop=scrollTop;
   }
 
+  renderAnimalList();
   renderRead();
   renderNotes();
   document.addEventListener('activityhub:languagechange',renderNotes);
-  document.addEventListener('activityhub:languagechange',renderReadHint);
+  document.addEventListener('activityhub:languagechange',()=>{
+   renderReadHint();
+   animalSearch.placeholder=window.ActivityHubI18n.t('Search animals');
+   renderWords();
+   if(selectedWord)renderRead();
+  });
   return {
    renderDesign,
    placeNotes(container=hints){container.prepend(notes);},

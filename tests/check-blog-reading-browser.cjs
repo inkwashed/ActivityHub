@@ -22,32 +22,46 @@ const draft = 'Let’s save the sea turtles.\nSea turtles live in the sea.\nPlas
     assert.equal(await page.locator('[data-animal=przewalskis-horses]').count(),0);
     assert.equal(await page.locator('[data-animal=bornean-orangutans]').count(),0);
     assert.deepEqual((await page.locator('.blog-habitat-group h2').allTextContents()).slice(0,2),['The Ice','The Sea']);
-    await page.getByRole('button',{name:'Filter animals'}).click();
-    const animalFilters=page.getByRole('dialog',{name:'Filter animals'});
-    await animalFilters.getByLabel('Habitat').selectOption('forests');
-    await animalFilters.getByLabel('Problem').selectOption('global warming');
-    await animalFilters.getByRole('button',{name:'Done'}).click();
+    const animalSearch=page.getByRole('searchbox',{name:'Search animals'});
+    await animalSearch.fill('Komodo');
     assert.equal(await page.locator('[data-animal=komodo-dragons]').count(),1);
     assert.equal(await page.locator('[data-animal=sea-turtles]').count(),0);
-    await page.getByRole('button',{name:'Filter animals'}).click();
-    await animalFilters.getByRole('button',{name:'Clear filters'}).click();
-    await animalFilters.getByRole('button',{name:'Done'}).click();
+    await animalSearch.fill('no such animal');
+    assert.ok(await page.getByText('No matching animals.').isVisible());
+    await animalSearch.fill('');
     assert.equal(await page.locator('.blog-animal-card').count(),33);
 
     await page.setViewportSize({ width: 320, height: 568 });
     assert.equal(await page.locator('.blog-read-footer').innerText(), 'My Encyclopedia - Animals');
-    const scrollCheck=await page.locator('.blog-read-content').evaluate(content=>{
-      const heading=content.previousElementSibling,footer=content.nextElementSibling;
-      const top=heading.getBoundingClientRect().top,bottom=footer.getBoundingClientRect().bottom;
+    const scrollCheck=await page.locator('#blog-encyclopedia-list .blog-reference-list').evaluate(content=>{
+      const selector=document.querySelector('.blog-reference-selector');
+      const top=selector.getBoundingClientRect().top;
       content.scrollTop=content.scrollHeight;
-      return content.scrollTop>0 && top===heading.getBoundingClientRect().top && bottom===footer.getBoundingClientRect().bottom;
+      return content.scrollTop>0 && top===selector.getBoundingClientRect().top;
     });
-    assert.ok(scrollCheck, 'The cards scroll independently of the heading and footer.');
+    assert.ok(scrollCheck, 'The cards scroll independently of the reference selector.');
 
     for (const [width, height] of [[320, 568], [768, 1024], [1024, 768], [1366, 900]]) {
       await page.setViewportSize({ width, height });
       for (const tab of ['#tab-read', '#tab-write']) {
         await page.click(tab);
+        if(tab==='#tab-read'){
+          for(const source of ['Encyclopedia','Dictionary']){
+            await page.getByRole('button',{name:source,exact:true}).click();
+            const grid=page.locator('.blog-reference-grid:visible').first();
+            const columns=await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+            assert.equal(columns,width>=600&&width<900?4:2);
+            const artSize=await grid.locator('.blog-reference-card').first().evaluate(card=>{
+              const image=card.querySelector('img').getBoundingClientRect();
+              const style=getComputedStyle(card);
+              const innerWidth=card.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+              return {width:image.width,height:image.height,innerWidth};
+            });
+            assert.ok(Math.abs(artSize.width-artSize.innerWidth)<=1, JSON.stringify(artSize));
+            assert.ok(Math.abs(artSize.width-artSize.height)<=1, JSON.stringify(artSize));
+          }
+          await page.getByRole('button',{name:'Encyclopedia',exact:true}).click();
+        }
         const fit = await page.locator('[role=tabpanel]:visible').evaluate(panel => ({
           panel: panel.scrollWidth - panel.clientWidth,
           page: document.documentElement.scrollWidth - innerWidth
@@ -55,10 +69,35 @@ const draft = 'Let’s save the sea turtles.\nSea turtles live in the sea.\nPlas
         assert.ok(fit.panel <= 1 && fit.page <= 1, JSON.stringify(fit));
       }
     }
-    await page.click('#tab-read');
+    const referenceNav = await page.locator('.blog-reference-selector').boundingBox();
+    const mainNav = await page.locator('.blog-switch').boundingBox();
+    const referencePane = await page.locator('.blog-reference').boundingBox();
+    assert.equal(referenceNav.y, mainNav.y);
+    assert.equal(referenceNav.x, referencePane.x);
+    assert.equal(referenceNav.width, referencePane.width);
+    await page.click('#tab-write');
+    await page.getByRole('button',{name:'Dictionary',exact:true}).click();
+    const animalsCategory=page.getByRole('button',{name:'Sea animals',exact:true});
+    assert.equal(await animalsCategory.getAttribute('aria-expanded'),'true');
+    await animalsCategory.click();
+    assert.equal(await animalsCategory.getAttribute('aria-expanded'),'false');
+    assert.equal(await page.getByRole('button',{name:'sea turtle',exact:true}).isVisible(),false);
+    await page.reload();
+    await page.getByRole('button',{name:'Dictionary',exact:true}).click();
+    assert.equal(await animalsCategory.getAttribute('aria-expanded'),'false');
+    const wordSearch=page.getByRole('searchbox',{name:'Search words'});
+    await wordSearch.fill('sea turtle');
+    assert.equal(await animalsCategory.getAttribute('aria-expanded'),'true');
+    await wordSearch.fill('');
+    assert.equal(await animalsCategory.getAttribute('aria-expanded'),'false');
+    await wordSearch.fill('sea turtle');
+    await page.getByRole('button',{name:'sea turtle',exact:true}).click();
+    assert.equal(await page.locator('#tab-read').getAttribute('aria-selected'),'true');
+    assert.match(await page.locator('#blog-read h1').innerText(),/^sea turtle\s+シー タートル$/);
+    assert.ok(await page.locator('.blog-word-detail p').innerText());
+    await page.getByRole('button',{name:'Encyclopedia',exact:true}).click();
     await page.click('[data-animal=tigers]');
     assert.equal(await page.locator('.blog-profile-category').innerText(), 'Animal');
-    await page.getByRole('button', { name: 'All animals', exact: true }).click();
     await page.click('[data-animal=sea-turtles]');
     assert.equal(await page.locator('.blog-profile-category').innerText(), 'Sea animal');
     assert.deepEqual(await page.locator('#blog-read h2').allTextContents(), [
@@ -122,7 +161,6 @@ const draft = 'Let’s save the sea turtles.\nSea turtles live in the sea.\nPlas
 
     await page.click('#tab-read');
     assert.match(await page.locator('#blog-read h1').innerText(), /sea turtles/);
-    await page.getByRole('button', { name: 'All animals', exact: true }).click();
     await page.click('[data-animal=giant-pandas]');
     await page.locator('.blog-keep-note').click();
     await page.click('#tab-write');
