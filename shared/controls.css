@@ -143,4 +143,3 @@ body>header{position:sticky;top:0;z-index:10;background-color:var(--ah-canvas)}
 dialog:not([open]){display:none!important}
 
 /* Manual reduced-activity access stays inside the activity scroll region. */
-.basic-mode-link{margin:12px;text-align:center;font-size:14px}

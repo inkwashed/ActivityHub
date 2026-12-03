@@ -6,7 +6,7 @@ function setup(pointer,raw){
  const context={window:{PointerEvent:pointer?function(){}:undefined,addEventListener:(k,f)=>winEvents[k]=f},navigator:{language:'en'},document,localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)}};vm.createContext(context);
  for(const file of ['shared/builder-basic-compat.js','apps/paper-craft/config.js','apps/paper-craft/background.js','shared/builder-basic-catalog.js','apps/paper-craft/basic-workspace.js'])vm.runInContext(fs.readFileSync(file,'utf8'),context);
  const ready=context.window.BasicBuilder.onReady;let api;context.window.BasicBuilder.onReady=a=>{api=a;ready(a)};vm.runInContext(fs.readFileSync('shared/builder-basic.js','utf8'),context);
- assert.equal(document.getElementById('basic-edit-tools').children.filter(n=>n.attrs['data-basic-action']).length,8,'editing tools mount in the static rail');
+ assert.equal(document.getElementById('basic-edit-tools').children.filter(n=>n.attrs['data-basic-action']).length,9,'editing tools mount in the static rail');
  const choice=id=>nodes.find(n=>n.attrs['data-basic-item']===id).onclick(),tool=id=>nodes.find(n=>n.attrs['data-basic-action']===id).onclick();
  const event=(item,x=310,y=220)=>({target:{getAttribute:k=>k==='data-basic-piece'?String(item.id):null},clientX:x,clientY:y,pointerId:1,button:0,preventDefault(){}});
  return {api,nodes,docEvents,docOptions,winEvents,memory,choice,tool,event,preview:ids['basic-preview'],key:'letseigo.builder.basic.paper-craft.v1',context,document};
@@ -50,4 +50,28 @@ console.log('PASS previous fixed Basic draft migrates to independent PLAY pieces
  s.preview.events.pointerdown(s.event(item));assert.equal(pane.scrollTop,10,'selection does not scroll during drag');s.docEvents.pointerup(s.event(item,350,220));assert.equal(pane.scrollTop,378,'release reveals editing/color controls in right pane');
  let reveals=0;s.context.window.getComputedStyle=()=>({overflowY:'visible'});field.scrollIntoView=()=>reveals++;s.preview.events.pointerdown(s.event(item));assert.equal(reveals,0);s.docEvents.pointerup(s.event(item));assert.equal(reveals,1,'stacked view reveals controls only after release');
  console.log('PASS selection reveals color controls after release, with pane-only scrolling in split layout.');
+}
+
+{
+ const s=setup(true),field=s.document.getElementById('basic-group-shapes'),button={style:{}};field.querySelectorAll=()=>[button];s.context.window.getComputedStyle=node=>node===field?{paddingLeft:'0',paddingRight:'0'}:{fontSize:'14'};
+ for(const [width,columns] of [[500,5],[400,4],[300,3],[200,2]]){field.clientWidth=width;s.api.render();assert.equal(button.style.width,'calc('+100/columns+'% - 8px)');}
+ s.context.window.getComputedStyle=node=>node===field?{paddingLeft:'0',paddingRight:'0'}:{fontSize:'28'};field.clientWidth=500;s.api.render();assert.equal(button.style.width,'calc(50% - 8px)','enlarged text keeps wider cards');
+ console.log('PASS choice columns adapt from actual panel width and enlarged text without container queries.');
+}
+{
+ const s=setup(true);s.choice('triangle');s.choice('N');s.tool('larger');s.tool('right');s.tool('backward');s.api.state.items[0].color='pink';s.api.state.background={pattern:'dots',color:'purple'};s.api.save();const items=JSON.stringify(s.api.state.items),bg=JSON.stringify(s.api.state.background),selected=s.api.state.selected,button=s.document.getElementById('basic-reset');
+ button.onclick();assert.equal(s.api.state.items.length,0);assert.equal(button.getAttribute('aria-label'),'Restore');assert.equal(JSON.parse(s.memory.get(s.key)).items.length,0,'cleared creation persists');
+ button.onclick();assert.equal(JSON.stringify(s.api.state.items),items);assert.equal(JSON.stringify(s.api.state.background),bg);assert.equal(s.api.state.selected,selected);assert.equal(button.getAttribute('aria-label'),'Reset');
+ button.onclick();s.choice('circle');assert.equal(button.getAttribute('aria-label'),'Reset','new creation replaces temporary recovery');button.onclick();button.onclick();assert.equal(s.api.state.items.length,1);assert.equal(s.api.state.items[0].type,'circle');
+ button.onclick();s.api.state.background.pattern='stars';s.api.render();s.api.save();assert.equal(button.getAttribute('aria-label'),'Reset','background edit invalidates earlier recovery');
+ button.onclick();assert.equal(button.getAttribute('aria-label'),'Restore','background-only creation can be recovered');button.onclick();assert.equal(s.api.state.background.pattern,'stars');
+ const persisted=s.memory.get(s.key),render=s.context.window.BasicBuilder.render;let fail=true;s.context.window.BasicBuilder.render=function(state){if(fail){fail=false;throw Error('render failure');}return render(state);};button.onclick();assert.equal(button.getAttribute('aria-label'),'Restore');assert.equal(s.memory.get(s.key),persisted,'failed reset does not overwrite saved creation');s.api.save();assert.equal(s.memory.get(s.key),persisted,'writes pause until successful recovery');button.onclick();assert.equal(s.api.state.background.pattern,'stars');assert.equal(button.getAttribute('aria-label'),'Reset');assert.equal(s.memory.get('letseigo.app.paper-craft'),'FULL');
+ console.log('PASS Basic Reset/Restore transforms/colors/order/selection/background, edit invalidation, background-only recovery and render-failure retry/save guard.');
+}
+
+{
+ const s=setup(true);s.choice('N');const piece=s.api.state.items[0];assert.equal(piece.flip,false);s.tool('flip');assert.equal(piece.flip,true);assert.match(s.document.getElementById('basic-preview').innerHTML,/scale\(-1 1\)/);s.tool('duplicate');assert.equal(s.api.state.items[1].flip,true);
+ const reload=setup(true,JSON.parse(s.memory.get(s.key)));assert.equal(reload.api.state.items[0].flip,true);const reset=reload.document.getElementById('basic-reset');reset.onclick();reset.onclick();assert.equal(reload.api.state.items[0].flip,true);reload.tool('flip');assert.equal(reload.api.state.items.filter(p=>p.id===reload.api.state.selected)[0].flip,false);
+ const malformed=setup(false,{items:[{type:'N',flip:'yes'}]});assert.equal(malformed.api.state.items[0].flip,false);assert.equal(s.memory.get('letseigo.app.paper-craft'),'FULL');
+ console.log('PASS Flip mirrors SVG, survives duplicate/reload/Reset-Restore and validates old/malformed drafts.');
 }

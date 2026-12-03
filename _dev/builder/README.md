@@ -90,7 +90,7 @@ The nine-control layer-arrow toolbar now consumes the shared editor/workspace po
 
 ## Basic Mode fallback
 
-`basic.html` opens automatically through the early startup guard when required browser features are missing, initialization fails, or startup stalls. The normal page also offers a manual Basic Mode link. Shared `builder-basic-catalog.js` reads this app's maintained vocabulary/art, while `builder-basic.js/css` provide reduced choices and a fixed-flow preview without dialogs, container sizing, drag/pinch or photo export. Basic drafts use a separate key and never replace full-mode creations or Profile. My Town's direction exercise is phrase practice, not automatic map routing. See docs/WORKFLOW.md → Builder Basic Mode for shared ownership and limitations.
+`basic.html` opens automatically through the early startup guard when required browser features are missing, initialization fails, or startup stalls. Manual access uses `index.html?basic=1` or the direct `basic.html` URL; regular pages do not display a Basic Mode link. Shared `builder-basic-catalog.js` reads this app's maintained vocabulary/art, while `builder-basic.js/css` provide reduced choices and a fixed-flow preview without dialogs, container sizing, drag/pinch or photo export. Basic drafts use a separate key and never replace full-mode creations or Profile. My Town's direction exercise is phrase practice, not automatic map routing. See docs/WORKFLOW.md → Builder Basic Mode for shared ownership and limitations.
 
 Verification: `node tests/check-builder-basic.cjs` covers catalogue helpers, choices/art, reload/reset, isolated/blocked storage and automatic redirect conditions using DOM fixtures. Real-browser and older physical-device checks remain separate requirements.
 

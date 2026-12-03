@@ -43,3 +43,37 @@
  .basic-craft .basic-choice-pane{display:flex;flex-direction:column;flex:3 1 0;min-height:0;margin:0}
  .basic-craft .basic-choice-pane>#basic-choices{flex:1;min-height:0;overflow:auto}
 }
+
+/* Four choices per row where four usable touch targets fit. */
+.basic-craft #basic-group-shapes .basic-choice,.basic-craft #basic-group-letters .basic-choice{width:calc(25% - 8px);min-width:44px;min-height:80px;overflow-wrap:break-word}
+.basic-craft #basic-group-shapes .basic-choice svg,.basic-craft #basic-group-letters .basic-choice svg{max-width:100%}
+@media(max-width:22.4375em){
+ .basic-craft #basic-group-shapes .basic-choice,.basic-craft #basic-group-letters .basic-choice{width:calc(33.333% - 8px)}
+}
+
+/* Match regular choice cards and section rhythm; retain plain-flow fieldsets. */
+.basic-craft #basic-options fieldset{border:0;border-radius:0;padding:0;margin:0 0 18px}
+.basic-craft #basic-options legend{padding:0;margin:0 0 8px;font-size:18px;font-weight:700;line-height:1.4}
+.basic-craft #basic-options legend .ah-section-number{margin-right:8px}
+.basic-craft .basic-choice{font:inherit;font-size:14px;line-height:1.25;gap:4px;padding:6px 4px;border-radius:var(--ah-radius-control,12px)}
+.basic-craft .basic-choice svg{width:48px;height:48px}
+.basic-craft #basic-group-shapes .basic-choice,.basic-craft #basic-group-letters .basic-choice{min-height:84px}
+.basic-craft .basic-choice-pane{border-radius:var(--ah-radius-panel,24px)}
+.basic-craft .basic-choice-pane>.basic-tabs{margin:6px;border-bottom:1px solid var(--ah-border);padding:4px;gap:4px}
+.basic-craft .basic-choice-pane>.basic-tabs a{flex:1 1 70px;font-size:14px;padding:8px 6px}
+.basic-craft .basic-color{border-radius:var(--ah-radius-control,12px);border-width:2px}
+.basic-craft select{border-radius:var(--ah-radius-control,12px);padding:8px}
+.basic-craft #basic-help{color:var(--ah-muted);font-size:14px;line-height:1.45;margin-bottom:14px}
+.basic-craft #basic-status{font-size:14px;line-height:1.4;color:var(--ah-muted)}
+.basic-craft #basic-reset{width:100%;margin:6px 0}
+.basic-craft .basic-save-actions,.basic-craft .basic-image-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.basic-craft .basic-save-actions>*{flex:1;min-height:44px}
+.basic-craft .basic-save-actions #basic-reset{width:auto;margin:0}
+.basic-craft #basic-image-panel{padding:12px;border:1px solid var(--ah-divider);border-radius:var(--ah-radius-panel);margin:12px 0}
+.basic-craft #basic-image-panel[hidden]{display:none!important}
+.basic-craft #basic-image-panel p{font-size:14px;line-height:1.5}
+.basic-craft #basic-image-preview{display:block;width:100%;height:auto;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+
+.basic-craft .basic-save-actions img{width:22px;height:22px;flex:none}
+
+.basic-craft .basic-image-actions img{width:22px;height:22px;flex:none}
