@@ -1,5 +1,5 @@
 /* Optional reading and research regions in the normal Blog panels. */
-.blog-panel.blog-read{--blog-vocabulary-tint:color-mix(in srgb,var(--ah-selected),var(--ah-selected-border) 19%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;scrollbar-gutter:auto}
+.blog-panel.blog-read{--blog-vocabulary-tint:color-mix(in srgb,var(--ah-selected),var(--ah-selected-border) 19%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;scrollbar-gutter:auto;padding-bottom:4px}
 .blog-read-heading{padding-bottom:8px;border-bottom:1px solid var(--ah-divider)}
 .blog-read-heading h1{margin:0}
 .blog-read-content{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:6px}

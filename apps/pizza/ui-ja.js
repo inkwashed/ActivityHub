@@ -1,4 +1,5 @@
 window.ActivityHubI18n.register({
+  "Create": "作る",
   "YOU'RE THE CHEF!": "きみがシェフ！",
   "Let's make a pizza!": "ピザを作ろう！",
   "Choose a sauce": "ソースを選ぼう",
@@ -42,12 +43,17 @@ window.ActivityHubI18n.register({
   "Close help": "説明を閉じる"
 });
 
-window.ActivityHubI18n.register({"Sauce":"ソース","Toppings":"トッピング"});
+window.ActivityHubI18n.register({
+  "Create": "作る","Sauce":"ソース","Toppings":"トッピング"});
 
-window.ActivityHubI18n.register({"Previous toppings":"前のトッピング","Next toppings":"次のトッピング"});
+window.ActivityHubI18n.register({
+  "Create": "作る","Previous toppings":"前のトッピング","Next toppings":"次のトッピング"});
 
-window.ActivityHubI18n.register({"Add one piece, then drag it. Pinch with two fingers or use + and − to change its size. PLAY counts small, medium, and big pieces.":"材料を追加して動かそう。2本の指で広げたり縮めたり、＋と−で大きさを変えられます。PLAYではsmall・medium・bigごとに数を数えます。"});
+window.ActivityHubI18n.register({
+  "Create": "作る","Add one piece, then drag it. Pinch with two fingers or use + and − to change its size. PLAY counts small, medium, and big pieces.":"材料を追加して動かそう。2本の指で広げたり縮めたり、＋と−で大きさを変えられます。PLAYではsmall・medium・bigごとに数を数えます。"});
 
-window.ActivityHubI18n.register({"About LEARN mode":"LEARNモードの使い方","Choose a sauce, then tap toppings to add more. Three dots means extra; tap once more to remove. Read your order aloud. Try HARD for more detailed sentences.":"ソースを選んで、トッピングをタップすると量が増えます。点が3つになったら、もう一度タップすると取り除けます。注文を声に出して読んでみよう。HARDでは、量も伝える文に挑戦できます。"});
+window.ActivityHubI18n.register({
+  "Create": "作る","About LEARN mode":"LEARNモードの使い方","Choose a sauce, then tap toppings to add more. Three dots means extra; tap once more to remove. Read your order aloud. Try HARD for more detailed sentences.":"ソースを選んで、トッピングをタップすると量が増えます。点が3つになったら、もう一度タップすると取り除けます。注文を声に出して読んでみよう。HARDでは、量も伝える文に挑戦できます。"});
 
-window.ActivityHubI18n.register({"Play mode.": "PLAYモード。", "About difficulty": "難しさについて", "Choose a sauce, then tap toppings to add more. Three dots means extra; tap again to remove.": "ソースを選んで、トッピングをタップすると量が増えます。点が3つで多めになり、もう一度タップすると取り除けます。", "Tap toppings to add pieces. Drag to arrange; pinch or use the tools to resize. Use the item menu to bring hidden pieces into view. Use the layer arrows to move a piece forward or backward one layer.": "トッピングをタップして追加します。ドラッグで移動し、ピンチやボタンで大きさを変えます。隠れた材料は選択メニューから選ぶと見える場所に移動します。", "EASY names toppings. HARD adds a little bit of, some, or a lot of. In PLAY, amounts follow piece counts, not piece size.": "EASYではトッピングの名前を伝えます。HARDでは a little bit of、some、a lot of で量も伝えます。PLAYの量は、大きさではなく材料の個数で決まります。"});
+window.ActivityHubI18n.register({
+  "Create": "作る","Play mode.": "PLAYモード。", "About difficulty": "難しさについて", "Choose a sauce, then tap toppings to add more. Three dots means extra; tap again to remove.": "ソースを選んで、トッピングをタップすると量が増えます。点が3つで多めになり、もう一度タップすると取り除けます。", "Tap toppings to add pieces. Drag to arrange; pinch or use the tools to resize. Use the item menu to bring hidden pieces into view. Use the layer arrows to move a piece forward or backward one layer.": "トッピングをタップして追加します。ドラッグで移動し、ピンチやボタンで大きさを変えます。隠れた材料は選択メニューから選ぶと見える場所に移動します。", "EASY names toppings. HARD adds a little bit of, some, or a lot of. In PLAY, amounts follow piece counts, not piece size.": "EASYではトッピングの名前を伝えます。HARDでは a little bit of、some、a lot of で量も伝えます。PLAYの量は、大きさではなく材料の個数で決まります。"});

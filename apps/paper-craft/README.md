@@ -124,3 +124,15 @@ Artwork edits invalidate the preview and cancel pending generation; selection ch
 Run `tests/check-paper-craft-basic-image.cjs` for framing/state and generation-lifecycle fixtures, plus `tests/check-paper-craft-basic-image-browser.cjs` for actual canvas/PNG behavior when Chrome is available. Browser launch remains blocked in the current environment; source/mock checks are not physical saving tests.
 
 The primary actions use student-facing Reset/Restore and Save labels, with the same shared reset and camera icons as regular mode. Reset and Restore retain the regular app's same reset icon while their text and accessible name change. Save opens the inline image preview described above.
+
+The regular Pieces heading keeps its LEARN/PLAY switch and info button grouped at the right edge in both modes (`styles.css`, `.build-mode-controls` automatic left margin). The group may wrap together on narrow screens; Basic Mode has its own navigation and does not own this rule.
+
+### Create / Listen panels
+
+The regular app now uses shared `builder-split-panels.css/js`, after `finish.js` initializes the panel workspace. Create keeps its centered 24px title, LEARN/PLAY and help in a fixed header, the Pieces heading, picker, Shapes/Letters/Background selector and color controls in a scrolling body, and Reset/Save fixed below. Listen places the speaker beside its title and EASY/HARD with help at the right, above a separately scrolling sentence. This supersedes the previous Pieces/Color heading positions for the mode and difficulty switches. Roomy screens use approximately 75% Create / 25% Listen, an 8px gap and a 140px Listen minimum; narrow/very-short screens retain page flow. Artwork, backgrounds, per-piece colors, LEARN placements, independent creations, audio, drafts, exports and Basic Mode retain their existing behavior. Run `tests/check-builder-split-panels.cjs` and `tests/check-paper-craft.cjs`; browser and physical iPad visual/scroll validation remains pending.
+
+Regular Shapes/Letters choices now fit one through five columns to actual panel width with CSS Grid auto-fill: approximately 96px minimum card width at default text size (6rem), 6px gaps and a five-column cap. Enlarged text reduces the count naturally; unsupported CSS math retains the existing four-column fallback. Background patterns retain their existing layout.
+
+Shape Builder alone opts into `data-header-picker="true"`: the existing PLAY piece selector sits between Create and LEARN/PLAY, remains hidden in LEARN, and retains its accessible label and selection/reveal handler. Its width flexes up to 180px, wrapping with the header when needed. Other Builders keep their current picker positions pending review.
+
+The category tray has no duplicate help button; mode instructions remain available from the Create header info button.

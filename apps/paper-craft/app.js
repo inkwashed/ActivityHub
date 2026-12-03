@@ -53,8 +53,6 @@
  const b=window.craftBuilder=new CraftBuilder(document.querySelector('#builder'),config);
  b.creative=new CreativeBuilder(b,{scene:'#craft-scene',workspace:'#craft-workspace',menuBody:'.pizza-menu-body',menu:'#craft-menu',resetMessage:'Paper cleared.',art:item=>{item.color ||= config.toppings.find(x=>x.id===item.topping).color;return art(item.topping,item.color)},onSelect:()=>b.updateSentence(),onBackgroundSelect:()=>{b.learnSelected=null;b.refreshColors()},help:{play:help,learn:'Tap shapes or letters to add or remove one in its fixed place. Select a piece in the picture to change its color. Choose Background to change the paper. EASY names your pieces; HARD adds colors.'}});
  b.creative.updateHelp();
- const helpDialog=document.querySelector('#free-info-dialog');
- document.querySelector('#craft-help').addEventListener('click',()=>helpDialog.showModal());
  document.querySelector('#difficulty-info').addEventListener('click',()=>document.querySelector('#difficulty-info-dialog').showModal());
  document.querySelector('#difficulty-info-close').addEventListener('click',()=>document.querySelector('#difficulty-info-dialog').close());
  for(const [name,hex] of Object.entries(colors)){

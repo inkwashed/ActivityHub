@@ -1,4 +1,5 @@
 window.ActivityHubI18n.register({
+  "Create": "作る",
  'Play mode.':'PLAYモード。','About difficulty':'難しさについて',
  'EASY names your supplies. HARD adds colors. Repeated items are counted. Choose either difficulty in LEARN or PLAY.':'EASYでは道具の名前、HARDでは色も文に入ります。同じ道具が複数あると数も入ります。LEARN・PLAYのどちらでも難しさを選べます。',
  'Play mode':'プレイモード','About LEARN mode':'LEARNモードについて','About PLAY mode':'PLAYモードについて','Close help':'説明を閉じる','Close preview':'プレビューを閉じる','Tap to remove.':'タップして削除。','Add one piece.':'1つ追加。','Select a piece':'道具を選ぶ','Edit ingredient':'道具を編集','Learn mode.':'LEARNモード。','Play mode. Easy language is on.':'PLAYモード。かんたんな英語を使います。','Listen to your order':'文を聞く',
