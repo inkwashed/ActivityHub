@@ -8,8 +8,10 @@ for(const folder of folders)for(const [width,height] of [[1133,744],[768,1024],[
   const layout=await p.evaluate(()=>{const main=document.querySelector('.basic-content'),nav=document.querySelector('.basic-navigation');return {width:document.documentElement.scrollWidth,viewport:innerWidth,navBottom:nav.getBoundingClientRect().bottom,mainTop:main.getBoundingClientRect().top,overflow:getComputedStyle(main).overflowY};});
   assert(layout.width<=layout.viewport+1,folder+' horizontal overflow');assert(layout.mainTop>=layout.navBottom-1,folder+' navigation overlaps content');
   if(height>300){
+   const craftSplit=folder==='apps/paper-craft'&&width>=740&&height>=500;
    const split=folder==='myblog/NH6-6'&&width>=864&&height>=512;
-   assert.equal(layout.overflow,split?'hidden':'auto');
+   assert.equal(layout.overflow,split||craftSplit?'hidden':'auto');
+   if(craftSplit){const paper=p.locator('#basic-create'),choices=p.locator('#basic-choices'),before=await paper.boundingBox(),rail=p.locator('#basic-edit-tools'),railBefore=await rail.boundingBox();assert(railBefore.x>=before.x+before.width-1,'rail follows canvas');assert(railBefore.x+railBefore.width<=(await choices.boundingBox()).x+1,'rail precedes choices');assert.equal(await rail.evaluate(el=>getComputedStyle(el).flexDirection),'column');const panelBox=await p.locator('.basic-choice-pane').boundingBox(),tabsBox=await p.locator('.basic-tabs').boundingBox();assert(Math.abs(tabsBox.x-panelBox.x)<=2&&Math.abs(tabsBox.width-panelBox.width)<=2,'section links align with right pane');assert(Math.abs(before.width/(before.width+panelBox.width)-.4)<.04,'roughly 40/60 play/options split');assert.equal(await choices.evaluate(el=>getComputedStyle(el).overflowY),'auto');await choices.evaluate(el=>{el.scrollTop=el.scrollHeight;});assert.deepEqual(await paper.boundingBox(),before,'paper stays fixed during choices scroll');assert.deepEqual(await rail.boundingBox(),railBefore,'editing rail stays fixed during choices scroll');const svg=await p.locator('#basic-preview>svg').boundingBox();assert(svg.width>200&&svg.height>200,'usable paper canvas');}
    const before=await p.locator('.basic-navigation').boundingBox();
    if(split){
     const reference=p.locator('.basic-reference-pane');
