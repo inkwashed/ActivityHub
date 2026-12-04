@@ -30,9 +30,25 @@
     while(used.has(uid))uid+='-x';used.add(uid);image.uid=uid;
    });
    const columns=config.designGridColumns||3;
-   const restoreLayout=layout=>columns===6&&raw?.designGridColumns!==6&&Array.isArray(layout)?
+   const restoreLayout=layout=>columns>=6&&[undefined,3].includes(raw?.designGridColumns)&&Array.isArray(layout)?
     layout.map(block=>block&&{...block,col:Number.isInteger(block.col)?block.col*2:block.col,w:Number.isInteger(block.w)?block.w*2:block.w}):layout;
-   return {fields,images,...(config.designGridColumns?{designGridColumns:columns}:{}),...(config.mode==='guided'?{showHelp,typedRows,inputMode:raw?.inputMode==='write'?'write':'type',ink,inkSheets:window.BlogInk.normalizeSheets(raw?.inkSheets,ink),inkLayout:window.BlogLayout.normalize(restoreLayout(raw?.inkLayout),images,'',ink,columns)}:{}),layout:window.BlogLayout.normalize(restoreLayout(raw?.layout),images,fields.body,null,columns)};
+   const L=window.BlogLayout;
+   const guided=config.mode==='guided';
+   const restoreGrid=(value,layout)=>{
+    const size=L.gridSize(guided?value:null);
+    const previousColumns=raw?.designGridColumns;
+    if(guided&&[6,8].includes(previousColumns)&&(size.extraColumns||Array.isArray(layout))){
+     return L.gridSize({...size,extraColumns:previousColumns+size.extraColumns-columns});
+    }
+    return size;
+   };
+   const layoutGrid=restoreGrid(raw?.layoutGrid,raw?.layout);
+   const inkLayoutGrid=restoreGrid(raw?.inkLayoutGrid,raw?.inkLayout);
+   return {fields,images,...(config.designGridColumns?{designGridColumns:columns}:{}),
+    ...(guided?{showHelp,typedRows,inputMode:raw?.inputMode==='write'?'write':'type',ink,
+     inkSheets:window.BlogInk.normalizeSheets(raw?.inkSheets,ink),layoutGrid,inkLayoutGrid,
+     inkLayout:L.normalize(restoreLayout(raw?.inkLayout),images,'',ink,columns,columns+inkLayoutGrid.extraColumns,true)}:{}),
+    layout:L.normalize(restoreLayout(raw?.layout),images,fields.body,null,columns,columns+layoutGrid.extraColumns,guided)};
   }
   return {fields,images};
  }
@@ -502,14 +518,14 @@
   });
   if(config.mode==='guided')inkEditor=window.BlogInk.mount({host:$('blog-handwriting'),getState:()=>state,save:persist,config,openSentence});
   document.addEventListener('activityhub:languagechange',()=>{render();avatar();});avatar();render();
-  if(config.design){designer=window.BlogDesign({getState:()=>state,save:persist,source,imageName,columns:config.designGridColumns});designer.refresh();setView(viewButtons[0]);}
+  if(config.design){designer=window.BlogDesign({getState:()=>state,save:persist,source,imageName,columns:config.designGridColumns,landscape:config.mode==='guided'});designer.refresh();setView(viewButtons[0]);}
   function snapshotAvatar(){
    const svg=$('blog-avatar').querySelector('svg');
    if(!svg)return $('blog-avatar').querySelector('img').src;
    const copy=svg.cloneNode(true);copy.setAttribute('width','512');copy.setAttribute('height','512');
    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));
   }
-  window.BuilderPhoto({builder:()=>{avatar();return {activityTitle:config.title,authorFirst:config.mode==='free',title:config.mode==='free'?(state.fields.title.trim()||t('My blog')):config.title,name:$('blog-author-name').textContent,avatar:snapshotAvatar(),images:state.images.map(source),photoKeys:state.images.map(image=>'photo:'+image.uid),design:designer?.plan(),sentences:sentences(config,state)};},canvas:window.BlogSnapshot,imageSelector:'#blog-snapshot',messages:{making:'Making your snapshot…',error:'The snapshot could not be made. Please close this preview and try again.'}});
+  window.BuilderPhoto({builder:()=>{avatar();return {activityTitle:config.title,landscape:config.mode==='guided',authorFirst:config.mode==='free',title:config.mode==='free'?(state.fields.title.trim()||t('My blog')):config.title,name:$('blog-author-name').textContent,avatar:snapshotAvatar(),images:state.images.map(source),photoKeys:state.images.map(image=>'photo:'+image.uid),design:designer?.plan(),sentences:sentences(config,state)};},canvas:window.BlogSnapshot,imageSelector:'#blog-snapshot',messages:{making:'Making your snapshot…',error:'The snapshot could not be made. Please close this preview and try again.'}});
   if(config.sample&&$('blog-sample')){
    const dialog=$('sample-dialog'),sample=config.sample;
    $('sample-post-title').textContent=sample.title;$('sample-author').textContent=sample.author;

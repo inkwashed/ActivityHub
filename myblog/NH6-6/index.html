@@ -12,13 +12,13 @@
 <link rel="stylesheet" href="../../shared/tokens.css?v=f79c5313466a">
 <link rel="stylesheet" href="../../shared/blog-post.css?v=b2890908a6df">
 <link rel="stylesheet" href="../../shared/controls.css?v=0d3e01907929">
-<link rel="stylesheet" href="../../shared/blog-design.css?v=587346ede4bd">
+<link rel="stylesheet" href="../../shared/blog-design.css?v=a8269a42ed7d">
 <link rel="stylesheet" href="../../shared/page-qr.css?v=a68fbbb331bb">
 <script defer src="../../shared/i18n.js?v=dfcdbf06d2f6">
 </script>
 <script defer src="../../shared/ui-ja.js?v=e2bd38eac0ee">
 </script>
-<script defer src="ui-ja.js?v=149940380175">
+<script defer src="ui-ja.js?v=54d3d9078f57">
 </script>
 <script defer src="../../shared/autosave.js?v=d20fa897dcaa">
 </script>
@@ -38,15 +38,15 @@
 </script>
 <script defer src="../../shared/builder-photo.js?v=2dd608f0b71b">
 </script>
-<script defer src="../../shared/blog-snapshot.js?v=0b2f3a7c4087">
+<script defer src="../../shared/blog-snapshot.js?v=a494cc4b1e20">
 </script>
-<script defer src="../../shared/blog-layout.js?v=10a0d19c3b9e">
+<script defer src="../../shared/blog-layout.js?v=be29e0461eec">
 </script>
-<script defer src="../../shared/blog-design.js?v=9bc1c2a4f590">
+<script defer src="../../shared/blog-design.js?v=e64b822b7175">
 </script>
 <script defer src="../../shared/achievements.js?v=88689b95bbd7">
 </script>
-<script defer src="../../shared/blog-post.js?v=0bfa715b20c2">
+<script defer src="../../shared/blog-post.js?v=164f3aa7392a">
 </script>
 <link rel="stylesheet" href="../../shared/blog-reading.css?v=4c1f80918aa2">
 <script defer src="../../shared/blog-ink.js?v=e8e7ae4da46e"></script>
@@ -55,7 +55,7 @@
 <script defer src="animals.js?v=591000f4669b">
 </script>
 <script defer src="dictionary.js?v=fbdb1a0a9849"></script>
-<script defer src="config.js?v=b1e56d7b38c4">
+<script defer src="config.js?v=c530bffaf5ff">
 </script>
 <script defer src="app.js?v=eeca405473ca">
 </script>
@@ -171,6 +171,7 @@
 </div>
 </div>
 <aside class="design-tools" aria-label="Design controls" data-i18n-aria-label="Design controls">
+<div class="design-tools-body">
 <div class="design-heading">
 <h2 data-i18n="Design your post">Design your post</h2>
 <button id="design-info" type="button" class="ah-button ah-button-icon" aria-label="Layout help" data-i18n-aria-label="Layout help" aria-haspopup="dialog" aria-controls="design-help-dialog">
@@ -223,17 +224,19 @@
 </button>
 <p id="design-message" role="status" class="blog-hint">
 </p>
+</div>
+<footer class="design-tools-footer">
+<button id="share" type="button" class="ah-button ah-button-secondary">
+<img src="../../shared/icons/camera.svg?v=623148490479" alt="">
+<span data-i18n="Save">Save</span>
+</button>
+</footer>
 </aside>
 </div>
 </section>
 </div>
 <div class="blog-bottom">
-<div class="blog-actions">
-<button id="share" class="ah-button ah-button-secondary">
-<img src="../../shared/icons/camera.svg?v=623148490479" alt="">
-<span data-i18n="Share">Share</span>
-</button>
-</div>
+
 <p class="blog-hint" data-i18n="Pictures and choices stay in this browser.">Pictures and choices stay in this browser.</p>
 <p id="blog-save-error" role="alert" hidden>
 </p>

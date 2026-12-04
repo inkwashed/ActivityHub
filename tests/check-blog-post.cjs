@@ -126,7 +126,7 @@ const mixedImages=Array.from({length:4},(_,i)=>[
 ]).flat();
 const mixed=b.normalize(animals,{...migrated,images:mixedImages});
 assert.deepEqual(Array.from(mixed.images,image=>image.uid),['art-0','upload-0','art-1','upload-1','art-2','upload-2']);
-const mixedPlan=context.window.BlogLayout.plan(null,mixed.images,mixed.fields.body,text=>text.length*12,undefined,null,null,animals.designGridColumns);
+const mixedPlan=context.window.BlogLayout.plan(null,mixed.images,mixed.fields.body,text=>text.length*12,undefined,null,null,6);
 assert.deepEqual(Array.from(mixedPlan.blocks.slice(0,6),block=>[block.col,block.row]),[[0,0],[2,0],[4,0],[0,2],[2,2],[4,2]]);
 assert.equal(mixedPlan.blocks[6].row,4);
 
@@ -143,6 +143,20 @@ assert.equal(move.find(block=>block.key==='photo:art-0').row,mixedPlan.rows);
 const upgraded=b.normalize(animals,{...migrated,designGridColumns:3,images:mixedImages,layout:[{key:'photo:art-0',col:1,row:4,w:2,h:3,cropX:25}]});
 assert.deepEqual({...upgraded.layout[0]},{key:'photo:art-0',col:2,row:4,w:4,h:3,cropX:25,cropY:50});
 assert.deepEqual({...b.normalize(animals,upgraded).layout[0]},{...upgraded.layout[0]});
+const restoredSix=b.normalize(animals,{...migrated,designGridColumns:6,images:mixedImages,
+ layoutGrid:{extraColumns:4,minRows:9},layout:[{key:'photo:art-0',col:8,row:3,w:2,h:2}]});
+assert.equal(restoredSix.designGridColumns,7);
+assert.equal(restoredSix.layoutGrid.extraColumns,3);
+assert.equal(restoredSix.layoutGrid.minRows,9);
+assert.equal(restoredSix.layout[0].col,8);
+const restoredEight=b.normalize(animals,{...migrated,designGridColumns:8,images:mixedImages,
+ layoutGrid:{extraColumns:6},layout:[{key:'photo:art-0',col:12,row:3,w:2,h:2}]});
+assert.equal(restoredEight.layoutGrid.extraColumns,7);
+assert.equal(restoredEight.layout[0].col,12);
+const defaultSeven=layoutModel.plan(null,mixed.images,mixed.fields.body,text=>text.length*12,undefined,null,null,animals.designGridColumns,true);
+assert.equal(defaultSeven.columns,7);
+assert.equal(defaultSeven.column,defaultSeven.rowHeight);
+assert.deepEqual(Array.from(defaultSeven.blocks.slice(0,6),block=>[block.col,block.w,block.row]),[[0,2,0],[0,2,2],[0,2,4],[0,2,6],[0,2,8],[0,2,10]]);
 console.log('PASS: six-column sizing, drops, swaps, collision rejection, and draft migration.');
 
 assert.equal(animals.reading.profiles.length,33);

@@ -230,7 +230,9 @@ const draft = 'Let’s save the sea turtles.\nSea turtles live in the sea.\nPlas
     assert.equal(await selectedBlock.evaluate(block=>block.classList.contains('is-picked-up')),true);
     assert.equal(await page.locator('.design-drop-target').isVisible(),true);
     await selectedBlock.locator('.design-select').evaluate(button=>{
-      button.dispatchEvent(new PointerEvent('pointerup',{pointerId:Number(button.dataset.testPointer),bubbles:true,clientX:-1,clientY:-1}));
+      const pointerId=Number(button.dataset.testPointer);
+      button.dispatchEvent(new PointerEvent('lostpointercapture',{pointerId,bubbles:true}));
+      button.dispatchEvent(new PointerEvent('pointerup',{pointerId,bubbles:true,clientX:-1,clientY:-1}));
     });
     await page.mouse.up();
     assert.equal(await selectedBlock.evaluate(block=>block.style.gridColumnStart),'3');

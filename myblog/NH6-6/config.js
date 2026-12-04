@@ -3,7 +3,7 @@ const catalog=window.AnimalBlogCatalog||[];
 const profiles=catalog.filter(profile=>!profile.hidden);
 const {habitats,animals,problems,actions,answers}=window.AnimalBlogVocabulary;
 window.AnimalBlogConfig={
- id:'myblog-nh6-6',mode:'guided',design:true,designGridColumns:6,separateImageLimits:true,title:'Save the Animals',
+ id:'myblog-nh6-6',mode:'guided',design:true,designGridColumns:7,separateImageLimits:true,title:'Save the Animals',
  fields:[
   {id:'save',help:'Let’s save the',default:''},
   {id:'animal1',placeholder:'sea turtles',hintNames:answers.animal,default:''},

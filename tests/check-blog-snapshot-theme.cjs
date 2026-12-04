@@ -16,6 +16,15 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
   assert(texts.some(([t,c])=>t==='Sentence'&&c===palette['--ah-ink']));
   assert.equal(texts.at(-1)[1],palette['--ah-muted']);
   assert.equal(borders.at(-1),palette['--ah-divider']);
+  if(theme==='green'&&arranged){
+   const post={landscape:true,avatar:'avatar',images:[],title:'Title',name:'Name',sentences:[],photoKeys:[]};
+   const design={width:1200,rows:2,rowHeight:120,gap:12,blocks:[]};
+   const short=await env.window.BlogSnapshot({...post,design});
+   assert.equal(short.width,2568);
+   assert.equal(short.height,1926);
+   const tall=await env.window.BlogSnapshot({...post,design:{...design,rows:20}});
+   assert.ok(tall.height>short.height);
+  }
  }
  console.log('PASS: Blog export theme palette in simple/arranged layouts for all five themes, captured before asynchronous image loading.');
 })().catch(e=>{console.error(e);process.exitCode=1});

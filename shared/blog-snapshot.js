@@ -22,7 +22,7 @@
   const [avatar,...photos]=await Promise.all([post.avatar,...post.images].map(load));
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
   if(!ctx)throw Error('Canvas unavailable');
-  const width=900,pad=42,content=width-pad*2;
+  const pad=42,width=(post.design?.width??(post.landscape?1200:816))+pad*2,content=width-pad*2;
   ctx.font='bold 34px Arial';const title=wrap(ctx,post.title,content);
   ctx.font='bold 26px Arial';const name=wrap(ctx,post.name,content-120);
   ctx.font='26px Arial';const paragraphs=post.sentences.map(line=>wrap(ctx,line,content));
@@ -30,8 +30,10 @@
   const authorY=post.authorFirst?72:88+title.length*44;
   const titleY=post.authorFirst?authorY+authorHeight+54:91;
   const galleryY=post.authorFirst?titleY+(title.length-1)*44+34:authorY+authorHeight+28,photoHeight=photos.length?260:0,textY=photos.length?galleryY+photoHeight+34:galleryY;
-  const totalHeight=post.design?galleryY+(post.design.rows*(post.design.rowHeight+post.design.gap)-post.design.gap)+64:textY+paragraphs.reduce((sum,lines)=>sum+lines.length*38+14,0)+64;
-  const scale=Math.min(2,16000/totalHeight);canvas.width=Math.round(width*scale);canvas.height=Math.round(totalHeight*scale);ctx.scale(scale,scale);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  const contentHeight=post.design?galleryY+(post.design.rows*(post.design.rowHeight+post.design.gap)-post.design.gap)+64:textY+paragraphs.reduce((sum,lines)=>sum+lines.length*38+14,0)+64;
+  const totalHeight=post.landscape?Math.max(Math.round(width*3/4),contentHeight):contentHeight;
+  const areaScale=post.landscape?Math.sqrt(16000000/(width*totalHeight)):2;
+  const scale=Math.min(2,16000/totalHeight,areaScale);canvas.width=Math.round(width*scale);canvas.height=Math.round(totalHeight*scale);ctx.scale(scale,scale);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   // Match the Sample's rounded website frame in the exported PNG itself.
   ctx.save();ctx.beginPath();ctx.roundRect(1,1,width-2,totalHeight-2,18);ctx.clip();
   ctx.fillStyle=colors.surface;ctx.fillRect(0,0,width,totalHeight);
@@ -46,8 +48,9 @@
     const x=pad+block.x,y=galleryY+block.y;
     if(block.ink){window.BlogInk.paint(ctx,block.ink,x,y,block.width,block.height,block.inkSheet);}
     else if(block.key==='text'||/^text:\d+$/.test(block.key)){
-     ctx.fillStyle=colors.ink;ctx.font='26px Arial';ctx.textBaseline='top';
-     block.lines.forEach((line,i)=>ctx.fillText(line,x+12,y+12+i*38));ctx.textBaseline='alphabetic';
+     const {fontSize,lineHeight,inset,top}=block.textStyle??{fontSize:26,lineHeight:38,inset:12,top:12};
+     ctx.fillStyle=colors.ink;ctx.font=`${fontSize}px Arial`;ctx.textBaseline='top';
+     block.lines.forEach((line,i)=>ctx.fillText(line,x+inset,y+top+i*lineHeight));ctx.textBaseline='alphabetic';
     }else{
      const image=photos[post.photoKeys.indexOf(block.key)];if(!image)continue;
      ctx.save();ctx.beginPath();ctx.roundRect(x,y,block.width,block.height,12);ctx.clip();

@@ -65,3 +65,60 @@ console.log('PASS: newline splitting, blank lines, all sections retained, custom
  assert.deepEqual(cell(pushed,hovered.key),[0,1]);
  assert.equal(L.dropNear(plan,selected.key,hovered,2),null);
 }
+
+const landscape=L.plan(null,images,'A short sentence.',measure,undefined,null,null,6,true);
+assert.equal(landscape.width,1200);
+assert.equal(landscape.rowHeight,landscape.column);
+const squarePhoto=landscape.blocks.find(block=>block.key===L.keyOf(images[0]));
+assert.equal(squarePhoto.width,squarePhoto.height);
+assert.deepEqual(Array.from(landscape.blocks.filter(block=>!L.isText(block.key)),block=>[block.col,block.row]),[[0,0],[0,2],[0,4]]);
+assert.equal(landscape.blocks.find(block=>block.key==='text').col,2);
+assert.equal(landscape.blocks.find(block=>block.key==='text').row,0);
+
+const expanded=L.plan(L.positions(landscape),images,'A short sentence.',measure,undefined,null,null,6,true,{extraColumns:2,minRows:9});
+assert.equal(expanded.columns,8);
+assert.equal(expanded.rows,9);
+assert.equal(expanded.column,landscape.column);
+assert.equal(expanded.rowHeight,landscape.rowHeight);
+assert.deepEqual(L.positions(expanded),L.positions(landscape));
+const moved=L.drop(expanded,squarePhoto.key,6,7);
+const restoredExpansion=L.plan(moved,images,'A short sentence.',measure,undefined,null,null,6,true,{extraColumns:2,minRows:9});
+assert.equal(restoredExpansion.blocks.find(block=>block.key===squarePhoto.key).col,6);
+assert.equal(restoredExpansion.blocks.find(block=>block.key===squarePhoto.key).row,7);
+
+const shortText=landscape.blocks.find(block=>block.key==='text');
+assert.equal(shortText.textStyle.fontSize,44);
+const narrow=L.plan([{key:'text',col:0,row:0,w:1,h:1}],[],'A long sentence with enough words to wrap many times in a narrow column.',measure,undefined,null,null,6,true);
+assert.ok(narrow.blocks[0].textStyle.fontSize<shortText.textStyle.fontSize);
+assert.equal(narrow.blocks[0].lines.join(' '),'A long sentence with enough words to wrap many times in a narrow column.');
+
+{
+ const wide={key:'text',col:0,row:3,w:4,rows:1,h:1};
+ const left={key:'photo:a',col:0,row:0,w:2,rows:2,h:2};
+ const right={key:'photo:b',col:2,row:0,w:2,rows:2,h:2};
+ const below={key:'photo:c',col:0,row:2,w:2,rows:1,h:1};
+ const unrelated={key:'photo:d',col:4,row:0,w:2,rows:2,h:2};
+ const grid={columns:6,blocks:[wide,left,right,below,unrelated]};
+ const shifted=L.dropNear(grid,wide.key,right,4,0,0);
+ assert.deepEqual(Array.from(shifted,block=>[block.col,block.row]),[[0,0],[0,1],[2,1],[0,3],[4,0]]);
+ const bottom={...grid,blocks:[wide,{...left,row:1},{...right,row:1},unrelated]};
+ const upward=L.dropNear(bottom,wide.key,null,4,0,2);
+ assert.deepEqual(Array.from(upward,block=>[block.col,block.row]),[[0,2],[0,0],[2,0],[4,0]]);
+ assert.equal(L.dropNear(grid,wide.key,right,4,0,1),null);
+}
+
+{
+ const photo={key:'photo:a',col:0,row:2,w:2,rows:2,h:2};
+ const top={key:'text',col:2,row:2,w:4,rows:1,h:1};
+ const bottom={...top,key:'text:1',row:3};
+ const grid={columns:6,blocks:[photo,top,bottom]};
+ const coordinates=result=>Array.from(result,block=>[block.col,block.row]);
+ assert.deepEqual(coordinates(L.dropNear(grid,photo.key,top,6,4,2)),[[4,2],[0,2],[0,3]]);
+ const mirrored={...grid,blocks:[{...photo,col:4},{...top,col:0},{...bottom,col:0}]};
+ assert.deepEqual(coordinates(L.dropNear(mirrored,photo.key,null,6,0,2)),[[0,2],[2,2],[2,3]]);
+ const wideGrid={...grid,columns:8};
+ assert.deepEqual(coordinates(L.dropNear(wideGrid,photo.key,top,6,3,2)),[[3,2],[2,4],[2,5]]);
+ assert.deepEqual(coordinates(L.dropNear(wideGrid,photo.key,top,4,3,2)),[[3,2],[2,0],[2,1]]);
+ const blocked={...grid,blocks:[...grid.blocks,{...photo,key:'photo:b'}]};
+ assert.deepEqual(coordinates(L.dropNear(blocked,photo.key,top,6,4,2)),[[4,2],[2,4],[2,5],[0,2]]);
+}

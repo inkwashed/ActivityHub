@@ -1,16 +1,16 @@
 /* Builder-style quick tools. Every writing/photo source stays in the layout. */
-window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
+window.BlogDesign=({getState,save,source,imageName,columns=3,landscape=false})=>{
  const $=id=>document.getElementById(id),L=window.BlogLayout,t=s=>window.ActivityHubI18n.t(s);
  const measureContext=document.createElement('canvas').getContext('2d');measureContext.font='26px Arial';
  const measure=text=>measureContext.measureText(text).width;
  const grid=$('design-grid'),viewport=grid.closest('.design-sheet-scroll');
- const touchGrid=columns===6;
+ const touchGrid=landscape||columns===6;
  let selected=null,current,drag=null,refreshPending=false,suppressDragClick=false;
  if(touchGrid)grid.classList.add('design-touch-grid');
  const target=document.createElement('div');
  target.className='design-drop-target';
  target.hidden=true;
- const displayRows=()=>current.rows+(touchGrid?(drag?.floating?2:1):0);
+ const displayRows=()=>current.rows;
  const gridHeight=()=>displayRows()*(current.rowHeight+current.gap)-current.gap;
  function sizeGridRows(){
   grid.style.gridTemplateRows=`repeat(${displayRows()},minmax(0,1fr))`;
@@ -25,9 +25,49 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
  let previewSource=null;
  const message=text=>{const node=$('design-message');node.dataset.i18n=text;node.textContent=t(text);};
  const layoutKey=s=>s.inputMode==='write'?'inkLayout':'layout';
+ const gridKey=s=>layoutKey(s)+'Grid';
+ const ribbons=[];
+ const sheet=grid.closest('.design-sheet');
+ if(landscape){
+  sheet.classList.add('design-sheet-with-ribbons');
+  for(const [edge,addLabel,removeLabel] of [
+   ['top','Add row above','Remove top row'],['left','Add column on the left','Remove left column'],
+   ['right','Add column on the right','Remove right column'],['bottom','Add row below','Remove bottom row']
+  ]){
+   const row=edge==='top'||edge==='bottom';
+   const leading=edge==='top'||edge==='left';
+   const ribbon=document.createElement('div');
+   ribbon.className=`design-grid-ribbon design-grid-ribbon-${edge}`;
+   const controls=[['+',addLabel,1],['−',removeLabel,-1]].map(([symbol,label,delta])=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='ah-button';
+    button.textContent=symbol;
+    button.dataset.i18nAriaLabel=button.dataset.i18nTitle=label;
+    button.title=t(label);
+    button.setAttribute('aria-label',button.title);
+    button.onclick=()=>{
+     const s=getState(),size=L.gridSize(s[gridKey(s)]);
+     if(row)size.minRows=current.rows+delta;
+     else size.extraColumns+=delta;
+     if(leading){
+      const axis=row?'row':'col';
+      s[layoutKey(s)]=L.positions(current).map(block=>({...block,[axis]:block[axis]+delta}));
+     }
+     s[gridKey(s)]=L.gridSize(size);
+     save();refresh();message('Layout updated.');
+    };
+    return button;
+   });
+   const [add,remove]=controls;
+   ribbon.append(...(edge==='left'||edge==='bottom'?[remove,add]:[add,remove]));
+   ribbons.push({add,remove,row,leading});
+   sheet.append(ribbon);
+  }
+ }
  const name=key=>L.isInk(key)?`${t('Handwriting')} ${Number(key.slice(4))+1}`:L.isText(key)?`${t('Text')} ${L.textIndex(key)+1}`:imageName(getState().images.findIndex(x=>L.keyOf(x)===key));
  const option=(value,text)=>{const node=document.createElement('option');node.value=value;node.textContent=text;return node;};
- function plan(priority){const s=getState();return L.plan(s[layoutKey(s)],s.images,s.fields.body,measure,priority,s.inputMode==='write'?s.ink:null,s.inkSheets,columns);}
+ function plan(priority){const s=getState();return L.plan(s[layoutKey(s)],s.images,s.fields.body,measure,priority,s.inputMode==='write'?s.ink:null,s.inkSheets,columns,landscape,s[gridKey(s)]);}
  function updateControls(){
   const block=current.blocks.find(b=>b.key===selected);
   $('design-picker').value=selected||'';
@@ -58,25 +98,33 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
    $('crop-'+axis).value=block?.[axis==='x'?'cropX':'cropY']??50;
   }
   $('design-size').textContent=block?`${block.w} ${t(block.w===1?'column':'columns')} · ${L.isInk(block.key)?t('Sentence strip'):L.isText(block.key)?t('Automatic text height'):touchGrid?`${block.h} ${t(block.h===1?'row':'rows')}`:t(['','Short','Medium','Tall'][block.h])}`:'';
-  $('design-wider').disabled=!block||block.w===columns;
+  for(const {add,remove,row,leading} of ribbons){
+   const axis=row?'row':'col';
+   const extent=row?'rows':'w';
+   const length=row?current.rows:current.columns;
+   const minimum=row?1:columns;
+   add.disabled=length>=(row?L.maxAddedRows:columns+L.maxExtraColumns);
+   remove.disabled=length<=minimum||current.blocks.some(item=>leading?item[axis]===0:item[axis]+item[extent]>=length);
+  }
+  $('design-wider').disabled=!block||block.w===current.columns;
   $('design-narrower').disabled=!block||block.w===1;
   $('design-taller').disabled=!block||L.isText(block.key)||L.isInk(block.key)||block.h===columns;
   $('design-shorter').disabled=!block||L.isText(block.key)||L.isInk(block.key)||block.h===1;
   $('design-up').disabled=!block||block.row===0;$('design-left').disabled=!block||block.col===0;
-  $('design-right').disabled=!block||block.col+block.w===columns;
+  $('design-right').disabled=!block||block.col+block.w===current.columns;
   $('design-down').disabled=!block||block.row>=24;
   for(const node of grid.querySelectorAll('.design-block')){const active=node.dataset.key===selected;node.classList.toggle('is-selected',active);node.querySelector('.design-select').setAttribute('aria-pressed',String(active));}
  }
  function fitPreview(){
-  if(!current)return;
-  const sheet=document.querySelector('.design-sheet');
+  if(!current||drag)return;
   const style=getComputedStyle(viewport);
-  const width=viewport.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
-  const height=viewport.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-8;
+  const ribbons=landscape?96:0;
+  const width=viewport.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-ribbons;
+  const height=viewport.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-8-ribbons;
   if(width<=0||height<=0)return;
   // Shrink the artwork, not the controls. Very tall designs retain internal scrolling.
   const floor=Math.min(width,300),fit=height*current.width/gridHeight();
-  sheet.style.width=`${Math.min(width,Math.max(floor,Math.min(width*.85,612,fit)))}px`;
+  sheet.style.width=`${Math.min(width,Math.max(floor,Math.min(width*.85,612,fit)))+ribbons}px`;
  }
  new ResizeObserver(fitPreview).observe(document.querySelector('.design-sheet-scroll'));
  function refresh(){
@@ -85,8 +133,9 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
   const s=getState();current=plan();
   if(!current.blocks.some(b=>b.key===selected))selected=null;
   $('design-picker').replaceChildren(option('',t('Select an element')),...current.blocks.map(block=>option(block.key,name(block.key))));
-  grid.style.gridTemplateColumns=`repeat(${columns},minmax(0,1fr))`;
+  grid.style.gridTemplateColumns=`repeat(${current.columns},minmax(0,1fr))`;
   sizeGridRows();
+  grid.style.setProperty('--design-gap',`${100*current.gap/current.width}cqw`);
   grid.style.setProperty('--design-row-step',`${100*(current.rowHeight+current.gap)/current.width}cqw`);
   grid.style.setProperty('--design-column-step',`${100*(current.column+current.gap)/current.width}cqw`);
   grid.replaceChildren(...current.blocks.map(block=>{
@@ -96,10 +145,13 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
     const canvas=document.createElement('canvas');canvas.className='design-ink';canvas.width=touchGrid?block.width:816;canvas.height=touchGrid?block.height:120;canvas.setAttribute('aria-label',name(block.key));window.BlogInk.paint(canvas.getContext('2d'),block.ink,0,0,canvas.width,canvas.height,block.inkSheet);node.append(canvas);
    }else if(L.isText(block.key)){
     const content=document.createElement('div');content.className='design-text';content.lang='en';
+    for(const [property,value] of Object.entries(block.textStyle)){
+     content.style.setProperty('--design-text-'+property,`${100*value/current.width}cqw`);
+    }
     for(const line of block.lines){const span=document.createElement('span');span.textContent=line||'\u00a0';content.append(span);}node.append(content);
    }else{const img=document.createElement('img');img.src=source(s.images.find(x=>L.keyOf(x)===block.key));img.alt='';img.style.objectPosition=`${block.cropX??50}% ${block.cropY??50}%`;img.onload=()=>updateControls();node.append(img);}
    const select=document.createElement('button');select.type='button';select.className='design-select';select.setAttribute('aria-label',`${t('Select')} ${name(block.key)}`);select.setAttribute('aria-pressed',String(selected===block.key));
-   select.onclick=()=>{selected=block.key;updateControls();document.querySelector('.design-tools').scrollTop=0;};
+   select.onclick=()=>{selected=block.key;updateControls();(document.querySelector('.design-tools-body')||document.querySelector('.design-tools')).scrollTop=0;};
    if(touchGrid)select.onpointerdown=event=>{
     if(selected===block.key)beginDrag(event,select,node,block);
    };
@@ -113,8 +165,8 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
   if(drag||event.button!==0||!event.isPrimary)return;
   event.preventDefault();
   control.focus({preventScroll:true});
-  control.setPointerCapture(event.pointerId);
-  drag={id:event.pointerId,block,node,control,startX:event.clientX,startY:event.clientY};
+  grid.setPointerCapture(event.pointerId);
+  drag={id:event.pointerId,pointerType:event.pointerType,block,node,startX:event.clientX,startY:event.clientY};
  }
  function liftDrag(){
   const {node}=drag,rect=node.getBoundingClientRect();
@@ -135,7 +187,6 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
   document.body.append(floating);
   node.classList.add('is-picked-up');
   drag.floating=floating;
-  sizeGridRows();
  }
  function previewDrag(event){
   if(drag?.id!==event.pointerId)return;
@@ -158,13 +209,17 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
    const edge=Math.hypot(Math.max(0,item.x-x,x-item.x-item.width),Math.max(0,item.y-y,y-item.y-item.height));
    if(edge<=distance){hovered=item;distance=edge;}
   }
-  const col=Math.max(0,Math.min(columns-block.w,Math.round((x-block.width/2)/(current.column+current.gap))));
+  const col=Math.max(0,Math.min(current.columns-block.w,Math.round((x-block.width/2)/(current.column+current.gap))));
   const row=Math.max(0,Math.min(displayRows()-block.rows,Math.round((y-block.height/2)/(current.rowHeight+current.gap))));
-  const overSource=x>=block.x&&x<=block.x+block.width&&y>=block.y&&y<=block.y+block.height;
-  const result=inside&&(hovered?L.dropNear(current,block.key,hovered,displayRows()):
-   !overSource&&L.drop(current,block.key,col,row));
-  const landing=result&&result.find(item=>item.key===block.key);
+  // A snapped move can overlap its starting footprint. The layout model
+  // checks collisions only against other blocks.
+  const moved=col!==block.col||row!==block.row;
+  const result=inside&&(hovered||moved)&&L.dropNear(current,block.key,hovered,displayRows(),col,row);
+  const fits=result&&result.every(item=>item.row+current.blocks.find(old=>old.key===item.key).rows<=current.rows);
+  const landing=fits&&result.find(item=>item.key===block.key);
   drag.result=landing&&(landing.col!==block.col||landing.row!==block.row)?result:null;
+  drag.inside=inside;
+  if(drag.result)drag.lastValid={result:drag.result,x:event.clientX,y:event.clientY};
   node.classList.toggle('is-invalid-drop',!drag.result);
   floating.classList.toggle('is-invalid-drop',!drag.result);
   target.hidden=!drag.result;
@@ -181,8 +236,8 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
   previous.floating?.remove();
   previous.node.classList.remove('is-invalid-drop','is-picked-up');
   target.hidden=true;
-  if(previous.control.hasPointerCapture(previous.id))previous.control.releasePointerCapture(previous.id);
-  if(event?.type==='pointerup'&&previous.floating)suppressDragClick=true;
+  if(grid.hasPointerCapture(previous.id))grid.releasePointerCapture(previous.id);
+  if(event?.type==='pointerup')suppressDragClick=true;
   if(event?.type==='pointerup'&&previous.result){
    const s=getState();
    s[layoutKey(s)]=previous.result;
@@ -190,10 +245,13 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
    [...grid.querySelectorAll('.design-block')].find(node=>node.dataset.key===selected)?.querySelector('.design-select').focus({preventScroll:true});
    message('Layout updated.');
   }else if(refreshPending)refresh();
-  else if(previous.floating)sizeGridRows();
+  else fitPreview();
  }
  if(touchGrid){
-  grid.addEventListener('pointermove',previewDrag);
+  window.addEventListener('pointermove',previewDrag,true);
+  window.addEventListener('pointerdown',event=>{
+   if(drag&&event.isPrimary&&event.pointerType===drag.pointerType)endDrag();
+  },true);
   viewport.addEventListener('pointerdown',()=>{suppressDragClick=false;},true);
   viewport.addEventListener('click',event=>{
    if(!suppressDragClick||!event.detail)return;
@@ -202,26 +260,31 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
   },true);
   window.addEventListener('pointerup',event=>{
    if(drag?.id!==event.pointerId)return;
-   // Commit the highlighted destination. Some fast gestures report a final
-   // position on pointerup without painting that position as a preview.
-   if(!drag.floating)previewDrag(event);
+   // Keep the highlighted destination. If none is shown, check where the
+   // pointer actually lifted and allow a small wobble around the last valid cell.
+   if(!drag.result)previewDrag(event);
+   const last=drag.lastValid;
+   if(!drag.result&&drag.inside&&last&&Math.hypot(event.clientX-last.x,event.clientY-last.y)<=8){
+    drag.result=last.result;
+   }
    endDrag(event);
   },true);
   window.addEventListener('pointercancel',endDrag,true);
   window.addEventListener('blur',()=>endDrag());
-  grid.addEventListener('lostpointercapture',endDrag);
+  // Capture can end independently of the gesture. The global release and
+  // cancellation handlers still own the result.
  }
  function change(edit){
   const s=getState();s[layoutKey(s)]=L.positions(current);const block=s[layoutKey(s)].find(b=>b.key===selected);if(!block)return;
-  edit(block);block.col=Math.min(block.col,columns-block.w);s[layoutKey(s)]=L.positions(plan(selected));save();refresh();
+  edit(block);block.col=Math.min(block.col,current.columns-block.w);s[layoutKey(s)]=L.positions(plan(selected));save();refresh();
   message('Layout updated.');
  }
  document.querySelector('.design-sheet-scroll').addEventListener('click',event=>{
-  if(event.target.closest('.design-block'))return;
+  if(event.target.closest('.design-block, .design-grid-ribbon'))return;
   selected=null;updateControls();
  });
  $('design-picker').onchange=()=>{selected=$('design-picker').value||null;updateControls();};
- for(const [id,property,delta] of [['wider','w',1],['narrower','w',-1],['taller','h',1],['shorter','h',-1]])$("design-"+id).onclick=()=>change(block=>{block[property]=Math.max(1,Math.min(columns,block[property]+delta));});
+ for(const [id,property,delta] of [['wider','w',1],['narrower','w',-1],['taller','h',1],['shorter','h',-1]])$("design-"+id).onclick=()=>change(block=>{block[property]=Math.max(1,Math.min(property==='w'?current.columns:columns,block[property]+delta));});
  for(const [id,direction] of [['left',-1],['right',1]])$('design-'+id).onclick=()=>{
   const s=getState();s[layoutKey(s)]=L.moveHorizontal(current,selected,direction);
   s[layoutKey(s)]=L.positions(plan());save();refresh();message('Layout updated.');
@@ -243,6 +306,6 @@ window.BlogDesign=({getState,save,source,imageName,columns=3})=>{
  };
  $('design-info').onclick=()=>$('design-help-dialog').showModal();
  $('design-help-close').onclick=()=>$('design-help-dialog').close();
- $('design-default').onclick=()=>{getState()[layoutKey(getState())]=null;selected=null;save();refresh();message('Default layout restored.');};
+ $('design-default').onclick=()=>{const s=getState();s[layoutKey(s)]=null;if(landscape)s[gridKey(s)]=L.gridSize();selected=null;save();refresh();message('Default layout restored.');};
  return {refresh,plan:()=>plan()};
 };

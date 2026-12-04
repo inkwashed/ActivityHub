@@ -95,3 +95,7 @@ window.ActivityHubI18n.register({'Show Help?':'ヒントを表示'});
 window.ActivityHubI18n.register({'You can select up to 3 images.':'画像は3枚まで選べます。','Uploaded images':'アップロードした画像','Choose up to three uploaded images.':'アップロードする画像は合計3枚まで選べます。'});
 
 window.ActivityHubI18n.register({"Encyclopedia":"図鑑","Dictionary":"辞書","Search animals":"動物を検索","No matching animals.":"一致する動物がいません。","Search words":"単語を検索","No matching words.":"一致する単語がありません。"});
+
+window.ActivityHubI18n.register({"Add row above":"上に行を追加","Add row below":"下に行を追加","Add column on the left":"左に列を追加","Add column on the right":"右に列を追加"});
+
+window.ActivityHubI18n.register({"Remove top row":"一番上の行を削除","Remove bottom row":"一番下の行を削除","Remove left column":"一番左の列を削除","Remove right column":"一番右の列を削除"});

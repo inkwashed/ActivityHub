@@ -28,3 +28,7 @@ window.ActivityHubI18n.register({'Post':'書く','Show Help?':'ヒントを表�
 window.ActivityHubI18n.register({'TYPE':'入力','WRITE':'手書き','Handwriting mode':'手書きモード','Pen':'ペン','Eraser':'消しゴム','Undo':'元に戻す','Redo':'やり直す','Sentence':'文','Writing line':'書く行','Handwriting':'手書き','Sentence strip':'手書きの文','This pad is full. Erase or undo a stroke to keep writing.':'この欄はいっぱいです。線を消すか元に戻してから書いてください。'});
 
 window.ActivityHubI18n.register({'Tap a sentence to write.':'文をタップして書こう。','Done':'完了'});
+
+window.ActivityHubI18n.register({"Add row above":"上に行を追加","Add row below":"下に行を追加","Add column on the left":"左に列を追加","Add column on the right":"右に列を追加"});
+
+window.ActivityHubI18n.register({"Remove top row":"一番上の行を削除","Remove bottom row":"一番下の行を削除","Remove left column":"一番左の列を削除","Remove right column":"一番右の列を削除"});

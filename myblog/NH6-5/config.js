@@ -1,6 +1,6 @@
 /* ES guided writing; answer fields are independent on every row. */
 window.WorldBlogConfig={
- id:'world-blog',mode:'guided',design:true,title:'Where is it from?',
+ id:'world-blog',mode:'guided',design:true,designGridColumns:7,title:'Where is it from?',
  // Starter classroom list; extend this for the countries taught in a lesson.
  countryNames:['Japan','China','South Korea','Korea','Taiwan','Vietnam','Thailand','India','Indonesia','Malaysia','Singapore','the Philippines','Philippines','Australia','New Zealand','the United States','United States','the USA','USA','America','Canada','Mexico','Brazil','Peru','the UK','UK','the United Kingdom','United Kingdom','England','France','Germany','Italy','Spain','Russia','Egypt','Kenya','South Africa'],
  continentNames:['Asia','Africa','North America','South America','Antarctica','Europe','Oceania','Australia'],
