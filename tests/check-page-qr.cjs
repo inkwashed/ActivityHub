@@ -11,7 +11,7 @@ const trigger=language.afterNode;assert.equal(trigger.attrs['aria-haspopup'],'di
 const dialog=body.children[0];assert(dialog.open);const input=dialog.children.find(x=>x.tag==='input');assert.equal(input.value,'https://letseigo.com/apps/pizza/');
 const actions=dialog.children.find(x=>x.className==='page-qr-actions');assert.equal(actions.children[0].download,'letseigo-pizza-qr.png');
 (async()=>{await actions.children[1].listeners.click();assert.equal(ctx.copied,input.value);ctx.navigator.clipboard.writeText=async()=>{throw Error('blocked')};await actions.children[1].listeners.click();assert(input.focused&&input.selected);dialog.close();assert(trigger.focused&&dialog.removed);console.log('PASS: QR dialog, canonical URL, PNG download, clipboard/fallback, close/focus.');})();
-for(const name of ['pizza','parfait','sandwich','avatar','post']){
+for(const name of ['pizza','parfait','sandwich','avatar','post','my-restaurant']){
  const html=fs.readFileSync(`apps/${name}/index.html`,'utf8');assert(html.includes(`data-app-path="/apps/${name}/"`));assert.equal((html.match(/shared\/qr.js/g)||[]).length,1);
 }
 assert(fs.readFileSync('_dev/builder/index.html','utf8').includes('data-demo="true"'));

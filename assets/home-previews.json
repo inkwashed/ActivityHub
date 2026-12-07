@@ -1,11 +1,14 @@
 {
-  "policy": "Food/supplies: LEARN 1133x678 reference; My Town: fixed BUILD map; Shape Builder: fixed square PLAY greeting card. Square Save artwork, without polaroid caption; see docs/HOME-PREVIEWS.md",
+  "policy": "Food/supplies: LEARN 1133x678 reference; My Town: fixed BUILD map; Shape Builder: fixed square PLAY greeting card; My Restaurant: full SERVE receipt. Save artwork, without polaroid caption; see docs/HOME-PREVIEWS.md",
   "sources": {
     "apps/class-supplies/config.js": "61167766741c6a67993c10a6e69a140b2c1711374e3003edaf93a991feaf4b3f",
     "apps/class-supplies/sharing.js": "c19e2a08594e4139e27a12b4b70ec1c934849299166adf9274b15f3fd375f7a7",
+    "apps/my-restaurant/catalog.js": "0e85b87a8478061237451748bde893622031750ae4ee55844392ecc30d61872b",
+    "apps/my-restaurant/model.js": "fc52d611e207ea6c7734820e7fb64279ac0a1d610c183383b90ec30ea7ce4953",
+    "apps/my-restaurant/render.js": "8b687a26759af2e13cc6308d954bff6d27f7b8ed0e099e2e4bcbda26a492fc83",
     "apps/my-town/art.js": "0f1e4c273379a31e02580b8ea3bd36138acf6a5ebc4249ef603bf6264353d7f8",
-    "apps/my-town/model.js": "dfd71935dc0506765b916da9c83392d603888187e384707541f12c10d86c7efd",
-    "apps/paper-craft/background.js": "c014d8137cbad639ddfdaa9541f1674267730a2d4a3b60083f5fd4bfa1f7fa99",
+    "apps/my-town/model.js": "6734fb41b08531abfdd759f63b1d4e5b83cf152751826f46250c4703748c085b",
+    "apps/paper-craft/background.js": "1ca75c7287e610f8354b31180642fb758a28540ff7bd04e4c82029853a0f5034",
     "apps/paper-craft/config.js": "8405272750ba0166dbc3acf289a9a6283ba1ed8a9c23244781ece5cb8992b330",
     "apps/paper-craft/sharing.js": "dbf35ade14c9a0df98073d7de21d38eb3c273e51cfc73146762d2d322b504c25",
     "apps/parfait/builder.js": "f085bea4e795ce47867acef95700593b31e538a8a0488d1c33b87f7b6b903a00",
@@ -17,10 +20,11 @@
     "apps/sandwich/config.js": "ff74bf2e503d601c00013a0db6ffc3ca7d7c0589a95cd63d2b0c4c25b84f3b5d",
     "apps/sandwich/model.js": "e95d09bf43a08fa710db96178707ef3d16abb8de735657baf1931ada19366d90",
     "apps/sandwich/sharing.js": "da9009628abc9c88aca772f91bd5735fe8243cf74d188517502fd413e32f94eb",
-    "scripts/generate-home-previews.cjs": "fddc2067f8e109618588f61573d5160a46435c6504ed9b5dd45e767ab51d8e17",
+    "scripts/generate-home-previews.cjs": "1dedb8e3faea5ca83841b0ebdd5a8db6ebd18f05afabf39dc619449ad11e97e6",
     "scripts/home-preview-frames.json": "483318b72ab02ad57a15ce5a7b700462fc756de098c4ea35e498aa9072b63894",
     "shared/builder-panel-workspace.js": "21c70a5db0bb4b59ef303461bed98f92e2d4000376ec9dde6cfe8dbe12dff2b2",
-    "shared/builder.js": "d2ed171a2bc142b1a5c1709b36591f6fc850be593aa1791586219dc196e01ad4"
+    "shared/builder.js": "d2ed171a2bc142b1a5c1709b36591f6fc850be593aa1791586219dc196e01ad4",
+    "shared/paper-design.js": "2557c3aa9cd07c828a0e47b69e12b081950967f2aecedd8777284b28896fa52b"
   },
   "outputs": {
     "pizza-preview.svg": "b9920351f1bb399e9387d468b345158603476995969f5e47cec127b8781b00c8",
@@ -28,6 +32,7 @@
     "sandwich-preview.svg": "ceff360d619ec669c16a1940a122d276325cb73302c217e040f932aba0bd2c5f",
     "class-supplies-preview.svg": "7869b31b5b13e1dca1b98f81fcc7629093bbfa58d52f1d99150f7a678765ad43",
     "my-town-preview.svg": "512432b1a794052c8b365a6d654a80987511c1e67bf10b7bcbe644ebe58fa19e",
-    "paper-craft-preview.svg": "99e4952ec2f738e168baf2fd1d11c84f1d1cf03d4fc8d08d72ce943c01011b46"
+    "paper-craft-preview.svg": "99e4952ec2f738e168baf2fd1d11c84f1d1cf03d4fc8d08d72ce943c01011b46",
+    "my-restaurant-preview.svg": "74c395ca88b1e57af5c01323112af132ee9d72cd1ca83424a0ac48cf8552fd03"
   }
 }

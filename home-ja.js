@@ -46,7 +46,10 @@ window.ActivityHubI18n.register({
   "Give feedback": "意見・感想を送る",
   "Report a bug": "不具合を報告",
   "Build your town, trace a route, and give a partner directions to your favorite places.": "自分の町を作り、道順をたどって、お気に入りの場所まで友達を案内しよう。",
-  "Build your town": "町を作ろう"
+  "Build your town": "町を作ろう",
+  "Design your menu, set prices, and practice taking orders with a partner.": "メニューを作って値段を決め、友達と注文を取る練習をしよう。",
+  "Open your restaurant": "レストランを開く",
+  "Sample Café Maple receipt": "Café Maple のレシートの見本"
 });
 
 ActivityHubI18n.register({'Layer colorful shapes and letters to make your own greeting card.':'色とりどりの形や文字を重ねて、自分だけのグリーティングカードを作りましょう。','Build with shapes':'形で作品を作る'});

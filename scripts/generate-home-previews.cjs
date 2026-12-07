@@ -4,13 +4,18 @@ const root=path.resolve(__dirname,'..');
 const hash=data=>createHash('sha256').update(data).digest('hex');
 function generate(){
  const sources=new Map(),outputs={};
+ function loadInto(context,file){
+  const source=fs.readFileSync(path.join(root,file),'utf8');
+  sources.set(file,hash(source));
+  vm.runInContext(source,context,{filename:file});
+ }
  function environment(name){
   let render;
   // Export-only environment: no live stage to mount into. Fail on unexpected DOM use.
   const document={querySelector:selector=>{if(['.parfait-stage','#builder'].includes(selector))return null;throw Error(`Unexpected preview DOM dependency: ${selector}`)}};
   const window={BuilderPhoto:options=>{render=options.render}};
   const context=vm.createContext({window,document});
-  const load=file=>{const source=fs.readFileSync(path.join(root,file),'utf8');sources.set(file,hash(source));vm.runInContext(source,context,{filename:file})};
+  const load=file=>loadInto(context,file);
   load('shared/builder-panel-workspace.js');
   const frameFile='scripts/home-preview-frames.json', frameSource=fs.readFileSync(path.join(root,frameFile),'utf8');
   sources.set(frameFile,hash(frameSource));
@@ -45,15 +50,13 @@ function generate(){
  }
  {
   const window={},context=vm.createContext({window});
-  for(const file of ['apps/my-town/model.js','apps/my-town/art.js']){
-   const source=fs.readFileSync(path.join(root,file),'utf8');sources.set(file,hash(source));vm.runInContext(source,context,{filename:file});
-  }
+  for(const file of ['apps/my-town/model.js','apps/my-town/art.js'])loadInto(context,file);
   const state=window.TownModel.initial();
   state.blocks=['house','park','library','zoo','hospital','station','museum','restaurant','post office','supermarket','elementary school','bus stop'];
   outputs['my-town']=window.TownArt.map(state,false)+'\n';
  }
  {
-  const e=environment('paper-craft');e.load('apps/paper-craft/config.js');e.load('apps/paper-craft/background.js');e.load('apps/paper-craft/sharing.js');
+  const e=environment('paper-craft');e.load('apps/paper-craft/config.js');e.load('shared/paper-design.js');e.load('apps/paper-craft/background.js');e.load('apps/paper-craft/sharing.js');
   // A greeting card assembled from actual PLAY pieces; fixed square camera,
   // not a claimed browser measurement. Scales use the editor's 22-unit pieces.
   const pieces=[
@@ -64,9 +67,24 @@ function generate(){
   ].map(([topping,x,y,size,color,rotate])=>({topping,x,y,scale:size/22,color,rotate,flip:false}));
   outputs['paper-craft']=e.render({creative:{active:true,orderedItems:()=>pieces},background:()=>({pattern:'dots',color:'brown'})});
  }
+ {
+  const window={},context=vm.createContext({window});
+  for(const file of ['shared/paper-design.js','apps/my-restaurant/catalog.js','apps/my-restaurant/model.js','apps/my-restaurant/render.js'])loadInto(context,file);
+  const model=window.RestaurantModel,menu=model.initial();
+  menu.name='Café Maple';
+  Object.assign(menu.design,{paper:'blue',font:'serif',border:'classic'});
+  const soup=model.add(menu,'soup');
+  const [salad,pizza,juice]=menu.items;
+  const lunch=model.set(menu,{name:'Maple lunch set',price:780,itemIds:[salad.id,pizza.id]});
+  const rows=[[juice,2],[soup,1],[salad,1],[lunch,1]].map(([item,quantity])=>({
+   name:item.name,quantity,subtotal:item.price*quantity
+  }));
+  const total=rows.reduce((sum,row)=>sum+row.subtotal,0);
+  outputs['my-restaurant']=window.RestaurantRender.receiptSvg({name:menu.name,design:menu.design,rows,total})+'\n';
+ }
  for(const [name,svg] of Object.entries(outputs))if(/NaN|undefined/.test(svg))throw Error(`${name}: invalid export geometry`);
  sources.set('scripts/generate-home-previews.cjs',hash(fs.readFileSync(__filename)));
- const manifest={policy:'Food/supplies: LEARN 1133x678 reference; My Town: fixed BUILD map; Shape Builder: fixed square PLAY greeting card. Square Save artwork, without polaroid caption; see docs/HOME-PREVIEWS.md',sources:Object.fromEntries([...sources].sort()),outputs:Object.fromEntries(Object.entries(outputs).map(([name,svg])=>[`${name}-preview.svg`,hash(svg)]))};
+ const manifest={policy:'Food/supplies: LEARN 1133x678 reference; My Town: fixed BUILD map; Shape Builder: fixed square PLAY greeting card; My Restaurant: full SERVE receipt. Save artwork, without polaroid caption; see docs/HOME-PREVIEWS.md',sources:Object.fromEntries([...sources].sort()),outputs:Object.fromEntries(Object.entries(outputs).map(([name,svg])=>[`${name}-preview.svg`,hash(svg)]))};
  return {outputs,manifest};
 }
 function run(check=false){
@@ -79,7 +97,7 @@ function run(check=false){
   else fs.writeFileSync(path.join(root,file),content);
  }
  if(stale)process.exitCode=1;
- else console.log(check?'Homepage previews and source fingerprints are current.':'Updated six homepage previews from production Save renderers.');
+ else console.log(check?'Homepage previews and source fingerprints are current.':`Updated ${Object.keys(outputs).length} homepage previews from production Save renderers.`);
 }
 module.exports={generate,run};
 if(require.main===module)run(process.argv.includes('--check'));

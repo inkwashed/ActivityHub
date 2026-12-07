@@ -1,0 +1,146 @@
+/* Menu geometry and illustration only; interactive controls remain shared. */
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--ah-canvas);color:var(--ah-ink);font:16px/1.5 var(--ah-font)}
+.restaurant{min-width:0;padding:12px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(350px,42%);align-items:stretch}
+.restaurant h1{font-size:24px;line-height:1.3;margin:0}.restaurant h2{font-size:24px;line-height:1.3;margin:0}.restaurant h3{font-size:18px;line-height:1.3;margin:0 0 10px}.restaurant h4{margin:0 0 8px}.restaurant p{margin:8px 0}.restaurant .hint{font-size:14px;color:var(--ah-muted)}
+.menu-column{display:flex;flex-direction:column;min-width:0;min-height:0;gap:8px}.preview-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;min-height:44px}.preview-heading .question{width:100%;letter-spacing:normal;text-align:center}.menu-preview{min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--ah-play-surface);border-radius:var(--ah-radius-panel);padding:12px;flex:1;scrollbar-gutter:stable}.menu-preview>svg{display:block;width:100%;height:auto;max-width:900px;margin:auto}
+.restaurant .builder-menu-scroll{display:grid;grid-template-rows:minmax(0,3fr) minmax(140px,1fr);min-height:0;min-width:0;gap:8px}
+.restaurant .builder-output{border:1px solid var(--ah-divider);border-radius:var(--ah-radius-panel);background:var(--ah-surface);min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.restaurant .builder-panel-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px;border-bottom:1px solid var(--ah-divider);flex:none}.restaurant .builder-panel-header h2{margin:0;align-self:center}
+.restaurant .builder-options-scroll{padding:12px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;min-height:0;flex:1;display:block}.restaurant .builder-options-scroll>section+section{border-top:1px solid var(--ah-divider);padding-top:16px;margin-top:16px}.restaurant .builder-sentence-scroll{overflow:auto;padding:10px 12px;min-height:0;flex:1;scrollbar-gutter:stable}
+.restaurant label,#set-dialog label{display:block;font-size:14px;font-weight:bold;margin:8px 0 4px}.restaurant input:not([type=checkbox]),.restaurant select,#set-dialog input:not([type=checkbox]){width:100%;min-height:44px;font:inherit;color:var(--ah-ink);background:var(--ah-surface);border:1px solid var(--ah-border);border-radius:var(--ah-radius-control);padding:8px;min-width:0}.restaurant input[aria-invalid=true]{border:2px solid var(--ah-accent)}.restaurant fieldset,#set-dialog fieldset{border:0;margin:12px 0;padding:0;min-width:0}.restaurant legend,#set-dialog legend{font-size:14px;font-weight:bold}
+.action-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.food-category + .food-category{margin-top:16px}.food-catalog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.food-catalog .ah-choice{min-width:0;min-height:88px;display:flex;flex-direction:column;justify-content:center;align-items:center;font:inherit;font-size:14px;padding:4px;gap:4px;overflow-wrap:anywhere}.food-catalog img{width:44px;height:44px}
+.price-row{display:grid;grid-template-columns:44px 36px minmax(0,1fr) 86px 44px;gap:6px;align-items:center;margin:8px 0}.price-row>img{width:36px;height:36px}.price-row .dish-name{overflow-wrap:anywhere;font-size:14px}.price-row label{margin:0}.price-row input{text-align:right}.price-row .yen{font-size:12px;display:block;color:var(--ah-muted)}
+/* Sets list and illustrated member picker shared by the dialog and Basic inline form. */
+.set-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.restaurant .set-heading h3,.restaurant .set-heading h4{margin:0}
+.set-list{margin:8px 0 0;padding:0;list-style:none}
+.set-list:empty{margin:0}
+.set-summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--ah-divider)}
+.ah-button.reorder-handle{touch-action:none;user-select:none;-webkit-touch-callout:none}
+.reorder-handle:not(:disabled){cursor:grab}
+.reorder-handle:active{cursor:grabbing}
+.reorder-handle img{-webkit-user-drag:none}
+[data-reorder-source]{opacity:.6}
+[data-reorder-drop="before"]{box-shadow:inset 0 3px var(--ah-accent)}
+[data-reorder-drop="after"]{box-shadow:inset 0 -3px var(--ah-accent)}
+.set-summary-info{overflow-wrap:anywhere}
+.set-summary-dishes{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;margin:4px 0 0;padding:0;font-size:14px}
+.set-summary-dishes li{display:flex;align-items:center;gap:4px;max-width:100%}
+.set-summary-dishes img{width:28px;height:28px;flex:none}
+.set-summary-dishes span{min-width:0}
+.set-row-actions{display:flex;gap:8px}
+#set-dialog{width:min(560px,calc(100vw - 28px))}
+.restaurant-basic #set-form{margin-top:16px;border-top:1px solid var(--ah-divider);padding-top:12px}
+.set-price-row{display:flex;align-items:center;gap:12px}
+#set-reset-price:disabled img{opacity:.45}
+#set-price-limit{margin:4px 0;font-size:14px}
+#set-member-options{display:grid;gap:10px}
+.restaurant p.set-member-title,#set-dialog p.set-member-title{margin:0 0 4px;font-size:14px;font-weight:bold}
+.set-member-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:440px){.set-member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.restaurant .member-option,#set-dialog .member-option{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:5px 8px;border:1px solid var(--ah-border);border-radius:var(--ah-radius-control);background:var(--ah-surface);font-size:16px;font-weight:normal;overflow-wrap:anywhere;cursor:pointer}
+.member-option input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--ah-strong)}
+.member-option img{width:36px;height:36px;flex:none}
+.member-option:has(input:checked){background:var(--ah-selected);border-color:var(--ah-selected-border)}
+.member-option:has(input:focus-visible){outline:3px solid var(--ah-focus);outline-offset:2px}
+.restaurant .member-option-disabled,#set-dialog .member-option-disabled{background:var(--ah-disabled);color:var(--ah-muted);border-color:var(--ah-divider);cursor:default}
+.set-form-actions{justify-content:flex-end}
+.restaurant-actions{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ah-divider);flex:none}.restaurant-actions>.ah-button{flex:1;min-width:0}.restaurant #app-message{font-size:14px;margin:0 0 12px;padding:8px;border-left:3px solid var(--ah-accent);overflow-wrap:anywhere}
+#remove-warning{background:var(--ah-selected);border:1px solid var(--ah-border);border-radius:var(--ah-radius-control);padding:12px;margin:8px 0;overflow-wrap:anywhere}
+#menu-photo{display:block;max-width:100%;max-height:65vh;object-fit:contain;margin:12px auto}.restaurant :is(.menu-preview,.builder-options-scroll,.builder-sentence-scroll):focus-visible{outline:3px solid var(--ah-focus);outline-offset:-3px}
+@media(min-width:740px) and (min-height:381px){.my-restaurant>.app-scroll{display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}.restaurant{height:100%;min-height:0}.my-restaurant #fullscreen-notice:not([hidden]){position:absolute;z-index:2;top:60px;left:12px;right:12px;background:var(--ah-surface);padding:12px}}
+@media(max-width:739px),(max-height:380px){.restaurant{grid-template-columns:minmax(0,1fr);padding:12px}.menu-preview{max-height:65vh;min-height:220px;flex:none}.restaurant .builder-menu-scroll{display:flex;flex-direction:column}.restaurant .builder-options-scroll{max-height:65vh;flex:auto}.food-catalog{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:370px){.food-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.price-row{grid-template-columns:44px minmax(0,1fr) 78px 44px}.price-row>img{display:none}}
+/* Basic keeps native section navigation and one activity scroller. */
+.restaurant-basic .basic-content{max-width:none;padding:0}.restaurant-basic .restaurant{grid-template-columns:minmax(0,1fr);height:auto}.restaurant-basic .builder-menu-scroll{display:flex;flex-direction:column}.restaurant-basic .builder-output{overflow:visible}.restaurant-basic .builder-options-scroll,.restaurant-basic .builder-sentence-scroll{overflow:visible;max-height:none}.restaurant-basic .menu-preview{max-height:60vh;min-height:220px;flex:none}.restaurant-basic #basic-image-panel{padding:16px;background:var(--ah-surface)}#basic-image-preview{width:100%;max-width:900px;height:auto;display:block;margin:auto}.restaurant-basic .basic-header .header-actions{display:flex;flex-wrap:wrap;gap:6px}
+@media print{body>header,.builder-menu-scroll,.ah-copyright,.preview-heading{display:none!important}.restaurant,.app-scroll,.menu-column,.menu-preview{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important}.restaurant{grid-template-columns:1fr}}
+/* Explicit geometry adapter after Builder chrome, before the outer shell. */
+.my-restaurant #builder.restaurant{max-width:none;width:100%;margin:0;padding:10px 16px;gap:16px;grid-template-columns:minmax(0,1fr) minmax(350px,42%)}
+.my-restaurant #builder.restaurant .create-panel{height:auto}
+.my-restaurant>header{padding:6px 16px;gap:8px}.my-restaurant .brand{min-width:0;flex-wrap:wrap}.my-restaurant .edition{overflow-wrap:anywhere}.my-restaurant .header-actions{flex-shrink:1}
+@media(max-width:739px),(max-height:380px){.my-restaurant #builder.restaurant{grid-template-columns:minmax(0,1fr)}.my-restaurant #builder.restaurant .builder-menu-scroll{display:flex;flex-direction:column}.my-restaurant #builder.restaurant .builder-options-scroll{max-height:65vh;flex:auto}}
+
+/* Native sizing survives legacy engines that cannot parse shared :is selectors. */
+.restaurant-basic button,.restaurant-basic a{font:inherit;min-width:44px;min-height:44px}
+.restaurant #cook-tools>section+section{border-top:1px solid var(--ah-divider);padding-top:16px;margin-top:16px}
+.food-category-header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.food-category-count{color:var(--ah-muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Keep the register tiles compact even when a category has only one dish. */
+.serve-receipt{container:restaurant-receipt / inline-size;background:var(--ah-canvas);border:1px solid var(--ah-divider);border-radius:var(--ah-radius-control);padding:8px;margin-bottom:12px}
+.serve-register > section:focus-visible{outline:3px solid var(--ah-focus);outline-offset:-3px}
+@media(min-width:360px) and (min-height:381px){
+ .my-restaurant #builder[data-mode="serve"] .builder-options-scroll{display:flex;flex-direction:column;overflow:hidden;padding:0;scrollbar-gutter:auto}
+ .my-restaurant #builder[data-mode="serve"] #app-message{flex:none;margin:8px}
+ .my-restaurant #builder[data-mode="serve"] .builder-options-scroll > .serve-register{
+  display:grid;grid-template-columns:min(50%,max(44%,210px)) minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;flex:1 1 auto
+ }
+ .serve-register > section{min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:10px}
+ .serve-register > .serve-receipt{border:0;border-right:1px solid var(--ah-divider);border-radius:0;margin:0;padding-inline:6px}
+}
+.order-catalog{container:restaurant-register / inline-size;margin-bottom:16px}
+.order-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:370px){.order-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container restaurant-register (width < 162px){.order-category-grid{grid-template-columns:repeat(2,minmax(44px,1fr))}}
+@container restaurant-register (162px <= width < 270px){.order-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container restaurant-register (width >= 270px){.order-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container restaurant-register (width >= 410px){.order-category-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@container restaurant-register (width >= 490px){.order-category-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.order-category-grid .ah-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:64px;padding:4px 3px;font:inherit}
+.order-category-grid .ah-choice > img{width:40px;height:40px;max-width:100%;object-fit:contain}
+.order-card-price{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.order-set-art{width:52px;max-width:100%;min-height:40px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px}
+.order-set-art img{width:16px;height:16px}
+.order-set-art[data-count="2"] img{width:24px;height:24px}
+.ticket-line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 6px;border-top:1px solid var(--ah-divider);padding:8px 0;font-size:14px}
+.ticket-label{min-width:0;overflow-wrap:break-word;overflow-wrap:anywhere}
+.ticket-subtotal{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ticket-controls{display:grid;grid-template-columns:44px minmax(18px,auto) 44px;gap:4px;align-items:center;text-align:center}
+.serve-receipt .ticket-controls{width:100%;justify-content:start}
+@container restaurant-receipt (min-width:11em){
+ .ticket-line{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;line-height:1.3}
+ .ticket-label,.ticket-subtotal{grid-column:1}
+ .ticket-subtotal{white-space:normal;overflow-wrap:anywhere}
+ .ticket-line .ticket-controls{grid-column:2;grid-row:1 / span 2;width:auto}
+}
+
+/* COOK uses the whole right column. SERVE shares it with Listen. */
+.my-restaurant #builder.restaurant[data-mode="cook"] .builder-menu-scroll{grid-template-rows:minmax(0,1fr)}
+#restaurant-name-controls{display:flex;align-items:center;gap:6px;flex:1 1 142px;min-width:94px}
+.restaurant .builder-panel-header #restaurant-name{flex:1 1 96px;width:auto;min-width:44px;max-width:100%}
+.restaurant .builder-panel-header .build-mode-controls{display:flex;align-items:center;gap:6px;margin-left:auto;flex-shrink:0}
+#menu-share-dialog,#received-menu-dialog{width:min(440px,calc(100vw - 28px))}
+#menu-share-qr{width:min(100%,320px)}
+#menu-share-status:empty,#received-menu-status:empty{display:none}
+#received-menu-actions>.ah-button{flex:1}
+@media(min-width:360px) and (min-height:381px){
+ .my-restaurant #builder[data-mode="serve"] #received-menu-actions{margin:8px}
+}
+#listen-header{justify-content:flex-start}
+#order-sentence{font-size:var(--output-font-size,21px);line-height:1.4;margin:0;overflow-wrap:anywhere}
+#listen-empty{margin:0;color:var(--ah-muted)}
+
+.restaurant-basic-help{margin-bottom:12px}.restaurant-basic-help summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:bold}.restaurant-basic-help p{font-size:14px}
+/* Four COOK editing views: same shared selector housing, fixed above content. */
+.restaurant .cook-tabs{margin:8px 10px;flex:none}.restaurant .cook-tabs .ah-button{flex:1 1 60px}.restaurant #cook-tools>.cook-panel{border:0;padding:0;margin:0}.design-options{display:flex;flex-wrap:wrap;gap:8px}.restaurant .design-options .ah-button{flex:1 1 100px}
+
+@media(min-width:740px) and (max-height:700px){.my-restaurant #builder.restaurant{padding:6px 12px;gap:12px}}
+
+/* Background and frame tiles preview the same paper used in the menu. */
+.design-background-options{display:grid;gap:8px;container:restaurant-background / inline-size}
+.design-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.design-tiles .ah-choice,.design-swatches .ah-choice{display:grid;place-items:center;min-width:44px;min-height:44px;padding:6px}
+#design-patterns{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+#design-patterns .ah-choice{grid-template-columns:minmax(0,1fr);padding:3px 2px}
+.design-pattern-sample{width:40px;max-width:100%;border:1px solid var(--ah-border);border-radius:6px;overflow:hidden}
+.design-pattern-sample svg{display:block;width:100%;height:auto}
+.design-frame-sample{display:block;width:66px;height:54px;max-width:100%}
+.design-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:4px}
+/* Keep two even rows when five swatches fit but ten do not. */
+@container restaurant-background (236px <= width < 476px){
+ .design-swatches{grid-template-columns:repeat(5,minmax(44px,1fr))}
+}
+.design-swatch{width:28px;height:28px;border:1px solid var(--ah-border);border-radius:50%}
+.design-options [data-design-value="serif"]{font-family:Georgia,serif}
+.design-options [data-design-value="modern"]{font-family:Trebuchet MS,Arial,sans-serif}
+.design-options [data-design-value="fredoka"]{font-family:Fredoka,Trebuchet MS,Arial,sans-serif}
+.design-options [data-design-value="handwritten"]{font-family:Caveat,Trebuchet MS,Arial,sans-serif}

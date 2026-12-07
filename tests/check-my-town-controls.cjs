@@ -78,3 +78,11 @@ get('#route-mode').onchange({target:{checked:true}});key('Backspace');assert.equ
 key('Delete');assert(prevented);assert.equal(JSON.parse(stored).blocks[2],null);assert.equal(get('#blocks').children[0].attrs['aria-pressed'],'true');assert(get('#blocks').children[0].focused);
 key('Backspace');assert(prevented);assert.equal(JSON.parse(stored).blocks[0],null);key('Backspace');assert.equal(prevented,false);
 console.log('PASS: Delete/Backspace parity, backward selection, keyboard focus, and repeat/editable/modifier/ROUTE safeguards.');
+
+const crossing={...context.window.TownModel.initial(),route:[17,12,7,22,2]};
+session.restore(crossing);get('#route-mode').onchange({target:{checked:true}});
+assert(!get('#sentence').textContent.includes('Cross the bridge.'));
+get('#advanced-mode').onchange({target:{checked:true}});assert.match(get('#sentence').textContent,/Cross the bridge/);assert.equal(JSON.parse(stored).hard,true);
+const hardDraft=JSON.parse(stored);get('#advanced-mode').onchange({target:{checked:false}});assert(!get('#sentence').textContent.includes('Cross the bridge.'));assert.deepEqual(JSON.parse(stored).route,hardDraft.route);
+session.restore(hardDraft);assert.equal(get('#advanced-mode').checked,true);assert.match(get('#sentence').textContent,/Cross the bridge/);
+console.log('PASS My Town EASY/HARD updates route output without changing route, persists and restores difficulty.');

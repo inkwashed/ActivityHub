@@ -1,5 +1,7 @@
 # My Town — prototype
 
+**Current right panel:** See [Create / Listen](#create--listen-panels) below. Earlier layout and verification notes describe pre-migration behavior where they refer to a single scrolling choices/output column, an option-heading mode switch, or a speaker inside the sentence row.
+
 NEW HORIZON Elementary 5, Unit 5: “Let’s go to the zoo.” Open `apps/my-town/index.html` with the repository structure intact, or serve the repository and visit `/apps/my-town/`. Not listed on the homepage or deployed yet.
 
 BUILD: the upper-left lot (A1) is selected on page open, so a place can be inserted immediately. Select any of the 12 lots, then choose from the 24 textbook places. Selecting another place replaces that lot; The BUILD-only trash button at the right edge of the creation area removes the selected landmark; it is disabled for an empty or unselected block. Clicking outside a lot clears selection. The sentence groups repeated places: “We have a park and 2 libraries.”
@@ -109,3 +111,11 @@ Run `node scripts/audio/audit.cjs`, `node tests/check-audio-expansion.cjs`, `nod
 Verification: `node tests/check-builder-basic.cjs` covers catalogue helpers, choices/art, reload/reset, isolated/blocked storage and automatic redirect conditions using DOM fixtures. Real-browser and older physical-device checks remain separate requirements.
 
 Basic Mode navigation uses the shared compact header, native section links and short retry notice outside its activity scroller (`shared/basic-shell.css` / `basic-navigation.js`). Create/Portrait and Choices remain visible in document flow; My Town adds Directions. At heights <=300px, deliberate page scrolling keeps navigation/content reachable. Drafts, activity choices, startup fallback and reset behavior are unchanged. Run `tests/check-basic-navigation.cjs` and `tests/check-basic-shell-browser.cjs` alongside Basic activity checks; browser/device validation remains pending where browser launch is blocked.
+
+### Create / Listen panels
+
+My Town uses shared `builder-split-panels.css/js` after its map workspace and app initialization. The direct pantry child opts into `data-panel-direct="true"` without introducing a food/CreativeBuilder adapter. Create keeps BUILD/ROUTE and its info button in a fixed header, the numbered Build a landmark / Give directions heading and mode-specific controls in a scrolling body, and Reset/Save fixed below. Listen places its speaker beside the centered 24px title above a scrolling inventory/directions sentence. Listen now includes EASY/HARD: EASY omits “Cross the bridge.” and “Cross the tracks.”; HARD includes them. Other direction wording and block counts remain unchanged. Roomy screens use approximately 75% Create / 25% Listen with an 8px gap and 140px Listen minimum; phones/very short windows retain page flow. Difficulty defaults to EASY, persists in the normal draft, and stays selected across BUILD/ROUTE and Reset/Restore. It changes route language only; the town, route, turns and arrival checks remain unchanged. Basic Mode retains its existing direction wording. Automated checks cover shared relocation, map rules, controls and audio; browser and physical iPad geometry/scroll testing remains pending.
+
+In EASY, omitting a crossing does not break a straight-direction run: counts before and after it combine (two blocks plus one block becomes three). Crossing segments add no block count themselves. Turns still split runs; HARD retains explicit crossings and separate straight instructions.
+
+General Create-pane instructions live in the existing header info dialog, rather than duplicated inline help. Field labels, route feedback and actionable errors remain in context.

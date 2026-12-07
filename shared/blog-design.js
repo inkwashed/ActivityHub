@@ -188,6 +188,15 @@ window.BlogDesign=({getState,save,source,imageName,columns=3,landscape=false})=>
   node.classList.add('is-picked-up');
   drag.floating=floating;
  }
+ function previewNeighbors(result,selectedKey){
+  for(const node of grid.querySelectorAll('.design-block')){
+   if(node.dataset.key===selectedKey)continue;
+   const original=current.blocks.find(block=>block.key===node.dataset.key);
+   const position=result?.find(block=>block.key===node.dataset.key)??original;
+   node.style.gridColumnStart=position.col+1;
+   node.style.gridRowStart=position.row+1;
+  }
+ }
  function previewDrag(event){
   if(drag?.id!==event.pointerId)return;
   const {block,node,startX,startY}=drag;
@@ -216,13 +225,21 @@ window.BlogDesign=({getState,save,source,imageName,columns=3,landscape=false})=>
   const moved=col!==block.col||row!==block.row;
   const result=inside&&(hovered||moved)&&L.dropNear(current,block.key,hovered,displayRows(),col,row);
   const fits=result&&result.every(item=>item.row+current.blocks.find(old=>old.key===item.key).rows<=current.rows);
-  const landing=fits&&result.find(item=>item.key===block.key);
+  let landing=fits&&result.find(item=>item.key===block.key);
   drag.result=landing&&(landing.col!==block.col||landing.row!==block.row)?result:null;
-  drag.inside=inside;
-  if(drag.result)drag.lastValid={result:drag.result,x:event.clientX,y:event.clientY};
+  if(drag.result){
+   drag.lastValid={result:drag.result,landing,x:event.clientX,y:event.clientY};
+  }else{
+   const last=drag.lastValid;
+   if(inside&&last&&Math.hypot(event.clientX-last.x,event.clientY-last.y)<=8){
+    drag.result=last.result;
+    landing=last.landing;
+   }
+  }
   node.classList.toggle('is-invalid-drop',!drag.result);
   floating.classList.toggle('is-invalid-drop',!drag.result);
   target.hidden=!drag.result;
+  previewNeighbors(drag.result,block.key);
   if(!drag.result)return;
   target.style.left=`${landing.col*(current.column+current.gap)*100/current.width}%`;
   target.style.top=`${landing.row*(current.rowHeight+current.gap)*100/gridHeight()}%`;
@@ -235,6 +252,7 @@ window.BlogDesign=({getState,save,source,imageName,columns=3,landscape=false})=>
   drag=null;
   previous.floating?.remove();
   previous.node.classList.remove('is-invalid-drop','is-picked-up');
+  previewNeighbors(null,previous.block.key);
   target.hidden=true;
   if(grid.hasPointerCapture(previous.id))grid.releasePointerCapture(previous.id);
   if(event?.type==='pointerup')suppressDragClick=true;
@@ -248,6 +266,7 @@ window.BlogDesign=({getState,save,source,imageName,columns=3,landscape=false})=>
   else fitPreview();
  }
  if(touchGrid){
+  grid.addEventListener('selectstart',event=>event.preventDefault());
   window.addEventListener('pointermove',previewDrag,true);
   window.addEventListener('pointerdown',event=>{
    if(drag&&event.isPrimary&&event.pointerType===drag.pointerType)endDrag();
@@ -260,13 +279,8 @@ window.BlogDesign=({getState,save,source,imageName,columns=3,landscape=false})=>
   },true);
   window.addEventListener('pointerup',event=>{
    if(drag?.id!==event.pointerId)return;
-   // Keep the highlighted destination. If none is shown, check where the
-   // pointer actually lifted and allow a small wobble around the last valid cell.
-   if(!drag.result)previewDrag(event);
-   const last=drag.lastValid;
-   if(!drag.result&&drag.inside&&last&&Math.hypot(event.clientX-last.x,event.clientY-last.y)<=8){
-    drag.result=last.result;
-   }
+   // A lifted block commits only the destination shown by its preview.
+   if(!drag.floating)previewDrag(event);
    endDrag(event);
   },true);
   window.addEventListener('pointercancel',endDrag,true);

@@ -10,7 +10,7 @@ const fontFiles={Nunito:[[400,'nunito-400'],[700,'nunito-700']],Caveat:[[500,'ca
 const oldFonts={Georgia:'Palatino',Times:'Palatino',Arial:'Nunito',Trebuchet:'Nunito',Courier:'Special Elite'};
 function fontChoices(prefix){return '<div class="options font-options" role="group" aria-label="'+prefix+' font">'+Object.entries(fonts).map(([name,family])=>`<button type="button" data-key="${prefix}Font" data-value="${name}" aria-pressed="${state[prefix+'Font']===name}"><span class="font-style-label">${fontLabels[name]}</span><span class="font-example" style="font-family:${escapeXML(family)}">${name}</span><span class="font-pair-name">${japaneseFonts[name][0]}</span></button>`).join('')+'</div>'}
 async function readyCardFonts(){await Promise.all(['heading','subheading'].map(p=>document.fonts.load(fontSpec(state[p+'Size'],state[p+'Font'],state[p+'Bold'],state[p+'Italic']),state[p]||' ')).concat(document.fonts.load(fontSpec(state.messageSize,state.messageFont,state.messageBold,state.messageItalic),state.message+state.to+state.from+state.sender||' ')))}
-const borderNames={classic:'Classic',dotted:'Dotted',dashed:'Dashed',thick:'Thick',wavy:'Wavy',none:'No frame'};
+const borderNames=PaperDesign.frames;
 const defaults={theme:'christmas',orientation:'portrait',primaryColor:'#496d68',secondaryColor:'#bac5cd',heading:'Merry Christmas',subheading:'& Happy New Year',message:'Wishing you joy and happiness this holiday season!',to:'',from:'',headingFont:'Palatino',subheadingFont:'Nunito',headingBold:true,headingItalic:false,headingUnderline:false,subheadingBold:false,subheadingItalic:false,subheadingUnderline:false,headingSize:40,subheadingSize:24,border:'classic',effect:'none',headingColor:'#fff9ef',subheadingColor:'#fff9ef',accentFinish:'solid',particleColor:'#ffffff',headingFinish:'solid',subheadingFinish:'solid',backgroundPattern:'none',messageFont:'Palatino',messageColor:'#342d39',messageSize:18,messageBold:false,messageItalic:false,messageUnderline:false,messageFinish:'solid',phraseChoice:'custom',sender:'',animation:'none'};
 const keys=Object.keys(defaults), limits={heading:60,subheading:80,message:500,to:40,from:40,sender:40}, steps=['Template','Design','Fonts','Message','Effects','Share'];
 const version7Keys=keys.slice(0,-1),version6Keys=version7Keys.slice(0,-1),version5Keys=version6Keys.slice(0,-8),version4Keys=version5Keys.slice(0,-1),version3Keys=version4Keys.slice(0,-2),version2Keys=version3Keys.slice(0,-1),legacyKeys=version2Keys.slice(0,-3);
@@ -73,34 +73,6 @@ function wrap(text,width,size,family,bold=false,italic=false){
 }
 function linesFit(lines,width,size,family,bold=false,italic=false){ctx.font=fontSpec(size,family,bold,italic);return lines.every(line=>ctx.measureText(line).width<=width)}
 function textBlock(lines,x,y,size,family,color,bold=false,italic=false,underline=false,anchor='middle'){return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${escapeXML(fonts[family])}" font-size="${size}" font-weight="${bold?700:400}" font-style="${italic?'italic':'normal'}" text-decoration="${underline?'underline':'none'}" fill="${color}">${lines.map((line,i)=>`<tspan x="${x}" dy="${i?size*1.3:0}">${escapeXML(line)||'&#160;'}</tspan>`).join('')}</text>`;}
-function wavePath(w,h){
- const inset=18,radius=0,amplitude=3,loop=16;
- const edges=[
-  [inset+radius,inset,w-inset-radius,inset,w-inset,inset,w-inset,inset+radius],
-  [w-inset,inset+radius,w-inset,h-inset-radius,w-inset,h-inset,w-inset-radius,h-inset],
-  [w-inset-radius,h-inset,inset+radius,h-inset,inset,h-inset,inset,h-inset-radius],
-  [inset,h-inset-radius,inset,inset+radius,inset,inset,inset+radius,inset]
- ];
- let path=`M ${inset+radius} ${inset}`;
- for(const [x1,y1,x2,y2,cx,cy,nextX,nextY] of edges){
-  const length=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/length,uy=(y2-y1)/length;
-  // A continuous cosine wave has no flat spots between crests and troughs.
-  // Whole cycles give both ends the same height and a level corner tangent.
-  const cycles=Math.max(2,Math.round(length/28)),segments=cycles*4;
-  const frequency=cycles*2*Math.PI/length,step=length/segments;
-  const point=(distance,offset)=>`${x1+ux*distance-uy*offset} ${y1+uy*distance+ux*offset}`;
-  const offset=x=>amplitude*(Math.cos(frequency*x)-1);
-  const slope=x=>-amplitude*frequency*Math.sin(frequency*x);
-  for(let i=0;i<segments;i++){
-   const start=i*step,end=(i+1)*step;
-   path+=` C ${point(start+step/3,offset(start)+slope(start)*step/3)} ${point(end-step/3,offset(end)-slope(end)*step/3)} ${point(end,offset(end))}`;
-  }
-  // Continue past the corner into a small outward loop, then cross back
-  // through the same point, tangent to the next edge (like a ribbon flourish).
-  path+=` C ${cx+ux*loop} ${cy+uy*loop} ${cx+uy*loop} ${cy-ux*loop} ${nextX} ${nextY}`;
- }
- return path+' Z';
-}
 function particleMarkup(effect,w,h,animated,color){
  if(effect==='fireworks'){
   let markup=animated?`<style>@keyframes card-firework{0%,12%{transform:scale(.08);opacity:0}18%{opacity:.7}65%{opacity:.45}85%,100%{transform:scale(1);opacity:0}}@keyframes card-firework-ray{0%,18%{stroke-dashoffset:0}85%,100%{stroke-dashoffset:-12}}.firework-ray{stroke-dasharray:15 40;animation:card-firework-ray 6s ease-out infinite;animation-delay:var(--delay)}.firework-particle{animation:card-firework 6s ease-out infinite;animation-delay:var(--delay)}@media(prefers-reduced-motion:reduce){.firework-particle{animation:none;opacity:.55}.firework-ray{animation:none;stroke-dashoffset:-12}}</style>`:'';
@@ -153,8 +125,7 @@ function svgCard(side,animated=false,s=state,idPrefix='card'){
  for(const part of ['heading','subheading'])if(s[part+'Finish']==='metallic')inside+=`<defs><linearGradient id="${idPrefix}-${part}-metal" x1="0" y1="0" x2="1" y2="1">${metallicStops(s[part+'Color'],true).map((color,i)=>`<stop offset="${i/5}" stop-color="${color}"/>`).join('')}</linearGradient></defs>`;
  if(s.effect==='glow')inside+=`<defs><radialGradient id="${idPrefix}-glow"><stop stop-color="white" stop-opacity=".28"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#${idPrefix}-glow)"/>`;
  if(['snow','stars','fireworks'].includes(s.animation))inside+=particleMarkup(s.animation,w,h,animated,s.particleColor);
- if(s.border==='wavy')inside+=`<path d="${wavePath(w,h)}" fill="none" stroke="${c}" stroke-width="2"/>`;
- else if(s.border!=='none'){inside+=`<rect x="16" y="16" width="${w-32}" height="${h-32}" rx="${s.border==='dotted'?7:0}" fill="none" stroke="${c}" stroke-width="${s.border==='thick'?6:s.border==='dotted'?3.5:2}" ${s.border==='dashed'?'stroke-dasharray="9 7"':s.border==='dotted'?'stroke-dasharray="0 10" stroke-linecap="round"':''}/>`;if(s.border==='classic')inside+=`<rect x="21" y="21" width="${w-42}" height="${h-42}" fill="none" stroke="${c}" stroke-width="1"/>`}
+ inside+=PaperDesign.frame(s.border,w,h,c);
  let scale=1,a,b,hs,ss,total;do{hs=s.headingSize*scale;ss=s.subheadingSize*scale;a=wrap(s.heading,w-72,hs,s.headingFont,s.headingBold,s.headingItalic);b=wrap(s.subheading,w-72,ss,s.subheadingFont,s.subheadingBold,s.subheadingItalic);total=a.length*hs*1.3+(s.subheading?16+b.length*ss*1.3:0);if(total<=h-92&&linesFit(a,w-72,hs,s.headingFont,s.headingBold,s.headingItalic)&&linesFit(b,w-72,ss,s.subheadingFont,s.subheadingBold,s.subheadingItalic))break;scale*=.95}while(scale>.0001);
  let y=(h-total)/2+hs;inside+=textBlock(a,w/2,y,hs,s.headingFont,s.headingFinish==='metallic'?`url(#${idPrefix}-heading-metal)`:s.headingColor,s.headingBold,s.headingItalic,s.headingUnderline);if(s.subheading)inside+=textBlock(b,w/2,y+(a.length-1)*hs*1.3+hs*.3+16+ss,ss,s.subheadingFont,s.subheadingFinish==='metallic'?`url(#${idPrefix}-subheading-metal)`:s.subheadingColor,s.subheadingBold,s.subheadingItalic,s.subheadingUnderline);
  description=[s.heading,s.subheading].filter(Boolean).join('. ');

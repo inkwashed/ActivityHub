@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
-const apps={pizza:['config.js'],parfait:['config.js'],sandwich:['config.js'],'class-supplies':['config.js'],'paper-craft':['config.js','background.js'],'my-town':['model.js','art.js'],avatar:['config.js','svg-parts.js','svg-art.js'],lab:['../../apps/sandwich/config.js']};
+const apps={pizza:['config.js'],parfait:['config.js'],sandwich:['config.js'],'class-supplies':['config.js'],'paper-craft':['config.js','../../shared/paper-design.js','background.js'],'my-town':['model.js','art.js'],avatar:['config.js','svg-parts.js','svg-art.js'],lab:['../../apps/sandwich/config.js']};
 for(const [app,deps] of Object.entries(apps)){
  const folder=app==='lab'?'_dev/builder':'apps/'+app,elements={},buttons=[],data=new Map([['letseigo.app.'+app,'full-save-sentinel']]);
  function el(){return {children:[],attrs:{},addEventListener(){},style:{setProperty(){}},textContent:'',innerHTML:'',appendChild(x){this.children.push(x)},setAttribute(k,v){this.attrs[k]=v;if(k==='data-basic-item')buttons.push(this)},getAttribute(k){return this.attrs[k]}};}

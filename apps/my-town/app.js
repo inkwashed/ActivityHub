@@ -1,7 +1,7 @@
 /* Map editing deliberately stays independent of the free-position food editor. */
 (() => {
  const M=window.TownModel,A=window.TownArt,$=s=>document.querySelector(s),t=s=>window.ActivityHubI18n?.t(s)||s;
- let state=M.initial(),routeMode=false,selected=0,dragging=false,save,recovery;
+ let state=M.initial(),routeMode=false,hard=false,selected=0,dragging=false,save,recovery;
  const voice={root:document,config:{toppings:M.places.map(label=>({label,countSingular:label,countPlural:M.pluralPlace(label)})),sauces:[]}};
  const announce=message=>{$('#announcement').textContent=t(message)};
  const nodeLabel=n=>n>=25?`${t('North side of tracks')}: ${Math.floor((n-25)/5)+1}, ${(n-25)%5+1}`:`${t('Street')} ${M.xy(n)[0]+1}, ${M.xy(n)[1]+1}`;
@@ -12,8 +12,9 @@
   const delta=moves[direction],to=from+delta;
   return to<0||to>=12||(Math.abs(delta)===1&&Math.floor(from/4)!==Math.floor(to/4))?null:to;
  }
- function sentence(){const text=routeMode?(M.directions(state)||'Go straight for … blocks.'):M.inventory(state.blocks);window.FoodBuilder.prototype.setSentence.call(voice,text);}
+ function sentence(){const text=routeMode?(M.directions(state,hard)||'Go straight for … blocks.'):M.inventory(state.blocks);window.FoodBuilder.prototype.setSentence.call(voice,text);}
  function render(){
+  $('#advanced-mode').checked=hard;
   const heading=routeMode?'Give directions':'Build a landmark';
   $('#mode-heading').dataset.i18n=heading;$('#mode-heading').textContent=t(heading);
   $('#map-art').innerHTML=A.map(state,routeMode);
@@ -91,6 +92,7 @@
  $('#mode-info').onclick=()=>$('#mode-help').showModal();
  $('#mode-help-close').onclick=()=>$('#mode-help').close();
  $('#mode-help').addEventListener('close',()=>$('#mode-info').focus());
+ $('#advanced-mode').onchange=e=>{hard=e.target.checked;voice.pronunciation?.stop();render();save?.flush()};
  $('#route-mode').onchange=e=>{finishPickup(false);routeMode=e.target.checked;dragging=false;voice.pronunciation?.stop();render()};
  $('#destination').onchange=e=>{state.destination=e.target.value===''?null:Number(e.target.value);resetRoute();render()};
  $('#undo').onclick=()=>{if(state.route.length>1)state.route.pop();render()};
@@ -116,7 +118,7 @@
   if(mapFocused)$('#blocks').children[selected].focus({preventScroll:true});
  });
  $('#clear').onclick=()=>{if(routeMode)resetRoute();else{state=M.initial();selected=null;}render()};
- render();const storage={canSave:()=>recovery?.canSave()!==false,onRestoreError:()=>announce('Saved creation could not be opened. Reload to try again.'),capture:()=>state,restore:raw=>{state=M.restore(raw);render()}};save=window.ActivityAutosave.connect('my-town',window.ActivityAchievements?.builderAdapter('my-town',storage)||storage);
+ render();const storage={canSave:()=>recovery?.canSave()!==false,onRestoreError:()=>announce('Saved creation could not be opened. Reload to try again.'),capture:()=>({...state,hard}),restore:raw=>{hard=raw?.hard===true;state=M.restore(raw);render()}};save=window.ActivityAutosave.connect('my-town',window.ActivityAchievements?.builderAdapter('my-town',storage)||storage);
  recovery=window.BuilderReset.connect({button:$('#clear'),onError:()=>announce('Could not restore the creation. Please try Restore again.'),mode:()=>routeMode?'route':'build',capture:()=>({state,selected}),
   hasCreation:value=>routeMode?value.state.route.length>1:value.state.blocks.some(Boolean),
   signature:value=>JSON.stringify(routeMode?value.state:value.state.blocks),

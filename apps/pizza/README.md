@@ -1,6 +1,8 @@
 
 # Little Pizza Kitchen
 
+**Current right panel:** See [Create / Listen](#create--listen-panels) below. Earlier layout and verification notes describe pre-migration behavior where they refer to a single scrolling choices/output column, an option-heading mode switch, or a speaker inside the sentence row.
+
 Current lesson rules are below; visual/workspace policy is owned by [STYLE-GUIDE.md](../../docs/STYLE-GUIDE.md), engine ownership by [WORKFLOW.md](../../docs/WORKFLOW.md). Dated measurements describe the revision tested, not a deployment claim.
 
 Pronunciation: the result speaker reads the full English order; dotted-underlined ingredient phrases play individually. Vocabulary phrases and supported full orders (including quantity phrases) use the approved shared Kokoro recordings. Unsupported text or a failed clip falls back to browser speech for the complete order. Recordings load only when tapped. Device voices are used only for fallback/voice preview; physical iPad verification of recorded sequences remains pending.
@@ -77,3 +79,5 @@ Basic Mode navigation uses the shared compact header, native section links and s
 ### Create / Listen panels
 
 This app uses the approved shared `builder-split-panels.css/js` after the shared panel workspace adapter. Create keeps LEARN/PLAY and help above scrolling options, with Reset/Save fixed below. Listen keeps its speaker beside the 24px title, difficulty and help aligned right, and a separately scrolling sentence. Tablet/desktop heights use roughly 75% / 25% after the 8px gap, with a 140px Listen minimum. Phones/very short windows retain page flow and a 220px Listen panel. This supersedes the earlier option-heading mode/difficulty placement; lesson sections, live handlers, audio, drafts, exports and Basic Mode are preserved. Run `tests/check-builder-split-panels.cjs` and app regression checks. Physical iPad and browser geometry/scroll validation remains pending.
+
+General Create-pane instructions live in the existing header info dialog, rather than duplicated inline help. Field labels, route feedback and actionable errors remain in context.

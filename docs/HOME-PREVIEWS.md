@@ -10,7 +10,7 @@ node scripts/version-builder-assets.cjs
 node scripts/version-builder-assets.cjs --check
 ```
 
-The six `assets/*-preview.svg` files are static exports, not independent drawings. The homepage loads only images; it never initializes the apps to make previews. The older `build-pizza-preview.cjs` is a compatibility redirect to the complete generator, including `--check`. Do not add a second renderer there.
+The `assets/*-preview.svg` files are static exports of the activities. The homepage loads only images. The older `build-pizza-preview.cjs` redirects to the complete generator, including `--check`.
 
 | Preview | Sample | Authoritative sources |
 | --- | --- | --- |
@@ -20,10 +20,13 @@ The six `assets/*-preview.svg` files are static exports, not independent drawing
 | My Town | BUILD, twelve landmarks including a station, park and zoo; no selection or traced route | TownModel and TownArt.map, the same renderer used by Save; fixed proportional 720-wide map in a square image |
 | Shape Builder | PLAY greeting card: HI letters, colored shapes and hearts on muted brown dotted paper; fixed 0–100 square camera | Paper Craft config/background.js and production sharing.js Save renderer |
 | Class Supplies | LEARN, one of every supply; configured colors except red pen; blue case | Supplies config/art and sharing.js |
+| My Restaurant | SERVE receipt for Café Maple, with orange juice, tomato soup, salad and a lunch set | Restaurant catalog and model, plus `RestaurantRender.receiptSvg` used by Save |
 
 Shape Builder uses a deliberately fixed 100×100 normalized PLAY camera, rather than a measured viewport fixture. Its sample consists entirely of valid editor pieces and their actual transforms; no choice outlines or editing controls enter the preview. The production renderer is separated into `apps/paper-craft/sharing.js` and registered through BuilderPhoto, just like the other builder previews. This illustrates a reproducible creation, not a claim of browser-measured framing.
 
 My Town uses its fixed map viewBox rather than the viewport framing fixture; its full map is proportionally contained in the square preview. Its sample landmark order is defined in the generator.
+
+My Restaurant uses the full receipt proportions. The generator builds the example order from the catalog and uses the normal receipt renderer with its off-white paper, blue text and classic frame. The homepage card contains the entire receipt at its original aspect ratio.
 
 The generator captures each production `BuilderPhoto` render callback. Class Supplies' unchanged export function is separated from editor initialization in `sharing.js` so both consumers can use it. Parfait loads `glass-art.js`; in this export-only environment there is no DOM stage to mount. The glass still supplies the same back/front artwork around the ingredients. The test also exercises its live mounting hook. Unexpected DOM dependencies fail explicitly rather than silently returning arbitrary fake elements.
 
@@ -31,7 +34,7 @@ The generator captures each production `BuilderPhoto` render callback. Class Sup
 
 `scripts/home-preview-frames.json` records frame and scene rectangles measured in the live LEARN apps at a 1133×678 CSS-pixel viewport, English UI, normal text size. The generator passes these through the production `BuilderPanelWorkspace.photoFrame` function. It preserves proportional scaling, configured layering and the full-frame background included by Save.
 
-The SVG is the square artwork portion of the export. The white polaroid margin, caption and sentence are intentionally omitted because the homepage already supplies a title and example text. Do not stretch the SVG to match a card. PLAY framing and other viewport/text sizes can include different amounts of background; these static examples do not promise identical crops everywhere.
+The polaroid previews use the square artwork portion of the export. The homepage supplies the title and example text. Keep every preview proportional. PLAY framing and other viewport/text sizes can include different amounts of background.
 
 After workspace/base-fitting changes, remeasure `.builder-play-area` and the app's scene (`#pizza`, `#parfait`, `#sandwich`, `#supplies-scene`) with the same sample/viewport and update the framing fixture if needed. Do not guess new rectangles or redraw artwork to compensate. The stored fixture deliberately avoids requiring a browser installation to regenerate assets.
 

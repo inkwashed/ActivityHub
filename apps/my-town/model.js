@@ -54,14 +54,14 @@
   const cross=dx*oy-dy*ox;
   return Math.abs(cross)===.5?(cross>0?'right':'left'):null;
  }
- function directions(state){
+ function directions(state,includeCrossings=true){
 
   let h=state.facing,run=0,result=[];
   const flush=()=>{if(run)result.push(`Go straight for ${numbers[run]||run} ${run===1?'block':'blocks'}.`);run=0};
   for(let i=1;i<state.route.length;i++){
    const next=heading(state.route[i-1],state.route[i]),turn=(next-h+4)%4;
    if(turn){flush();result.push(turn===1?'Turn right.':'Turn left.');h=next;}
-   if(track(state.route[i-1],state.route[i])){flush();result.push('Cross the tracks.');}else if(bridge(state.route[i-1],state.route[i])){flush();result.push('Cross the bridge.');}else run++;
+   if(track(state.route[i-1],state.route[i])){if(includeCrossings){flush();result.push('Cross the tracks.');}}else if(bridge(state.route[i-1],state.route[i])){if(includeCrossings){flush();result.push('Cross the bridge.');}}else run++;
   }
   flush();const arrival=side(state.route,state.destination,state.facing,state.blocks);
   if(arrival)result.push(`You can see it on your ${arrival}.`);

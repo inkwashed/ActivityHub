@@ -49,16 +49,16 @@ split=L.plan(saved,images,'First edited.\nSecond edited.\nThird edited.\nNew fou
 assert.equal(L.plan(L.positions(split),images,'Only one.',measure).blocks.length,4);
 console.log('PASS: newline splitting, blank lines, all sections retained, custom sizing, adding/removing sections.');
 
-// An incompatible swap can land beside the hovered block or push it into free space.
+// An incompatible swap can push a block into free space.
 {
  const selected={key:'photo:a',col:2,row:1,w:4,rows:1,h:1};
  const hovered={key:'photo:b',col:0,row:0,w:2,rows:2,h:2};
  const blocker={key:'photo:c',col:2,row:2,w:4,rows:1,h:1};
  const plan={columns:6,blocks:[selected,hovered,blocker]};
  const cell=(result,key)=>Array.from(result.filter(item=>item.key===key),item=>[item.col,item.row])[0];
- const adjacent=L.dropNear(plan,selected.key,hovered,3);
- assert.deepEqual(cell(adjacent,selected.key),[2,0]);
- assert.deepEqual(cell(adjacent,hovered.key),[0,0]);
+ const shifted=L.dropNear(plan,selected.key,hovered,3);
+ assert.deepEqual(cell(shifted,selected.key),[0,0]);
+ assert.deepEqual(cell(shifted,hovered.key),[0,1]);
  plan.blocks.push({key:'photo:d',col:4,row:0,w:2,rows:1,h:1});
  const pushed=L.dropNear(plan,selected.key,hovered,3);
  assert.deepEqual(cell(pushed,selected.key),[0,0]);
@@ -121,4 +121,50 @@ assert.equal(narrow.blocks[0].lines.join(' '),'A long sentence with enough words
  assert.deepEqual(coordinates(L.dropNear(wideGrid,photo.key,top,4,3,2)),[[3,2],[2,0],[2,1]]);
  const blocked={...grid,blocks:[...grid.blocks,{...photo,key:'photo:b'}]};
  assert.deepEqual(coordinates(L.dropNear(blocked,photo.key,top,6,4,2)),[[4,2],[2,4],[2,5],[0,2]]);
+}
+
+{
+ const strip={key:'text',col:3,row:4,w:4,rows:1,h:1};
+ const photo={key:'photo:a',col:1,row:1,w:2,rows:2,h:2};
+ const grid={columns:7,blocks:[strip,photo]};
+ const cells=result=>Array.from(result,block=>[block.col,block.row]);
+ assert.deepEqual(cells(L.dropNear(grid,strip.key,photo,5,0,1)),[[0,1],[1,2]]);
+ const blocker={key:'photo:b',col:3,row:3,w:2,rows:1,h:1};
+ const constrained={...grid,blocks:[strip,photo,blocker]};
+ assert.deepEqual(cells(L.dropNear(constrained,strip.key,photo,5,0,1)),[[0,1],[1,2],[3,3]]);
+ assert.deepEqual(cells(L.dropNear(constrained,strip.key,null,5,0,2)),[[0,2],[1,0],[3,3]]);
+ const column={columns:7,blocks:[{...photo,col:0,row:3},{...strip,col:2,row:0},{...blocker,col:2}]};
+ assert.deepEqual(cells(L.dropNear(column,photo.key,null,5,4,0)),[[4,0],[0,0],[2,3]]);
+
+}
+
+{
+ const moving={key:'photo:a',col:0,row:3,w:2,rows:2,h:2};
+ const neighbor={key:'photo:b',col:1,row:0,w:2,rows:2,h:2};
+ const grid={columns:7,blocks:[moving,neighbor]};
+ const coords=result=>Array.from(result,block=>[block.col,block.row]);
+ assert.deepEqual(coords(L.dropNear(grid,moving.key,neighbor,6,3,0)),[[3,0],[1,0]]);
+ assert.deepEqual(coords(L.dropNear(grid,moving.key,neighbor,6,0,3)),[[0,3],[1,0]]);
+ const strip={key:'text',col:0,row:4,w:4,rows:1,h:1};
+ const left={...neighbor,col:0},right={...neighbor,key:'photo:c',col:2};
+ const stacked={columns:7,blocks:[strip,left,right]};
+ assert.deepEqual(coords(L.dropNear(stacked,strip.key,left,5,0,1)),[[0,1],[0,2],[2,2]]);
+}
+
+{
+ const strip={key:'text',col:1,row:6,w:3,rows:1,h:1};
+ const image={key:'photo:a',col:2,row:4,w:2,rows:2,h:2};
+ const grid={columns:7,blocks:[strip,image]};
+ const coords=result=>Array.from(result,block=>[block.col,block.row]);
+ assert.deepEqual(coords(L.dropNear(grid,strip.key,image,8,2,4)),[[2,4],[2,5]]);
+ assert.deepEqual(coords(L.dropNear(grid,strip.key,image,8,2,5)),[[2,5],[2,3]]);
+}
+
+{
+ const moving={key:'photo:a',col:0,row:3,w:2,rows:2,h:2};
+ const other={...moving,key:'photo:b',col:3,row:0};
+ const grid={columns:7,blocks:[moving,other]};
+ const coords=result=>Array.from(result,block=>[block.col,block.row]);
+ assert.deepEqual(coords(L.dropNear(grid,moving.key,other,5,3,0)),[[3,0],[0,3]]);
+ assert.deepEqual(coords(L.dropNear(grid,moving.key,other,5,4,0)),[[4,0],[2,0]]);
 }

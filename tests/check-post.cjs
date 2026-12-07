@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const context=vm.createContext({TextEncoder,TextDecoder,btoa,atob,URL,location:{href:'https://example.org/'},document:{createElement:()=>({getContext:()=>({font:'18px Georgia',measureText(t){return {width:t.length*parseFloat(this.font.match(/([\d.]+)px/)[1])*.55}}})})}});
-vm.runInContext(fs.readFileSync('apps/post/link-dictionary.js','utf8')+'\n'+fs.readFileSync('apps/post/link-codec.js','utf8')+'\n'+fs.readFileSync('apps/post/data.js','utf8')+'\n'+fs.readFileSync('apps/post/app.js','utf8').split("let helpButton=null")[0],context);
+vm.runInContext(fs.readFileSync('apps/post/link-dictionary.js','utf8')+'\n'+fs.readFileSync('apps/post/link-codec.js','utf8')+'\n'+fs.readFileSync('apps/post/data.js','utf8')+'\n'+fs.readFileSync('shared/paper-design.js','utf8')+'\n'+fs.readFileSync('apps/post/app.js','utf8').split("let helpButton=null")[0],context);
 function evaluate(s){return vm.runInContext(s,context)}
 assert.equal(evaluate('JSON.stringify(decodeCard(encodeCard(defaults)))===JSON.stringify(defaults)'),true);
 assert.equal(evaluate(`(()=>{const s={...defaults,message:'ありがとう 💌\\nBonne année <script>alert(1)</script>'};return JSON.stringify(decodeCard(encodeCard(s)))===JSON.stringify(s)})()`),true);

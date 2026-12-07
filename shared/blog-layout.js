@@ -150,6 +150,14 @@
   if(!selected||other===selected)return null;
   const targetUnderPointer={...selected,col,row};
   const hits=current.blocks.filter(block=>block!==selected&&overlap(block,targetUnderPointer));
+  const fitsGrid=result=>result&&result.every(item=>item.row+current.blocks.find(block=>block.key===item.key).rows<=maxRows);
+  const swap=()=>drop(current,key,col,row);
+  const hit=hits.length===1?hits[0]:null;
+  const aligned=hit&&col===hit.col&&row===hit.row&&selected.w===hit.w&&selected.rows===hit.rows;
+  if(!hits.length||aligned){
+   const direct=swap();
+   if(fitsGrid(direct))return direct;
+  }
   if(hits.length>1){
    const coversStack=hits.some(block=>block.row!==hits[0].row)&&
     hits.every(block=>block.row>=row&&block.row+block.rows<=row+selected.rows);
@@ -162,34 +170,27 @@
     }
    }
    const bottomEdge=hits.every(block=>row>block.row&&row+selected.rows>=block.row+block.rows);
-   const shifted=shiftBlocks(current,key,col,row,maxRows,bottomEdge?-1:1);
-   if(bottomEdge)return shifted;
-   if(shifted)return shifted;
-   const upward=shiftBlocks(current,key,col,row,maxRows,-1);
-   if(upward)return upward;
+   const direction=bottomEdge?-1:1;
+   const shifted=shiftBlocks(current,key,col,row,maxRows,direction)||
+    shiftBlocks(current,key,col,row,maxRows,-direction);
+   if(shifted||bottomEdge)return shifted;
   }
-  if(!other)return drop(current,key,col,row)||shiftBlocks(current,key,col,row,maxRows);
-  const exact=drop(current,key,other.col,other.row);
-  if(exact&&exact.every(item=>item.row+current.blocks.find(block=>block.key===item.key).rows<=maxRows))return exact;
-  const remaining=current.blocks.filter(block=>block!==selected&&block!==other);
-  const fits=block=>block.col>=0&&block.col+block.w<=current.columns&&block.row>=0&&
-   block.row<=1000&&block.row+block.rows<=maxRows&&!remaining.some(item=>overlap(item,block));
-  const target={...selected,col:other.col,row:other.row};
-  const beside=(block,anchor)=>[
-   {...block,row:anchor.row-block.rows,col:anchor.col},
-   {...block,row:anchor.row+anchor.rows,col:anchor.col},
-   {...block,col:anchor.col-block.w,row:anchor.row},
-   {...block,col:anchor.col+anchor.w,row:anchor.row}
-  ];
-  const nearest=(a,b)=>Math.abs(a.col-selected.col)+Math.abs(a.row-selected.row)-Math.abs(b.col-selected.col)-Math.abs(b.row-selected.row);
-  const adjacent=beside(selected,other).filter(block=>fits(block)&&(block.col!==selected.col||block.row!==selected.row)).sort(nearest)[0];
-  if(adjacent)return drop(current,key,adjacent.col,adjacent.row);
-  const shifted=shiftBlocks(current,key,other.col,other.row,maxRows);
-  if(shifted)return shifted;
-  if(!fits(target))return null;
-  const pushed=beside(other,target).filter(fits).sort((a,b)=>
-   Math.abs(a.col-other.col)+Math.abs(a.row-other.row)-Math.abs(b.col-other.col)-Math.abs(b.row-other.row))[0];
-  return pushed?positions({blocks:current.blocks.map(block=>block===selected?target:block===other?pushed:block)}):null;
+  if(hit){
+   // Move the overlapping block the shortest distance off the snapped footprint.
+   const preferredAxis=row<=hit.row&&row+selected.rows>=hit.row+hit.rows?'col':'row';
+   const directions=[
+    {axis:'row',direction:1,distance:row+selected.rows-hit.row},
+    {axis:'row',direction:-1,distance:hit.row+hit.rows-row},
+    {axis:'col',direction:1,distance:col+selected.w-hit.col},
+    {axis:'col',direction:-1,distance:hit.col+hit.w-col}
+   ].sort((a,b)=>a.distance-b.distance||Number(b.axis===preferredAxis)-Number(a.axis===preferredAxis));
+   for(const {axis,direction} of directions){
+    const shifted=shiftBlocks(current,key,col,row,maxRows,direction,axis);
+    if(shifted)return shifted;
+   }
+  }
+  const fallback=swap();
+  return fitsGrid(fallback)?fallback:null;
  }
  const positions=plan=>plan.blocks.map(({key,col,row,w,h,cropX=50,cropY=50})=>({key,col,row,w,h,cropX,cropY}));
  window.BlogLayout={width:portraitWidth,gap,rowHeight,gridSize,maxExtraColumns,maxAddedRows,keyOf,isInk,isText,textIndex,sections,defaults,normalize,wrap,plan,positions,overlap,moveVertical,moveHorizontal,drop,dropNear};

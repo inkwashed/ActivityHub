@@ -1,5 +1,7 @@
 # My Pencil Case
 
+**Current right panel:** See [Create / Listen](#create--listen-panels) below. Earlier layout and verification notes describe pre-migration behavior where they refer to a single scrolling choices/output column, an option-heading mode switch, or a speaker inside the sentence row.
+
 Display name: My Pencil Case (formerly Class Supplies). The class-supplies URL, storage keys and internal identifiers remain unchanged. The numbered “Class supplies” heading describes the item choices, not the app title.
 
 Entry: `apps/class-supplies/index.html`. Let’s Try! 2, Unit 5: “Do you have a pen?” Listed on the homepage under Let’s Try! 2 Unit 5; publishing is handled separately.

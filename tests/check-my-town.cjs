@@ -121,3 +121,12 @@ for(const width of [360,390,540,720]){
 }
 assert.equal(M.hitNode(0,0,0,0,[]),-1);
 console.log('PASS: railway and street node centers resolve independently at 360–720px map widths; invalid geometry ignored.');
+
+assert.equal(M.directions({route:[17,12,7,22,2],facing:0,destination:null},false),'Go straight for three blocks.');
+assert.equal(M.directions({blocks:tracks,route:[17,37,12,7],facing:0,destination:null},false),'Go straight for two blocks.');
+assert.equal(M.directions({route:[7,22,23],facing:0,destination:null},false),'Turn right. Go straight for one block.');
+console.log('PASS EASY omits crossing phrases while retaining straight counts and turns; default/HARD crossing wording remains intact.');
+
+assert.equal(M.directions({blocks:tracks,route:[12,37,17,18],facing:2,destination:null},false),'Go straight for one block. Turn left. Go straight for one block.');
+assert.equal(M.directions({blocks:tracks,route:[12,37,17,18],facing:2,destination:null},true),'Go straight for one block. Cross the tracks. Turn left. Go straight for one block.');
+console.log('PASS EASY merges straight runs over omitted crossings and keeps turns separate; HARD retains crossing boundaries.');
