@@ -29,7 +29,14 @@
 .set-summary-dishes img{width:28px;height:28px;flex:none}
 .set-summary-dishes span{min-width:0}
 .set-row-actions{display:flex;gap:8px}
-#set-dialog{width:min(560px,calc(100vw - 28px))}
+#set-dialog{width:min(560px,calc(100vw - 28px));padding:0;overflow:hidden}
+#set-dialog #set-form{
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);
+}
+#set-dialog .dialog-heading{padding:12px 24px;border-bottom:1px solid var(--ah-divider)}
+#set-editor-body{min-height:0;padding:12px 24px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#set-dialog .set-form-actions{margin:0;padding:12px 24px;border-top:1px solid var(--ah-divider)}
 .restaurant-basic #set-form{margin-top:16px;border-top:1px solid var(--ah-divider);padding-top:12px}
 .set-price-row{display:flex;align-items:center;gap:12px}
 #set-reset-price:disabled img{opacity:.45}
@@ -86,11 +93,13 @@
 @container restaurant-register (width >= 410px){.order-category-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @container restaurant-register (width >= 490px){.order-category-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .order-category-grid .ah-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:64px;padding:4px 3px;font:inherit}
-.order-category-grid .ah-choice > img{width:40px;height:40px;max-width:100%;object-fit:contain}
+.order-category-grid .ah-choice > img,.order-set-art img{width:40px;height:40px;max-width:100%;object-fit:contain}
 .order-card-price{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
-.order-set-art{width:52px;max-width:100%;min-height:40px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px}
-.order-set-art img{width:16px;height:16px}
-.order-set-art[data-count="2"] img{width:24px;height:24px}
+.order-category-grid.order-sets-grid{grid-template-columns:minmax(0,1fr);justify-items:start}
+.order-sets-grid .ah-choice{min-width:44px;max-width:100%}
+.order-set-art{display:flex;max-width:100%;justify-content:center}
+.order-set-art img{min-width:0}
+.order-set-art img+img{margin-left:2px}
 .ticket-line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 6px;border-top:1px solid var(--ah-divider);padding:8px 0;font-size:14px}
 .ticket-label{min-width:0;overflow-wrap:break-word;overflow-wrap:anywhere}
 .ticket-subtotal{white-space:nowrap;font-variant-numeric:tabular-nums}

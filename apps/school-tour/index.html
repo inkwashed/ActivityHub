@@ -6,10 +6,10 @@
   <title>School Tour · Let’s EiGo!</title>
   <script src="../../shared/app-startup.js?v=2e417d123a2d"></script><script src="../../shared/theme.js?v=2608f49a27f9"></script>
   <link rel="icon" href="art/library-hint.webp">
-  <link rel="stylesheet" href="../../shared/tokens.css?v=f79c5313466a">
+  <link rel="stylesheet" href="../../shared/tokens.css?v=f6b2d30b83a9">
   <link rel="stylesheet" href="styles.css?v=fcc323831f0a">
-  <link rel="stylesheet" href="../../shared/controls.css?v=0d3e01907929">
-  <link rel="stylesheet" href="../../shared/app-shell.css?v=0cc10f83f5e7">
+  <link rel="stylesheet" href="../../shared/controls.css?v=4f781f9707e8">
+  <link rel="stylesheet" href="../../shared/work-files.css?v=6d933872bfb7"><link rel="stylesheet" href="../../shared/app-shell.css?v=0cc10f83f5e7">
   <script defer src="../../shared/i18n.js?v=dfcdbf06d2f6"></script>
   <script defer src="../../shared/ui-ja.js?v=e2bd38eac0ee"></script>
   <script defer src="../../shared/language-dialog.js?v=3104c801fc43"></script>
@@ -18,7 +18,7 @@
   <script defer src="rooms.js?v=cbdb177da706"></script>
   <script defer src="ui-ja.js?v=55498f0159ed"></script>
   <script defer src="app.js?v=c7c23113dde3"></script>
-</head>
+<script defer src="../../shared/work-files.js?v=ea1f6111c853"></script></head>
 <body data-startup-app data-app-shell>
   <header>
     <div class="brand">
@@ -30,7 +30,7 @@
     </div>
     <div class="header-actions">
       <button id="language" class="ah-button ah-button-icon" type="button" aria-label="Language settings" data-i18n-aria-label="Language settings" aria-haspopup="dialog" aria-controls="language-dialog"><img src="../../shared/icons/language.svg?v=dffd4d6da96f" alt=""></button>
-      <span class="edition" lang="en">Let’s Try! 2 · Unit 8</span>
+      <span class="edition" lang="en">Let’s Try! 2 · Unit 8</span><button id="work-file-status" class="ah-button ah-button-icon" type="button" aria-label="Save &amp; Sync" title="Save &amp; Sync" aria-haspopup="dialog" aria-controls="work-file-dialog" data-sync-state="checking"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="sync-circle" cx="12" cy="12" r="9"/><path class="sync-check" d="m7.5 12 3 3 6-6"/><path class="sync-attention" d="M12 7v6m0 3v.1"/></svg></button>
     </div>
   </header>
   <div class="app-scroll" data-site-scroll role="region" aria-label="Activity content" data-i18n-aria-label="Activity content" tabindex="0">

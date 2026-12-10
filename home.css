@@ -62,3 +62,8 @@
 #shortcuts-dialog form{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);min-height:0}
 #shortcut-options{min-height:0;overflow:auto;align-content:start;scrollbar-gutter:stable;padding:4px}
 #shortcut-status:empty{display:none}
+
+/* Safari's native popup appearance must not collapse the finder control. */
+.finder-fields input,.finder-fields select{box-sizing:border-box;height:2.75em;line-height:1.4}
+.finder-fields input[type="search"]{-webkit-appearance:none;appearance:none}
+.finder-fields select.ah-select{padding-right:40px}

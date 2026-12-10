@@ -234,7 +234,7 @@
   let saveTimer,designer,inkEditor;
   const label=(node,value)=>{node.dataset.i18n=value;node.textContent=t(value);};
   const status=value=>{label($('blog-status'),config.design&&value==='Images added.'?'':value);};
-  function persist(){window.ActivityAchievements?.recordBlog(config,state);clearTimeout(saveTimer);saveTimer=undefined;const saved=window.ActivityAutosave.write(`letseigo.app.${config.id}`,1,state);
+  function persist(){if(window.ActivityWorkFiles?.isRestoring?.())return;window.ActivityAchievements?.recordBlog(config,state);clearTimeout(saveTimer);saveTimer=undefined;const saved=window.ActivityAutosave.write(`letseigo.app.${config.id}`,1,state);
    if($('blog-save-error')){const node=$('blog-save-error');node.hidden=saved;label(node,saved?'':'This browser could not save your post. Keep this tab open.');}
    else if(!saved)status('This browser could not save your post. Keep this tab open.');}
   const scheduleSave=()=>{clearTimeout(saveTimer);saveTimer=setTimeout(persist,250);};
@@ -533,6 +533,7 @@
    $('blog-sample').onclick=()=>dialog.showModal();
    dialog.querySelector('.dialog-close').onclick=()=>dialog.close();
   }
+  window.addEventListener('letseigo:beforeworkfile',persist);
   window.addEventListener('pagehide',persist);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)persist();});
   window.AppStartup?.ready();

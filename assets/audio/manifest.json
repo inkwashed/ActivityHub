@@ -9515,5 +9515,1259 @@
     "sourceBatch": "town-shapes-20261116-01",
     "sha256": "aa35f7853a0e2f2c858c00883b23f50567d9dae1c96ce35a6b5e8a0531429a49",
     "approvedDate": "2026-11-17"
+  },
+  {
+    "id": "salad",
+    "text": "salad",
+    "prompt": "salad.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: salad.",
+    "trimSeconds": 1.395,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: s\u02c8\u00e6l\u0259d."
+    ],
+    "seconds": 1.43,
+    "mp3Bytes": 12140,
+    "review": "approved",
+    "sha256": "11ede7cdba999fe312d4edcb6f4351865d594267e073730a25d34e880223d2fa",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "salads",
+    "text": "salads",
+    "prompt": "salads.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Plural foods",
+    "generationPrompt": "Listen: salads.",
+    "trimSeconds": 1.3699999999999999,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: s\u02c8\u00e6l\u0259dz."
+    ],
+    "seconds": 1.505,
+    "mp3Bytes": 12716,
+    "review": "approved",
+    "sha256": "e19e19e9ebaeb3bd6f1645808f804f3fb413e4b3a6d33a0705adc43512f78496",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "tomato-soup",
+    "text": "tomato soup",
+    "prompt": "tomato soup.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: tomato soup.",
+    "trimSeconds": 1.1075,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: t\u0259m\u02c8ATO s\u02c8up."
+    ],
+    "seconds": 1.867,
+    "mp3Bytes": 15596,
+    "review": "approved",
+    "sha256": "b2414dc82495163cac576bd7b9f8e288c500fbb65308f293b19ea2f74437d302",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "french-fries",
+    "text": "French fries",
+    "prompt": "French fries.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: French fries.",
+    "trimSeconds": 1.1324999999999998,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: f\u0279\u02c8\u025bn\u02a7 f\u0279\u02c8Iz."
+    ],
+    "seconds": 1.867,
+    "mp3Bytes": 15596,
+    "review": "approved",
+    "sha256": "96e2e4489cff73127916cef2072f9aa86e45c92a73a3a987bab49066cd10a71d",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "corn-soup",
+    "text": "corn soup",
+    "prompt": "corn soup.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: corn soup.",
+    "trimSeconds": 1.1575,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: k\u02c8\u0254\u0279n s\u02c8up."
+    ],
+    "seconds": 1.667,
+    "mp3Bytes": 14060,
+    "review": "approved",
+    "sha256": "0337b3b6e440c85a30ce3b3bb3ba2ae5f5bb4bfbf0cd9552c79a43e58962e977",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "onion-rings",
+    "text": "onion rings",
+    "prompt": "onion rings.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: onion rings.",
+    "trimSeconds": 1.2325,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8\u028cnj\u1d4an \u0279\u02c8\u026a\u014bz."
+    ],
+    "seconds": 1.942,
+    "mp3Bytes": 16172,
+    "review": "approved",
+    "sha256": "1cdbb4caa90526fc6bb3a2b4eb053bdf60037b6dbe4a2231b6d0d9341daa5be1",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "garlic-bread",
+    "text": "garlic bread",
+    "prompt": "garlic bread.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: garlic bread.",
+    "trimSeconds": 1.1575,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u0261\u02c8\u0251\u0279l\u026ak b\u0279\u02c8\u025bd."
+    ],
+    "seconds": 1.867,
+    "mp3Bytes": 15596,
+    "review": "approved",
+    "sha256": "3c8b6fbb85a615ff74d867ce638aa711d5b9c634690ae9a880cf7d4b5948bbf6",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "potato-salad",
+    "text": "potato salad",
+    "prompt": "potato salad.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: potato salad.",
+    "trimSeconds": 1.0574999999999999,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: p\u0259t\u02c8ATO s\u02c8\u00e6l\u0259d."
+    ],
+    "seconds": 2.018,
+    "mp3Bytes": 16940,
+    "review": "approved",
+    "sha256": "d7417778ea4514bbd62ae646ce11967ee8da9d68144d9b94b37a6362cad8ad12",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "pizzas",
+    "text": "pizzas",
+    "prompt": "pizzas.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Plural foods",
+    "generationPrompt": "Listen: pizzas.",
+    "trimSeconds": 1.2825,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: p\u02c8its\u0259z."
+    ],
+    "seconds": 1.617,
+    "mp3Bytes": 13676,
+    "review": "approved",
+    "sha256": "003e0a8ec144315ab6c5938470f7a2b5e7c2a5c7e6e09e427d82767e000cdb59",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "hamburger",
+    "text": "hamburger",
+    "prompt": "hamburger.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: hamburger.",
+    "trimSeconds": 1.2325,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: h\u02c8\u00e6mb\u02cc\u025c\u0279\u0261\u0259\u0279."
+    ],
+    "seconds": 1.667,
+    "mp3Bytes": 14060,
+    "review": "approved",
+    "sha256": "6ecc63926fcef2a468fdd6641f2a2e77200def4b0a610e4ccadaa99f46ef51ba",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "hamburgers",
+    "text": "hamburgers",
+    "prompt": "hamburgers.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Plural foods",
+    "generationPrompt": "Listen: hamburgers.",
+    "trimSeconds": 1.1575,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: h\u02c8\u00e6mb\u02cc\u025c\u0279\u0261\u0259\u0279z."
+    ],
+    "seconds": 1.792,
+    "mp3Bytes": 15020,
+    "review": "approved",
+    "sha256": "c5504092b7cc720b1f855501c9b56296f8366f346d549e79bd3fdb55504899e2",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "sandwich",
+    "text": "sandwich",
+    "prompt": "sandwich.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: sandwich.",
+    "trimSeconds": 1.3199999999999998,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: s\u02c8\u00e6ndw\u02cc\u026a\u02a7."
+    ],
+    "seconds": 1.63,
+    "mp3Bytes": 13676,
+    "review": "approved",
+    "sha256": "668ea596236aa523ccbb8a1803b015f2ed09988fa749cdecf88b84d28f0385c7",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "sandwiches",
+    "text": "sandwiches",
+    "prompt": "sandwiches.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Plural foods",
+    "generationPrompt": "Listen: sandwiches.",
+    "trimSeconds": 1.27,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: s\u02c8\u00e6ndw\u02cc\u026a\u02a7\u1d7bz."
+    ],
+    "seconds": 1.73,
+    "mp3Bytes": 14636,
+    "review": "approved",
+    "sha256": "eca7f6e94ab49207fc927ae4c1993ce4bb1b6296902aa3bada25d348c4af2eef",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "curry-and-rice",
+    "text": "curry and rice",
+    "prompt": "curry and rice.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: curry and rice.",
+    "trimSeconds": 1.0825,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: k\u02c8\u025c\u0279i \u00e6nd \u0279\u02c8Is."
+    ],
+    "seconds": 1.893,
+    "mp3Bytes": 15788,
+    "review": "approved",
+    "sha256": "865442673bf1a981f87ca61fa023710584dd43623445cade65553aa44b30195f",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "spaghetti",
+    "text": "spaghetti",
+    "prompt": "spaghetti.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: spaghetti.",
+    "trimSeconds": 1.3199999999999998,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: sp\u0259\u0261\u02c8\u025bTi."
+    ],
+    "seconds": 1.605,
+    "mp3Bytes": 13484,
+    "review": "approved",
+    "sha256": "19c725b197faf863d01eb90ed35fa75284e9a6b94eff19b253f4f8a4929f66e9",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "fried-rice",
+    "text": "fried rice",
+    "prompt": "fried rice.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: fried rice.",
+    "trimSeconds": 1.1949999999999998,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: f\u0279\u02c8Id \u0279\u02c8Is."
+    ],
+    "seconds": 1.805,
+    "mp3Bytes": 15212,
+    "review": "approved",
+    "sha256": "0f1599e3a399d66f8671cb4a13b5207181e787b147855c53bbe31e912020c25e",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "omelet",
+    "text": "omelet",
+    "prompt": "omelet.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: omelet.",
+    "trimSeconds": 1.395,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8\u0251ml\u0259t."
+    ],
+    "seconds": 1.43,
+    "mp3Bytes": 12140,
+    "review": "approved",
+    "sha256": "a067f5633f834db63b9b3f0a48cc7909bb2f56e8b4705a13a069893e7211e61b",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "omelets",
+    "text": "omelets",
+    "prompt": "omelets.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Plural foods",
+    "generationPrompt": "Listen: omelets.",
+    "trimSeconds": 1.3699999999999999,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8\u0251ml\u0259ts."
+    ],
+    "seconds": 1.53,
+    "mp3Bytes": 12908,
+    "review": "approved",
+    "sha256": "fc34ada7723e7e4f9732f9cd9e023ff23ab1c39f4755abcb5ddea23985ab198b",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "fried-chicken",
+    "text": "fried chicken",
+    "prompt": "fried chicken.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: fried chicken.",
+    "trimSeconds": 1.17,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: f\u0279\u02c8Id \u02a7\u02c8\u026ak\u0259n."
+    ],
+    "seconds": 1.88,
+    "mp3Bytes": 15788,
+    "review": "approved",
+    "sha256": "eaa239c3f71d58ab01d3e56ed6d39503930c49227e86173bb3c2efac64b8e772",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "orange-juice",
+    "text": "orange juice",
+    "prompt": "orange juice.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: orange juice.",
+    "trimSeconds": 1.2075,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8\u0254\u0279\u1d4an\u02a4 \u02a4\u02c8us."
+    ],
+    "seconds": 1.867,
+    "mp3Bytes": 15596,
+    "review": "approved",
+    "sha256": "222db28b8d208c320175efbdef96f27458a6191529850e66afff05309ea875fc",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "tea",
+    "text": "tea",
+    "prompt": "tea.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: tea.",
+    "trimSeconds": 1.295,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: t\u02c8i."
+    ],
+    "seconds": 1.305,
+    "mp3Bytes": 11180,
+    "review": "approved",
+    "sha256": "aa94ad0ab2e80b0d4db3cc850f275dfedd3c9b17e11093f376ba5ca99abb53ea",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "milk",
+    "text": "milk",
+    "prompt": "milk.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: milk.",
+    "trimSeconds": 1.3199999999999998,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: m\u02c8\u026alk."
+    ],
+    "seconds": 1.355,
+    "mp3Bytes": 11564,
+    "review": "approved",
+    "sha256": "4ce3a916b2be7f63713fe3c54f0670b4d61a9ad65f7aff14589e8da2d5702822",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "water",
+    "text": "water",
+    "prompt": "water.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: water.",
+    "trimSeconds": 1.42,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: w\u02c8\u0254T\u0259\u0279."
+    ],
+    "seconds": 1.43,
+    "mp3Bytes": 12140,
+    "review": "approved",
+    "sha256": "57efcfe4cb7fbf9a43a2165445bbb043081b37d6ed50d4e31db4a69d69deaa8b",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "iced-coffee",
+    "text": "iced coffee",
+    "prompt": "iced coffee.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: iced coffee.",
+    "trimSeconds": 1.2325,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8Ist k\u02c8\u0254fi."
+    ],
+    "seconds": 1.843,
+    "mp3Bytes": 15404,
+    "review": "approved",
+    "sha256": "75c6c213379ab261ba713535e35762313b956a42708b828ce539b41f737abef6",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "lemonade",
+    "text": "lemonade",
+    "prompt": "lemonade.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: lemonade.",
+    "trimSeconds": 1.2825,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: l\u02cc\u025bm\u0259n\u02c8Ad."
+    ],
+    "seconds": 1.617,
+    "mp3Bytes": 13676,
+    "review": "approved",
+    "sha256": "1a7949f0ad8b58bd0b5ca0e6f5f688c5d17fa68d4a3ebfc788c46b0987fed46c",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "melon-soda",
+    "text": "melon soda",
+    "prompt": "melon soda.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: melon soda.",
+    "trimSeconds": 1.22,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: m\u02c8\u025bl\u0259n s\u02c8Od\u0259."
+    ],
+    "seconds": 1.88,
+    "mp3Bytes": 15788,
+    "review": "approved",
+    "sha256": "aa430445b83b6592764b132b7f9174d1460fff23de21d857995f2b70a1820bb9",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "hot-chocolate",
+    "text": "hot chocolate",
+    "prompt": "hot chocolate.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: hot chocolate.",
+    "trimSeconds": 1.0325,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: h\u02c8\u0251t \u02a7\u02c8\u0251k\u1d4al\u0259t."
+    ],
+    "seconds": 1.867,
+    "mp3Bytes": 15596,
+    "review": "approved",
+    "sha256": "b835859375fdf654599e3d7c9bd5dc7782b7a0c4415dd31a4a170545ef545b61",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "ice-cream",
+    "text": "ice cream",
+    "prompt": "ice cream.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: ice cream.",
+    "trimSeconds": 1.2075,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8Is k\u0279\u02c8im."
+    ],
+    "seconds": 1.768,
+    "mp3Bytes": 14828,
+    "review": "approved",
+    "sha256": "1d0069a0f5a47c9227b3351e9be2e03bf9da1dec74d4c4c9143899922970441a",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "cake",
+    "text": "cake",
+    "prompt": "cake.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: cake.",
+    "trimSeconds": 1.2325,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: k\u02c8Ak."
+    ],
+    "seconds": 1.268,
+    "mp3Bytes": 10796,
+    "review": "approved",
+    "sha256": "1d7f040adba573369dcda1404edb64850fe246bf879354113ce16bc55ecd2f8c",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "pudding",
+    "text": "pudding",
+    "prompt": "pudding.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: pudding.",
+    "trimSeconds": 1.2825,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: p\u02c8\u028ad\u026a\u014b."
+    ],
+    "seconds": 1.417,
+    "mp3Bytes": 12140,
+    "review": "approved",
+    "sha256": "4b88d9bfb5dc78cf8f75a316e150aeedf6c508965f63a3af363989950b988707",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "puddings",
+    "text": "puddings",
+    "prompt": "puddings.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Plural foods",
+    "generationPrompt": "Listen: puddings.",
+    "trimSeconds": 1.3074999999999999,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: p\u02c8\u028ad\u026a\u014bz."
+    ],
+    "seconds": 1.542,
+    "mp3Bytes": 13100,
+    "review": "approved",
+    "sha256": "27bc91080587c3e7e97e8897ad0965f4a87814f01d9da8c0c21cb19e3b4d296d",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "fruit",
+    "text": "fruit",
+    "prompt": "fruit.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: fruit.",
+    "trimSeconds": 1.3575,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: f\u0279\u02c8ut."
+    ],
+    "seconds": 1.393,
+    "mp3Bytes": 11948,
+    "review": "approved",
+    "sha256": "d2be831a2e7bc708005518c49b6af614a88c5d3b2ae464219ccf49abf1c0004b",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "doughnut",
+    "text": "doughnut",
+    "prompt": "doughnut.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: doughnut.",
+    "trimSeconds": 1.3699999999999999,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: d\u02c8On\u0259t."
+    ],
+    "seconds": 1.455,
+    "mp3Bytes": 12332,
+    "review": "approved",
+    "sha256": "a9df03a6589e77e629b859bfb43cd3903defcd5bdae5b4b3de2a015a30e8897c",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "doughnuts",
+    "text": "doughnuts",
+    "prompt": "doughnuts.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Plural foods",
+    "generationPrompt": "Listen: doughnuts.",
+    "trimSeconds": 1.345,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: d\u02c8On\u0259ts."
+    ],
+    "seconds": 1.48,
+    "mp3Bytes": 12524,
+    "review": "approved",
+    "sha256": "fbb99c2fdaea8758c666c6613102fede087e611006c40c69fef87260e794d465",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "cookies",
+    "text": "cookies",
+    "prompt": "cookies.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: cookies.",
+    "trimSeconds": 1.2825,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: k\u02c8\u028akiz."
+    ],
+    "seconds": 1.542,
+    "mp3Bytes": 13100,
+    "review": "approved",
+    "sha256": "fe933b74325abf56f35a5d908e975a56892ce8b950d129888ebdb15435d8827b",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "cream-puff",
+    "text": "cream puff",
+    "prompt": "cream puff.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: cream puff.",
+    "trimSeconds": 1.1575,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: k\u0279\u02c8im p\u02c8\u028cf."
+    ],
+    "seconds": 1.692,
+    "mp3Bytes": 14252,
+    "review": "approved",
+    "sha256": "78ce525885d2b5e4207287a2130d4fea341080875d93b6ce1d8b65bfadbacde5",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "cream-puffs",
+    "text": "cream puffs",
+    "prompt": "cream puffs.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Plural foods",
+    "generationPrompt": "Listen: cream puffs.",
+    "trimSeconds": 1.1324999999999998,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: k\u0279\u02c8im p\u02c8\u028cfs."
+    ],
+    "seconds": 1.768,
+    "mp3Bytes": 14828,
+    "review": "approved",
+    "sha256": "ddd8992fb09d11b0fda8eb6fa8ca0fe5d0b79ae2d8732ee5fe6e88782eecff3b",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "sundae",
+    "text": "sundae",
+    "prompt": "sundae.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: sundae.",
+    "trimSeconds": 1.395,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: s\u02c8\u028cnd\u02ccA."
+    ],
+    "seconds": 1.505,
+    "mp3Bytes": 12716,
+    "review": "approved",
+    "sha256": "c415fd3596e846da32016cd2ea870b59dad140f83cf43460006f9dc970d91233",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "sundaes",
+    "text": "sundaes",
+    "prompt": "sundaes.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Plural foods",
+    "generationPrompt": "Listen: sundaes.",
+    "trimSeconds": 1.395,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: s\u02c8\u028cnd\u02ccAz."
+    ],
+    "seconds": 1.68,
+    "mp3Bytes": 14060,
+    "review": "approved",
+    "sha256": "469bde892389eba7a3bbc93eba249e2d80f383c54565ece20f67f07ebc1bb49c",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "apple-juice",
+    "text": "apple juice",
+    "prompt": "apple juice.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Food names",
+    "generationPrompt": "Listen: apple juice.",
+    "trimSeconds": 1.27,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8\u00e6p\u1d4al \u02a4\u02c8us."
+    ],
+    "seconds": 1.805,
+    "mp3Bytes": 15212,
+    "review": "approved",
+    "sha256": "321a91bb6ac827c73e8a94cb3566e916f110cefdc5ba4f6b21f990e1c2367c75",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "id-like",
+    "text": "I\u2019d like",
+    "prompt": "I\u2019d like.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Order phrases",
+    "generationPrompt": "Listen: I\u2019d like.",
+    "trimSeconds": 1.1824999999999999,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02ccId l\u02c8Ik."
+    ],
+    "seconds": 1.518,
+    "mp3Bytes": 12908,
+    "review": "approved",
+    "sha256": "b794c5ce070689f0861ba6808688cd006d7bbb586c68367d6418d60b4d3a2d98",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "what-would-you-like",
+    "text": "What would you like?",
+    "prompt": "What would you like?",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Order phrases",
+    "generationPrompt": "Listen: What would you like?",
+    "trimSeconds": 1.1575,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: w\u02cc\u028ct w\u028ad ju l\u02c8Ik?"
+    ],
+    "seconds": 1.692,
+    "mp3Bytes": 14252,
+    "review": "approved",
+    "sha256": "934b5412b46596edbb741d70f734fbb060f8afce5fb013acd8a911d8763c8bd6",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "tomato-soups",
+    "text": "tomato soups",
+    "prompt": "tomato soups.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: tomato soups.",
+    "trimSeconds": 1.1075,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: t\u0259m\u02c8ATO s\u02c8ups."
+    ],
+    "seconds": 1.893,
+    "mp3Bytes": 15788,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "b3258e6f2931241a97298ef2146dcc4b445423c40b3020c7acaf2bba48194206",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "corn-soups",
+    "text": "corn soups",
+    "prompt": "corn soups.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: corn soups.",
+    "trimSeconds": 1.1075,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: k\u02c8\u0254\u0279n s\u02c8ups."
+    ],
+    "seconds": 1.768,
+    "mp3Bytes": 14828,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "c19d4744bf3df0af38d3935ac349c79e942cec4233ae2d0348b082f5867b6430",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "potato-salads",
+    "text": "potato salads",
+    "prompt": "potato salads.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: potato salads.",
+    "trimSeconds": 1.0574999999999999,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: p\u0259t\u02c8ATO s\u02c8\u00e6l\u0259dz."
+    ],
+    "seconds": 2.143,
+    "mp3Bytes": 17900,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "7ebe2cc70b289f8e27d2dfd29c0f2d55ce4e764f6309ed8dac472600fff3b982",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "orange-juices",
+    "text": "orange juices",
+    "prompt": "orange juices.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: orange juices.",
+    "trimSeconds": 1.2075,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8\u0254\u0279\u1d4an\u02a4 \u02a4\u02c8us\u1d7bz."
+    ],
+    "seconds": 1.992,
+    "mp3Bytes": 16748,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "0f3b9d3ce33f15b5ae4fea2f2d4a945a46e2df78767aae0c71370b049474ea22",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "teas",
+    "text": "teas",
+    "prompt": "teas.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: teas.",
+    "trimSeconds": 1.2449999999999999,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: t\u02c8iz."
+    ],
+    "seconds": 1.43,
+    "mp3Bytes": 12140,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "4503045ab8acd24aeb6a45c41562b6c38fa9b5ed225844bf19073004fc768a22",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "milks",
+    "text": "milks",
+    "prompt": "milks.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: milks.",
+    "trimSeconds": 1.3199999999999998,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: m\u02c8\u026alks."
+    ],
+    "seconds": 1.405,
+    "mp3Bytes": 11948,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "7284200401679210a56bd3971f463b94587d1aee25f3d3b76078bacbf4b23fe7",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "waters",
+    "text": "waters",
+    "prompt": "waters.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: waters.",
+    "trimSeconds": 1.3699999999999999,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: w\u02c8\u0254T\u0259\u0279z."
+    ],
+    "seconds": 1.53,
+    "mp3Bytes": 12908,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "bee290e87c3777756f303488a473b3f6e046e58aa6f94f254380941ad969613c",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "iced-coffees",
+    "text": "iced coffees",
+    "prompt": "iced coffees.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: iced coffees.",
+    "trimSeconds": 1.2075,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8Ist k\u02c8\u0254fiz."
+    ],
+    "seconds": 1.942,
+    "mp3Bytes": 16172,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "9bf46a723f30ade2eef2aeba8f51320998aadeea6abf0795e5a64f6f63d20860",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "lemonades",
+    "text": "lemonades",
+    "prompt": "lemonades.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: lemonades.",
+    "trimSeconds": 1.295,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: l\u02cc\u025bm\u0259n\u02c8Adz."
+    ],
+    "seconds": 1.705,
+    "mp3Bytes": 14444,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "5a9e4035468b45f2016e7ea6d9922bee1a6d4acc6bcbebc27c4755c9df4eeafd",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "melon-sodas",
+    "text": "melon sodas",
+    "prompt": "melon sodas.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: melon sodas.",
+    "trimSeconds": 1.1949999999999998,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: m\u02c8\u025bl\u0259n s\u02c8Od\u0259z."
+    ],
+    "seconds": 1.98,
+    "mp3Bytes": 16556,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "33ecbf411e556a2e8459883222c70b1bf986fa6371b30a1bada1b0e81094b143",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "hot-chocolates",
+    "text": "hot chocolates",
+    "prompt": "hot chocolates.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: hot chocolates.",
+    "trimSeconds": 1.0325,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: h\u02c8\u0251t \u02a7\u02c8\u0251k\u1d4al\u0259ts."
+    ],
+    "seconds": 1.893,
+    "mp3Bytes": 15788,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "11d2cc22f8502e2b3aa053096f9b088d991747ad888f47add9502bce2d35ad8e",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "ice-creams",
+    "text": "ice creams",
+    "prompt": "ice creams.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: ice creams.",
+    "trimSeconds": 1.2325,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8Is k\u0279\u02c8imz."
+    ],
+    "seconds": 1.843,
+    "mp3Bytes": 15404,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "77b8e8a69346e259028360071b668793072865dfe5e5e17a5b719a2eafad877a",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "cakes",
+    "text": "cakes",
+    "prompt": "cakes.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: cakes.",
+    "trimSeconds": 1.3199999999999998,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: k\u02c8Aks."
+    ],
+    "seconds": 1.405,
+    "mp3Bytes": 11948,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "d8e558ac4bd987bc49cd625789f5bf9e13f060007bccd46ca38083e8972b60c7",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "apple-juices",
+    "text": "apple juices",
+    "prompt": "apple juices.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "New plural foods",
+    "generationPrompt": "Listen: apple juices.",
+    "trimSeconds": 1.2449999999999999,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8\u00e6p\u1d4al \u02a4\u02c8us\u1d7bz."
+    ],
+    "seconds": 2.005,
+    "mp3Bytes": 16748,
+    "review": "approved",
+    "sourceBatch": "restaurant-simple-20261210-02",
+    "sha256": "1ab658ac65a09fa6d647233fa54aaeacc5495f6d44a5a0dc9f496006d61b0473",
+    "approvedDate": "2026-12-10"
+  },
+  {
+    "id": "orders-of",
+    "text": "orders of",
+    "prompt": "orders of.",
+    "apps": [
+      "my-restaurant"
+    ],
+    "reviewGroup": "Quantity phrases",
+    "generationPrompt": "Listen: orders of.",
+    "trimSeconds": 1.345,
+    "voice": "af_heart",
+    "speed": 0.7,
+    "phonemes": [
+      "l\u02c8\u026as\u1d4an: \u02c8\u0254\u0279d\u0259\u0279z \u028cv."
+    ],
+    "seconds": 1.73,
+    "mp3Bytes": 14636,
+    "review": "approved",
+    "sha256": "2ac07f03dcde08720e18489a1893fb3a3b2959c5a9d4dac4a024508a53e9a81e",
+    "sourceBatch": "restaurant-review-20261210-01",
+    "approvedDate": "2026-12-10"
   }
 ]

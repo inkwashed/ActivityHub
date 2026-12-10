@@ -49,6 +49,15 @@ for(const app of ['pizza','parfait','sandwich']){
  for(const color of Object.keys(colors))add(color,'paper-craft');
  for(const phrase of ['letter','a','an','and','I want','What do you want?','This is for you.'])add(phrase,'paper-craft');
 }
+// Restaurant uses short dish names and one reusable repeat-order prefix.
+{
+ const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'apps/my-restaurant/catalog.js'),'utf8'),context);
+ for(const food of context.window.RestaurantCatalog.all){add(food.name,'my-restaurant');if(food.plural)add(food.plural,'my-restaurant');}
+ for(const text of ['a','an','and','orders of','What would you like?'])add(text,'my-restaurant');
+ add('I’d like','my-restaurant','id-like');
+ for(let n=0;n<=20;n++)add(String(n),'my-restaurant','number-'+n);
+ for(let n=30;n<=90;n+=10)add(String(n),'my-restaurant','number-'+n);
+}
 const target=path.join(root,'assets/audio/catalog.json');
 const previous=fs.existsSync(target)?JSON.parse(fs.readFileSync(target,'utf8')):null;
 // Reviewed sentence pieces and number prompts are owned by the catalog, rather

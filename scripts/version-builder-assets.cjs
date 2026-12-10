@@ -10,7 +10,16 @@ for (const app of requested.length ? requested : defaults) {
   if (!defaults.includes(app)) throw new Error(`Unknown app: ${app}`);
   const file = path.join(root, app.endsWith('.html') ? app : path.join(app, 'index.html'));
   const html = fs.readFileSync(file, 'utf8');
-  const updated = html.replace(/\b(src|href)="([^"?#]+\.(?:js|css|svg))(?:\?v=[^"#]+)?"/g, (match, attr, url) => {
+  // Inline the canonical status artwork: external SVG <use> can be blank on
+  // local-file pages or if the external asset is unavailable. Keep one source.
+  let prepared = html;
+  if (html.includes('id="work-file-status"') || html.includes('id="basic-work-files"')) {
+    const source = fs.readFileSync(path.join(root, 'shared/icons/file-sync.svg'), 'utf8');
+    let shapes = source.match(/<svg[^>]*>([\s\S]*?)<\/svg>/)[1].replace(/id="sync-/g, 'class="sync-');
+    if (html.includes('id="basic-work-files"')) shapes = shapes.replace(/<path class="sync-attention"[^>]*\/>/g, '');
+    prepared = prepared.replace(/(<(?:button|a) id="(?:work-file-status|basic-work-files)"[^>]*>)<svg[\s\S]*?<\/svg>/, '$1<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + shapes + '</svg>');
+  }
+  const updated = prepared.replace(/\b(src|href)="([^"?#]+\.(?:js|css|svg))(?:\?v=[^"#]+)?"/g, (match, attr, url) => {
     if (/^(?:[a-z]+:|\/\/)/i.test(url)) return match;
     const asset = path.resolve(path.dirname(file), url);
     const version = createHash('sha256').update(fs.readFileSync(asset)).digest('hex').slice(0, 12);

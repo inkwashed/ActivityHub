@@ -143,3 +143,9 @@ body>header{position:sticky;top:0;z-index:10;background-color:var(--ah-canvas)}
 dialog:not([open]){display:none!important}
 
 /* Manual reduced-activity access stays inside the activity scroll region. */
+
+/* Opt-in native select: consistent closed control, native picker/keyboard retained. */
+.ah-select-wrap{position:relative;display:block;min-width:0;color:var(--ah-ink)}
+.ah-select-wrap::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select.ah-select{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;padding-right:40px;cursor:pointer}
+@media(forced-colors:active){.ah-select-wrap::after{color:ButtonText}}

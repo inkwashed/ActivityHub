@@ -3,7 +3,7 @@
 This directory is the common library for all applets, not a builder-specific copy.
 
 - `catalog.json`: stable clip ids, exact displayed text, synthesis prompts, consumers, and generation defaults. Current voice: Kokoro `af_heart`, US English, speed `0.7`.
-- `en-US/heart-070/<id>.mp3`: approved recordings only. Contains 340 approved recordings.
+- `en-US/heart-070/<id>.mp3`: approved recordings only. Contains 397 approved recordings.
 - `work/audio/<batch>/` (ignored): source WAVs, compressed review MP3s, a generation manifest, and `review.html` for auditioning. Keep original WAVs here for later editing.
 - `work/audio/model-cache/` and `.venv/` (ignored): local generation dependencies, never student downloads.
 
@@ -78,7 +78,7 @@ My Town uses recorded place singular/plural forms, inventory and destination que
 
 `tests/check-audio-expansion.cjs` checks the actual production library and file existence for Town places/counts/questions/routes and 1,560 colored shape/letter forms. `tests/check-my-town-audio.cjs` checks question cancellation/availability and plural vocabulary metadata. Existing playback and hash-integrity checks remain required. User listening approval is complete; physical iPad/Safari playback remains a separate device check.
 
-The local review pages and tracks are retained as historical review artifacts. Production apps load only approved files from assets/audio. This rollout is local; commit, push and deployment remain separate actions.
+Completed local review pages and duplicate listening files were removed during the December 10 cleanup; WAV masters and provenance are retained. Production apps load only approved files from assets/audio. This rollout is local; commit, push and deployment remain separate actions.
 
 Singular inline Paper Craft phrases such as “letter R” resolve to the approved “letter” and letter-name clips, just like the full sentence. Expansion checks cover all 26 singular and plural inline letter phrases and preserve article a separately.
 
@@ -87,3 +87,13 @@ Singular inline Paper Craft phrases such as “letter R” resolve to the approv
 The user approved the full-ending replacements for article a and “Where is the” from `article-joins-20261117-01`. Both retain the complete generated ending without carrier-noun end cuts, using `[a](/ə/)!` and `Where is [the](/ðə/)!` at Heart 0.7×. The shared library now uses these recordings; the count remains 340. Previous approved MP3s and provenance are retained in that local batch. Playback boundary rules are unchanged.
 
 At the user’s request, the approved “Where is the” clip’s quiet tail was shortened on November 17, retaining 25ms after the last sample at or above -60dB. The original WAV was used to avoid repeated MP3 encoding. This reduces the joined-player trailing margin by about 35ms; the next word and global playback rules are unchanged. Previous MP3/provenance remain in `work/audio/the-join-trim-20261117`. Audible join confirmation remains pending.
+
+## My Restaurant — approved December 10, 2026
+
+57 recordings were approved and integrated: the 56 simplified-order review clips plus “orders of” from the first batch. Sources are `restaurant-review-20261210-01` and `restaurant-simple-20261210-02`; retained WAV masters and per-file hashes identify the selected sources. Current catalogue food forms drive coverage, including retired apple juice. Repeat quantities use the configured plural or “orders of” plus the food name. Numbers 1–99, articles and conjunctions reuse approved clips. “I’d like” supports straight and curly apostrophes. Unsupported custom set names fall back as a whole to device speech. Basic Mode remains text-only.
+
+The review-only lowercase lookup incorrectly allowed letter A to replace article a. Corrected review maps exclude letter-name entries; production keeps its existing separate letter index and the approved schwa article recording. No article regeneration was needed. Restaurant coverage checks protect the actual article URL and validate current controller sentence forms. Normal mode’s question uses the shared pronunciation button. Physical iPad playback remains to be checked.
+
+## Completed review cleanup — December 10, 2026
+
+Removed completed review HTML, standalone bundles, review-only indexes, combined tracks, timestamp guides and duplicate MP3s for the approved batches. All source WAVs (including untrimmed masters), metadata and generation helpers remain. Approved web MP3s are unchanged. Rollback backups, references, model/dependency caches and the unrelated School Tour review batches were preserved. Historical generation manifests can refer to deleted review MP3s; use the published MP3 and retained WAV masters for approved clips. The optional review-page test skips when its local page has been cleaned up.

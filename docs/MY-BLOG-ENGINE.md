@@ -178,3 +178,7 @@ failed dependencies, retry, reading, shared bookmarks, search and draft restorat
 `node tests/check-basic-shell-browser.cjs` for section navigation, scrolling and
 enlarged text. Check physical iPad Safari separately for touch scrolling and
 the software keyboard.
+
+## Work-file backup integration
+
+The shared Save & Sync dialog (shared/work-files.js), available in each regular Blog/Journal header, exports saved Blog versioned records, including text, handwriting, image data and design/reading state under `letseigo.app.*`. This is an editable work archive, distinct from Blog's PNG snapshot. It also covers separate Basic drafts where used and the shared full/Basic NH6-6 draft. No Blog-local backup implementation or Profile settings are needed. Close other activity tabs before restoring a work archive to avoid a live editor re-saving its older state. Linked Autosave now runs on visible regular Blog pages and Journal at the shared five-minute interval. Blog flushes pending edits before work-file capture and pauses persistence during confirmed import/reload. Basic Mode retains a homepage Save & Sync link rather than loading these modern dependencies. See WORKFLOW.md → Shared work files and Save & Sync for format, status, conflict and storage requirements. Preserve these keys/validation rules when changing lesson state formats.

@@ -219,7 +219,10 @@
   $('set-status').textContent='';
   renderSetMembers(set?set.itemIds:[]);
   if(basic)$('set-form').hidden=false;
-  else $('set-dialog').showModal();
+  else{
+   $('set-dialog').showModal();
+   $('set-editor-body').scrollTop=0;
+  }
   $('set-name').focus();
  }
  function focusSetList(id){
@@ -238,6 +241,12 @@
    $('set-form').hidden=true;
    setEditorClosed();
   }else $('set-dialog').close();
+ }
+ function showSetError(message){
+  var status=$('set-status');
+  status.hidden=false;
+  status.textContent=t(message);
+  if(!basic)status.scrollIntoView({block:'nearest'});
  }
  function removeSet(set){
   var index=state.sets.indexOf(set);
@@ -395,9 +404,17 @@
  function entries(){return state.items.concat(state.sets);}
  function orderPhrase(item,quantity){
   var food=item.source&&C.find(item.source.key);
-  var catalogName=food&&item.name===food.name;
-  if(quantity===1)return catalogName?food.singular:item.name;
-  return quantity+' '+(catalogName?food.plural:'orders of '+item.name);
+  if(food&&item.name===food.name){
+   if(quantity===1)return food.singular;
+   return quantity+' '+(food.plural||'orders of '+food.name);
+  }
+  var name=item.name;
+  if(quantity>1){
+   name=name.replace(/^(?:a|an|the)\s+/i,'');
+   return quantity+' '+name+(/\b(?:set|meal|combo)$/i.test(name)?'s':'');
+  }
+  if(/^(?:a|an|the)\s+/i.test(name))return name;
+  return (/^[aeiou]/i.test(name)?'an ':'a ')+name;
  }
  function renderListen(){
   var options=entries();
@@ -406,7 +423,7 @@
    return orderPhrase(item,row.quantity);
   });
   var list=names.length<3?names.join(' and '):names.slice(0,-1).join(', ')+', and '+names[names.length-1];
-  var sentence=list?'I’d like '+list+'. How much is it?':'';
+  var sentence=list?'I’d like '+list+'.':'';
   $('listen-empty').hidden=!!sentence;
   if(listenVoice){
    listenVoice.render(sentence,[]);
@@ -460,7 +477,8 @@
   if(!state.items.length)catalog.appendChild(el('p',t('No dishes yet. Pick a dish in Food.'),'hint'));
   function addGroup(id,label,items){
    if(!items.length)return;
-   var grid=foodGroup(catalog,'order-category-'+id,label,'order-category-grid');
+   var gridClass=id==='sets'?'order-category-grid order-sets-grid':'order-category-grid';
+   var grid=foodGroup(catalog,'order-category-'+id,label,gridClass);
    items.forEach(function(item){
     var button=el('button',undefined,'ah-choice'),price='¥'+item.price;
     button.type='button';
@@ -469,7 +487,6 @@
     if(item.source)button.appendChild(foodImage(item.source.key));
     else{
      var pictures=el('span',undefined,'order-set-art'),members=M.members(state,item).slice(0,5);
-     pictures.setAttribute('data-count',members.length);
      members.forEach(function(dish){pictures.appendChild(foodImage(dish.source.key));});
      button.appendChild(pictures);
     }
@@ -597,22 +614,23 @@
   $('set-price').focus();
   updateSetPrice();
  };
- if(!basic)$('set-dialog').addEventListener('close',setEditorClosed);
+ if(!basic){
+  $('set-editor-cancel').onclick=function(){closeSetEditor(true);};
+  $('set-dialog').addEventListener('close',setEditorClosed);
+ }
  $('confirm-remove').onclick=function(){if(pendingRemove){M.remove(state,pendingRemove,true);closeSetEditor(false);renderAll();changed();say('Dish and affected sets removed.');}};
  $('cancel-remove').onclick=function(){pendingRemove=null;$('remove-warning').hidden=true;if(!basic)$('cook-tab-'+cookTab).focus();else $('restaurant-name').focus();};
  $('set-form').onsubmit=function(event){
   event.preventDefault();
-  var ids=selectedSetMembers(),price=parsePrice($('set-price').value),name=$('set-name').value,status=$('set-status');
+  var ids=selectedSetMembers(),price=parsePrice($('set-price').value),name=$('set-name').value;
   if(!M.validSetSize(ids.length)||price===null||!name.trim()){
-   status.hidden=false;
-   status.textContent=t('Name the set, choose 2 to 5 dishes, and enter a whole-yen price.');
+   showSetError('Name the set, choose 2 to 5 dishes, and enter a whole-yen price.');
    return;
   }
   var set;
   try{set=M.set(state,{id:editSet,name:name,price:price,itemIds:ids});}
   catch(e){
-   status.hidden=false;
-   status.textContent=t('You can make up to four sets. Edit or remove a set first.');
+   showSetError('You can make up to four sets. Edit or remove a set first.');
    return;
   }
   renderSets();

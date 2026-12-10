@@ -1,45 +1,45 @@
-/* Menu vocabulary and pricing. Food PNGs are bundled by build-food-art.cjs. */
+/* Menu vocabulary and pricing. Supply a repeat-order form when the dish name can be counted directly. */
 (function(){
  var foods=[
-  ['salad','salad','sides',250,'salads'],
-  ['soup','tomato soup','sides',200,'bowls of tomato soup'],
-  ['fries','French fries','sides',200,'orders of French fries'],
-  ['bread','bread','sides',150,'servings of bread'],
-  ['corn-soup','corn soup','sides',250,'bowls of corn soup'],
-  ['onion-rings','onion rings','sides',250,'orders of onion rings'],
-  ['garlic-bread','garlic bread','sides',200,'servings of garlic bread'],
-  ['potato-salad','potato salad','sides',250,'servings of potato salad'],
-  ['pizza','pizza','mains',600,'pizzas'],
-  ['burger','hamburger','mains',550,'hamburgers','a hamburger'],
-  ['sandwich','sandwich','mains',450,'sandwiches','a sandwich'],
-  ['curry','curry and rice','mains',650,'orders of curry and rice'],
-  ['spaghetti','spaghetti','mains',600,'plates of spaghetti'],
-  ['fried-rice','fried rice','mains',550,'plates of fried rice'],
-  ['omelet','omelet','mains',450,'omelets','an omelet'],
-  ['fried-chicken','fried chicken','mains',550,'orders of fried chicken'],
-  ['juice','orange juice','drinks',200,'glasses of orange juice'],
-  ['tea','tea','drinks',150,'cups of tea'],
-  ['milk','milk','drinks',180,'glasses of milk'],
-  ['water','water','drinks',100,'glasses of water'],
-  ['iced-coffee','iced coffee','drinks',200,'glasses of iced coffee'],
-  ['lemonade','lemonade','drinks',250,'glasses of lemonade'],
-  ['melon-soda','melon soda','drinks',250,'glasses of melon soda'],
-  ['hot-chocolate','hot chocolate','drinks',300,'cups of hot chocolate'],
-  ['ice-cream','ice cream','desserts',250,'servings of ice cream'],
-  ['cake','cake','desserts',350,'slices of cake'],
-  ['pudding','pudding','desserts',250,'puddings'],
-  ['fruit','fruit','desserts',300,'servings of fruit'],
-  ['doughnut','doughnut','desserts',200,'doughnuts','a doughnut'],
-  ['cookies','cookies','desserts',200,'orders of cookies'],
-  ['cream-puff','cream puff','desserts',250,'cream puffs','a cream puff'],
-  ['sundae','sundae','desserts',400,'sundaes','a sundae'],
+  ['salad','salad','sides',250,'a salad','salads'],
+  ['soup','tomato soup','sides',200,'a tomato soup','tomato soups'],
+  ['fries','French fries','sides',200],
+  ['bread','bread','sides',150],
+  ['corn-soup','corn soup','sides',250,'a corn soup','corn soups'],
+  ['onion-rings','onion rings','sides',250],
+  ['garlic-bread','garlic bread','sides',200],
+  ['potato-salad','potato salad','sides',250,'a potato salad','potato salads'],
+  ['pizza','pizza','mains',600,'a pizza','pizzas'],
+  ['burger','hamburger','mains',550,'a hamburger','hamburgers'],
+  ['sandwich','sandwich','mains',450,'a sandwich','sandwiches'],
+  ['curry','curry and rice','mains',650,'a curry and rice'],
+  ['spaghetti','spaghetti','mains',600],
+  ['fried-rice','fried rice','mains',550],
+  ['omelet','omelet','mains',450,'an omelet','omelets'],
+  ['fried-chicken','fried chicken','mains',550],
+  ['juice','orange juice','drinks',200,'an orange juice','orange juices'],
+  ['tea','tea','drinks',150,'a tea','teas'],
+  ['milk','milk','drinks',180,'a milk','milks'],
+  ['water','water','drinks',100,'a water','waters'],
+  ['iced-coffee','iced coffee','drinks',200,'an iced coffee','iced coffees'],
+  ['lemonade','lemonade','drinks',250,'a lemonade','lemonades'],
+  ['melon-soda','melon soda','drinks',250,'a melon soda','melon sodas'],
+  ['hot-chocolate','hot chocolate','drinks',300,'a hot chocolate','hot chocolates'],
+  ['ice-cream','ice cream','desserts',250,'an ice cream','ice creams'],
+  ['cake','cake','desserts',350,'a cake','cakes'],
+  ['pudding','pudding','desserts',250,'a pudding','puddings'],
+  ['fruit','fruit','desserts',300],
+  ['doughnut','doughnut','desserts',200,'a doughnut','doughnuts'],
+  ['cookies','cookies','desserts',200],
+  ['cream-puff','cream puff','desserts',250,'a cream puff','cream puffs'],
+  ['sundae','sundae','desserts',400,'a sundae','sundaes'],
   // Retired drinks remain readable in drafts and menu links.
-  ['apple-juice','apple juice','drinks',200,'glasses of apple juice',null,true]
+  ['apple-juice','apple juice','drinks',200,'an apple juice','apple juices',true]
  ];
  function find(id){
   for(var i=0;i<foods.length;i++){
    var food=foods[i];
-   if(food[0]===id)return {id:id,name:food[1],category:food[2],price:food[3],plural:food[4],singular:food[5]||food[1],retired:food[6]===true};
+   if(food[0]===id)return {id:id,name:food[1],category:food[2],price:food[3],singular:food[4]||food[1],plural:food[5],retired:food[6]===true};
   }
   return null;
  }

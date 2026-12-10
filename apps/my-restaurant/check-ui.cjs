@@ -53,7 +53,7 @@ for(const basic of [false,true]){
  apple.fire('click');
  coffee.fire('click');
  assert.equal(drinksApp.$('order-total').textContent,'Total: ¥475');
- assert.equal(drinksApp.$('order-sentence').textContent,'I’d like apple juice and iced coffee. How much is it?');
+ assert.equal(drinksApp.$('order-sentence').textContent,'I’d like an apple juice and an iced coffee.');
  assert.equal(drinksApp.state().sets[0].itemIds[1],drinksApp.state().items[4].id);
  if(!basic){
   const codec=drinksApp.ctx.window.RestaurantMenuLink;
@@ -163,7 +163,7 @@ for(const basic of [false,true]){
  members()[0].fire('change');
  assert.equal(Number($('set-price').value),1133);
  $('set-name').value='Discarded title';
- $('set-editor-close').fire('click');
+ $(basic?'set-editor-close':'set-editor-cancel').fire('click');
  assert.equal(editorOpen(),false);
  assert.equal(app.doc.activeElement,$('edit-'+setId));
  assert.equal(app.state().sets[0].name,'Pizza set');
@@ -180,6 +180,10 @@ for(const basic of [false,true]){
  assert.equal(setGroup.querySelector('h4').textContent,'Sets');
  assert.equal(setGroup.querySelector('button').textContent,'¥750');
  assert.equal(setGroup.querySelectorAll('img').length,2);
+ setGroup.querySelector('button').fire('click');
+ assert.equal(deleteApp.$('order-sentence').textContent,'I’d like a Pizza lunch set.');
+ setGroup.querySelector('button').fire('click');
+ assert.equal(deleteApp.$('order-sentence').textContent,'I’d like 2 Pizza lunch sets.');
  deleteApp.$('serve-mode').checked=false;
  deleteApp.$('serve-mode').fire('change');
  deleteApp.$('remove-'+setId).fire('click');
@@ -210,7 +214,37 @@ for(const basic of [false,true]){
  const cornOrder=sideApp.$('order-catalog').querySelectorAll('button').find(button=>button.getAttribute('aria-label').includes('corn soup'));
  cornOrder.fire('click');
  cornOrder.fire('click');
- assert.equal(sideApp.$('order-sentence').textContent,'I’d like 2 bowls of corn soup. How much is it?');
+ assert.equal(sideApp.$('order-sentence').textContent,'I’d like 2 corn soups.');
+ sideApp.$('clear-order').fire('click');
+ const sideCards=sideApp.$('order-catalog').querySelectorAll('button');
+ const orderDish=name=>sideCards.find(button=>button.getAttribute('aria-label').includes(name)).fire('click');
+ orderDish('tomato soup');
+ orderDish('pizza');
+ assert.equal(sideApp.$('order-sentence').textContent,'I’d like a tomato soup and a pizza.');
+ orderDish('onion rings');
+ assert.equal(sideApp.$('order-sentence').textContent,'I’d like a tomato soup, a pizza, and onion rings.');
+ orderDish('onion rings');
+ assert.equal(sideApp.$('order-sentence').textContent,'I’d like a tomato soup, a pizza, and 2 orders of onion rings.');
+ assert.equal(sideApp.ctx.window.RestaurantApp.order().items[2].quantity,2);
+ const friesApp=launch(basic);
+ friesApp.$('food-choice-fries').fire('click');
+ friesApp.$('food-choice-cookies').fire('click');
+ friesApp.$('food-choice-spaghetti').fire('click');
+ friesApp.$('serve-mode').checked=true;
+ friesApp.$('serve-mode').fire('change');
+ const friesOrder=friesApp.$('order-catalog').querySelectorAll('button').find(button=>button.getAttribute('aria-label').includes('French fries'));
+ friesOrder.fire('click');
+ assert.equal(friesApp.$('order-sentence').textContent,'I’d like French fries.');
+ friesOrder.fire('click');
+ assert.equal(friesApp.$('order-sentence').textContent,'I’d like 2 orders of French fries.');
+ friesApp.$('order-lines').querySelector('button').fire('click');
+ assert.equal(friesApp.$('order-sentence').textContent,'I’d like French fries.');
+ for(const name of ['cookies','spaghetti']){
+  const button=friesApp.$('order-catalog').querySelectorAll('button').find(button=>button.getAttribute('aria-label').includes(name));
+  button.fire('click');
+  button.fire('click');
+ }
+ assert.equal(friesApp.$('order-sentence').textContent,'I’d like French fries, 2 orders of cookies, and 2 orders of spaghetti.');
  const remove=$('food-choice-pizza');remove.fire('click');assert.equal($('remove-warning').hidden,false);assert.equal(app.state().items.length,4);$('cancel-remove').fire('click');assert.equal(app.state().sets.length,1);remove.fire('click');$('confirm-remove').fire('click');assert.equal(app.state().sets.length,0);assert.equal(app.state().items.length,3);
  const before=JSON.stringify(app.state());$('clear').fire('click');assert.equal(app.state().items.length,0);assert.match($('clear').textContent,/Restore/);$('clear').fire('click');assert.equal(JSON.stringify(app.state()),before);
  const menuBeforeServe=JSON.stringify(app.state());$('serve-mode').checked=true;$('serve-mode').fire('change');assert.equal($('cook-tools').hidden,true);assert.equal($('restaurant-name').hidden,true);assert.equal($('listen-panel').hidden,false);assert.equal($('clear').hidden,true);assert.equal($('clear-order').hidden,false);
@@ -253,12 +287,12 @@ for(const basic of [false,true]){
  assert.equal($('order-lines').querySelector('.ticket-label').textContent,'salad');
  assert.equal($('order-lines').querySelector('.ticket-subtotal').textContent,'¥666');
  assert.equal(ctx.window.RestaurantApp.order().items[0].quantity,2);
- assert.equal($('order-sentence').textContent,'I’d like 2 salads. How much is it?');
+ assert.equal($('order-sentence').textContent,'I’d like 2 salads.');
  assert.equal(register.querySelectorAll('button')[0],cards[0]);
  cards[1].fire('click');
- assert.equal($('order-sentence').textContent,'I’d like 2 salads and orange juice. How much is it?');
+ assert.equal($('order-sentence').textContent,'I’d like 2 salads and an orange juice.');
  cards[2].fire('click');
- assert.equal($('order-sentence').textContent,'I’d like 2 salads, orange juice, and ice cream. How much is it?');
+ assert.equal($('order-sentence').textContent,'I’d like 2 salads, an orange juice, and an ice cream.');
  assert.equal($('listen-empty').hidden,true);
  const receipt=savePreview();
  assert.equal(receipt.receipt,true);
@@ -271,7 +305,7 @@ for(const basic of [false,true]){
  const minus=$('order-lines').children[2].querySelector('button');
  minus.focus();
  minus.fire('click');
- assert.equal($('order-sentence').textContent,'I’d like 2 salads and orange juice. How much is it?');
+ assert.equal($('order-sentence').textContent,'I’d like 2 salads and an orange juice.');
  assert.equal(receipt.artwork.rows.length,3);
  if(basic)assert.equal($('basic-image-panel').hidden,true);
  assert.equal(app.doc.activeElement,$('order-lines').children[1].querySelector('button'));
@@ -281,7 +315,7 @@ for(const basic of [false,true]){
  assert.equal($('order-sentence').textContent,'');
  assert.equal(ctx.window.RestaurantApp.order().total,0);
  $('clear-order').fire('click');
- assert.equal($('order-sentence').textContent,'I’d like 2 salads, orange juice, and ice cream. How much is it?');
+ assert.equal($('order-sentence').textContent,'I’d like 2 salads, an orange juice, and an ice cream.');
  assert.equal(ctx.window.RestaurantApp.order().total,1116);
  assert.equal(JSON.stringify(app.state()),menuBeforeServe);
  $('serve-mode').checked=false;$('serve-mode').fire('change');assert.equal($('cook-tools').hidden,false);assert.equal($('restaurant-name').hidden,false);assert.equal($('listen-panel').hidden,true);assert.equal(ctx.window.RestaurantApp.order().total,1116);

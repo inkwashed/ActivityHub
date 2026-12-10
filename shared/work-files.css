@@ -1,0 +1,47 @@
+/* Teacher Tools file-sync shapes; Let’s EiGo! shared palette and controls. */
+#work-file-status svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#work-file-status .sync-attention{display:none}
+#work-file-status:is([data-sync-state="disabled"],[data-sync-state="checking"]){color:var(--ah-muted)}
+#work-file-status[data-sync-state="saved"] .sync-circle{fill:var(--ah-selected-border);stroke:var(--ah-selected-border)}
+#work-file-status[data-sync-state="saved"] .sync-check{stroke:var(--ah-surface)}
+#work-file-status:is([data-sync-state="saving"],[data-sync-state="pending"]) .sync-circle{stroke-dasharray:3 2}
+#work-file-status:is([data-sync-state="permission"],[data-sync-state="conflict"],[data-sync-state="error"]) .sync-check{display:none}
+#work-file-status:is([data-sync-state="permission"],[data-sync-state="conflict"],[data-sync-state="error"]) .sync-attention{display:initial}
+#work-file-dialog{width:min(600px,calc(100vw - 28px))}
+.work-file-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+#work-file-review{padding:12px;border:1px solid var(--ah-border);border-radius:12px;background:var(--ah-selected)}
+#work-file-message{overflow-wrap:anywhere}
+@media(forced-colors:active){#work-file-status[data-sync-state="saved"] .sync-circle{fill:Highlight;stroke:Highlight}#work-file-status[data-sync-state="saved"] .sync-check{stroke:HighlightText}}
+
+/* Settings navigation stays separate from the scrolling detail pane. */
+#work-file-dialog{width:min(820px,calc(100vw - 28px));overflow:hidden}
+#work-file-dialog[open]{display:flex;flex-direction:column;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px)}
+#work-file-dialog>.dialog-heading{flex-shrink:0}
+#work-file-summary{flex-shrink:0;font-size:14px;line-height:1.5}
+.work-file-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;min-height:0}
+.work-file-menu{display:flex;flex-direction:column;gap:8px;align-self:start}
+.work-file-menu .ah-button{justify-content:flex-start;text-align:left;white-space:normal;min-height:48px}
+.work-file-menu [aria-selected="true"]{border-color:var(--ah-selected-border);background:var(--ah-selected);box-shadow:inset 3px 0 var(--ah-selected-border)}
+.work-file-details{min-width:0;min-height:0;overflow:auto;scrollbar-gutter:stable;padding:4px 8px 4px 4px;border-left:1px solid var(--ah-divider);padding-left:20px}
+.work-file-details h3{margin:0 0 12px;font-size:18px}
+.work-file-details [hidden]{display:none}
+.work-file-details [role="tabpanel"]:focus-visible{outline:3px solid var(--ah-focus);outline-offset:-3px}
+@media(max-width:600px){.work-file-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}.work-file-menu{flex-direction:row}.work-file-menu .ah-button{flex:1;justify-content:center;text-align:center}.work-file-details{border-left:0;border-top:1px solid var(--ah-divider);padding:16px 4px 4px}}
+.work-file-menu .ah-button{gap:10px}
+.work-file-menu .ah-button>span{flex:1;min-width:0}
+.work-file-menu .ah-button>img,.work-file-menu .ah-button>svg{flex:none;width:22px;height:22px;margin-left:auto}
+.work-file-menu svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.work-file-menu .sync-attention{display:none}
+
+/* A stable file field and paired actions, matching Teacher Tools' layout. */
+#work-linked-name,#work-last-file{margin:12px 0;padding:12px 14px;min-height:48px;box-sizing:border-box;border:1px solid var(--ah-divider);border-radius:var(--ah-radius-control);background:var(--ah-selected);font-weight:700;overflow-wrap:anywhere}
+#work-panel-sync .work-file-actions,#work-panel-manual .work-file-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+#work-panel-sync .work-file-actions .ah-button,#work-panel-manual .work-file-actions .ah-button{width:100%;min-width:0;min-height:48px;white-space:normal;overflow-wrap:anywhere;text-align:center;justify-content:center;padding:8px 12px}
+#work-unlink{grid-column:1/-1}
+
+/* App file-upload selectors must not expose the internal Load Data input. */
+#work-file-dialog [hidden]{display:none!important}
+#work-review-filename{font-weight:700;overflow-wrap:anywhere}
+
+.work-import-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin-top:16px}
+.work-import-actions .ah-button{width:100%;min-width:0;min-height:48px;white-space:normal;overflow-wrap:anywhere;justify-content:center;text-align:center}

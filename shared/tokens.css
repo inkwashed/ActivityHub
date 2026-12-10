@@ -1,7 +1,12 @@
+/* Optional bundled faces retained for explicit use; shared UI uses system fonts. */
+@font-face{font-family:"Quicksand";src:url("fonts/quicksand/Quicksand.ttf") format("truetype");font-style:normal;font-weight:300 700;font-display:swap}
+/* Explicit Fredoka use retains real regular/bold faces. */
+@font-face{font-family:"Fredoka";src:url("fonts/fredoka/fredoka-400.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Fredoka";src:url("fonts/fredoka/fredoka-700.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
 /* Let’s EiGo! visual tokens. Change these centrally, not per applet. */
 :root {
   color-scheme: light;
-  --ah-font: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif;
+  --ah-font: "Arial Rounded MT Bold", "Arial Rounded MT", "Arial Rounded", ui-rounded, "Trebuchet MS", Arial, sans-serif;
   --ah-canvas: #f3f7fb;
   --ah-play-surface: #e2ebf3;
   --ah-surface: #fdfefe;

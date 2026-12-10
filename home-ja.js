@@ -13,7 +13,7 @@ window.ActivityHubI18n.register({
   "Skip to activities": "教材へ進む",
   "A little play. A lot of English.": "遊びながら、英語をもっと。",
   "Ready, set, let’s EiGo!": "さあ、英語でやってみよう！",
-  "Simple activities for curious learners. Pick a textbook and make English your own.": "教科書に合わせたシンプルなアクティビティで、楽しく英語を使ってみよう。",
+  "Simple activities designed to make English learning fun.": "英語学習を楽しくする、シンプルなアクティビティ。",
   "Free for classroom use. No accounts needed.": "授業で無料で使えます。アカウントは不要です。",
   "Explore by textbook": "教科書から選ぶ",
   "2 activities": "教材 2つ",

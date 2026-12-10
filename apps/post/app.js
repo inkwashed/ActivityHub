@@ -170,7 +170,7 @@ function preview(){
 }
 
 function status(text){$('notice').textContent=text}
-function save(){if(reading)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem('little-postcard-draft-v1',JSON.stringify(state));$('save-status').textContent='Draft saved on this device'}catch{$('save-status').textContent='Draft saving unavailable'}},250)}
+function save(){if(reading||window.ActivityWorkFiles?.isRestoring?.())return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{if(window.ActivityWorkFiles?.isRestoring?.())return;try{localStorage.setItem('little-postcard-draft-v1',JSON.stringify(state));$('save-status').textContent='Draft saved on this device'}catch{$('save-status').textContent='Draft saving unavailable'}},250)}
 function changed(){generated='';preview();save();if(step===5)renderControls();}
 function occasionTemplate(theme,orientation='portrait'){
  const colors=themeColorDefaults[theme];
@@ -520,8 +520,10 @@ function initialize(){
 initialize();window.addEventListener('hashchange',()=>location.reload());
 if(document.modelContext?.registerTool&&!reading){try{Promise.resolve(document.modelContext.registerTool({name:'set_postcard_words',description:'Update the heading, subheading, and personal message in the current postcard draft. Does not send or share it.',inputSchema:{type:'object',properties:{heading:{type:'string',maxLength:60},subheading:{type:'string',maxLength:80},message:{type:'string',maxLength:500}},additionalProperties:false},annotations:{readOnlyHint:false,untrustedContentHint:true},execute(input){if(!input||typeof input!=='object'||Object.keys(input).some(k=>!['heading','subheading','message'].includes(k)))throw Error('Unsupported fields');const next=validate({...state,...input});state=next;changed();render();return {updated:true,heading:state.heading,message:state.message}}})).catch(()=>{})}catch{}}
 
-window.addEventListener('pagehide',()=>{if(!reading){try{localStorage.setItem('little-postcard-draft-v1',JSON.stringify(state))}catch{}}});
+window.addEventListener('pagehide',()=>{if(!reading&&!window.ActivityWorkFiles?.isRestoring?.()){try{localStorage.setItem('little-postcard-draft-v1',JSON.stringify(state))}catch{}}});
 
 document.fonts.addEventListener('loadingdone',()=>preview());
 
 window.AppStartup?.ready();
+
+window.addEventListener('letseigo:beforeworkfile',()=>{if(!reading&&!window.ActivityWorkFiles?.isRestoring?.()){clearTimeout(saveTimer);try{localStorage.setItem('little-postcard-draft-v1',JSON.stringify(state));}catch{}}});
