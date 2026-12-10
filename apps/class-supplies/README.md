@@ -125,4 +125,6 @@ Basic Mode navigation uses the shared compact header, native section links and s
 
 ### Create / Listen panels
 
+Listen starts collapsed on load. The chevron reveals the sentence while the speaker and any difficulty controls stay in the header. See the [Create / Listen standard](../../docs/STYLE-GUIDE.md#builder-create--listen-panels).
+
 The regular app uses shared `builder-split-panels.css/js`, loaded after its existing preferred-frame adapter. Create keeps its vertically centered 24px title, LEARN/PLAY and help in a fixed header, supplies/piece picker/color controls in a scrolling body, and Reset/Save in a fixed footer. Listen has the speaker beside its title and EASY/HARD with help aligned right, above a scrolling sentence. This supersedes the former Class supplies / Color heading placements for those switches. The roomy layout uses roughly 75% Create / 25% Listen with a 140px Listen minimum and an 8px gap; phones and very short windows retain page flow. Color palettes, per-piece PLAY colors, independent creations, preferred artwork framing, audio, saved drafts, exports and Basic Mode retain their existing behavior. `tests/check-builder-split-panels.cjs` covers live-control relocation alongside `tests/check-class-supplies.cjs` and Reset/Restore checks. Browser and physical iPad visual/scroll validation remains pending.

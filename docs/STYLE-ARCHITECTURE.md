@@ -18,7 +18,7 @@ This is an ownership map and a record of the conservative cleanup, not a replace
 | `shared/builder-food-panels.css` | Food-builder density and content-aware choices | Supplies color swatches or map menus |
 | `shared/builder-reference-panels.css` | Class Supplies and Lab density | Other app families |
 | `shared/builder-panel-workspace.css/js` | Base choices/output adapter, natural sentence text, and single-scroller layout for unmigrated consumers | Final split-panel headers, sections and scrolling |
-| `shared/builder-split-panels.css/js` | Opt-in Create / Listen layout and relocation of existing controls for six migrated Builders | App-specific activity rules, artwork geometry and Basic Mode |
+| `shared/builder-split-panels.css/js` | Create / Listen layout, control relocation and default-collapsed Listen disclosure | App-specific activity rules, artwork geometry and Basic Mode |
 | `shared/blog-post.css`, `shared/blog-design.css` | Blog shell and optional design editor | Builder layout conventions |
 | `home.css` | Homepage cards, filters, fixed header row and independent content scroll region | Profile modal layout and copies of shared control states |
 | App CSS and documented geometry adapters | Artwork, vocabulary-specific controls and deliberate exceptions | Copies of the editor coordinate contract |

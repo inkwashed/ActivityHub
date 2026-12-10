@@ -114,6 +114,8 @@ Deploy only when requested as part of the current work. Identify the destination
 
 ## Decision history
 
+- December 10, 2026: approved the Paper Craft Listen collapse trial for regular Builders with a Listen pane. The header stays available and the sentence starts collapsed.
+
 - November 16, 2026: approved the Paper Craft layer-arrow trial for all CreativeBuilder consumers. Replaced TOP with one-step forward/backward controls, shared translations and nine-tool workspace sizing; preserved category boundaries and saved state formats.
 
 - Current standards: Let’s EiGo! public branding; textbook-section back navigation; shared English/Japanese interface controls with English lesson content; text-only app copyright with home-page terms; vertical editing actions ordered larger before smaller. See the style guide for visual details.
@@ -433,7 +435,7 @@ Basic navigation verification: `tests/check-basic-navigation.cjs` checks initial
 
 ### Builder Create / Listen rollout
 
-The approved right-panel standard is defined in STYLE-GUIDE.md → Builder Create / Listen panels and implemented once in `shared/builder-split-panels.css/js`. Pizza, Parfait, Class Supplies, Shape Builder, My Town and Sandwich Builder are migrated. Continue app by app when requested; do not automatically change remaining Builders or Basic Modes. Load after the shared panel workspace adapter, keep the app-shell stylesheet last, and retain live control listeners and saved-state contracts. Shape Builder’s header piece picker remains a pilot; My Restaurant’s COOK/SERVE UI is app-specific. For the split layout, run `node tests/check-builder-split-panels.cjs` and check both languages, overflow and fixed action placement in a browser.
+The approved right-panel standard is defined in STYLE-GUIDE.md → Builder Create / Listen panels and implemented once in `shared/builder-split-panels.css/js`. Pizza, Parfait, Class Supplies, Shape Builder, My Town and Sandwich Builder are migrated. Regular Listen panes start collapsed, including in My Restaurant’s SERVE mode. Basic Modes retain their separate layouts. Load after the shared panel workspace adapter, keep the app-shell stylesheet last, and retain live control listeners and saved-state contracts. Shape Builder’s header piece picker remains a pilot; My Restaurant’s COOK/SERVE UI is app-specific. For the split layout, run `node tests/check-builder-split-panels.cjs` and check both languages, overflow and fixed action placement in a browser.
 
 Builder action footers contain actions only. Follow STYLE-GUIDE.md → Builder action footers and status messages: routine feedback is screen-reader-only; actionable messages belong in the scrolling content. Status updates must not resize footers or shift actions.
 

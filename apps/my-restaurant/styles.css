@@ -114,6 +114,7 @@
 
 /* COOK uses the whole right column. SERVE shares it with Listen. */
 .my-restaurant #builder.restaurant[data-mode="cook"] .builder-menu-scroll{grid-template-rows:minmax(0,1fr)}
+.restaurant #listen-header .builder-listen-toggle{margin-left:auto}
 #restaurant-name-controls{display:flex;align-items:center;gap:6px;flex:1 1 142px;min-width:94px}
 .restaurant .builder-panel-header #restaurant-name{flex:1 1 96px;width:auto;min-width:44px;max-width:100%}
 .restaurant .builder-panel-header .build-mode-controls{display:flex;align-items:center;gap:6px;margin-left:auto;flex-shrink:0}

@@ -87,4 +87,6 @@ Basic Mode navigation uses the shared compact header, native section links and s
 
 ### Create / Listen panels
 
+Listen starts collapsed on load. The chevron reveals the sentence while the speaker and any difficulty controls stay in the header. See the [Create / Listen standard](../../docs/STYLE-GUIDE.md#builder-create--listen-panels).
+
 The regular app uses shared `builder-split-panels.css/js` after the panel workspace adapter. Create has a centered 24px title, LEARN/PLAY and help in a fixed header; filling slots, ingredient choices, PLAY piece picker and country controls scroll inside, with Reset/Save fixed below. Listen places its speaker beside the title and EASY/HARD with help at the right, above the scrolling sandwich and origin sentences. This supersedes earlier Fillings / Where is it from? heading placements for mode and difficulty. Roomy screens use roughly 75% Create / 25% Listen after an 8px gap, with a 140px Listen minimum; phones/very-short windows retain page flow. Country mappings/selections, slot swaps, independent creations, audio, drafts, exports and Basic Mode retain their behavior. Shared relocation, Sandwich behavior, Reset/Restore and style ownership checks cover the migration; browser and physical iPad visual/scroll checks remain pending.

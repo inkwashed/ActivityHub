@@ -649,6 +649,9 @@
    console.warn('Pronunciation unavailable; the order text remains usable.',error);
   }
  }
+ if(!basic&&window.BuilderListenCollapse){
+  window.BuilderListenCollapse($('builder'),$('listen-header'),$('builder-listen-sentence'));
+ }
  if(receivedMenu){state=receivedMenu;serve=true;}
  renderAll();
  if(!basic){
