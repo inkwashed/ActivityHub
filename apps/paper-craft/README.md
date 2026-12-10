@@ -135,4 +135,6 @@ Regular Shapes/Letters choices now fit one through five columns to actual panel 
 
 Shape Builder alone opts into `data-header-picker="true"`: the existing PLAY piece selector sits between Create and LEARN/PLAY, remains hidden in LEARN, and retains its accessible label and selection/reveal handler. Its width flexes up to 180px, wrapping with the header when needed. Other Builders keep their current picker positions pending review.
 
+Paper Craft also trials `data-collapsible-listen="true"`. Listen starts collapsed on load. The chevron toggles the sentence body while the speaker and difficulty controls stay visible. In the split layout, Create fills the freed space. In the stacked layout, the collapsed header shortens the page.
+
 The category tray has no duplicate help button; mode instructions remain available from the Create header info button.

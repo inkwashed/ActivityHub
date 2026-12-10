@@ -35,7 +35,6 @@
 .flavor-heading{width:100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .build-mode-controls{display:flex;align-items:center;gap:6px;margin-left:auto}
 #free-tools[hidden],#piece-picker-wrap[hidden],.free-layer[hidden]{display:none}
-#piece-picker{width:100%;min-height:44px;font:inherit;color:var(--ah-ink);background:var(--ah-surface);border:1px solid var(--ah-border);border-radius:12px;padding:6px}
 #piece-picker-wrap{margin-bottom:10px}
 .is-create .layer-slots,.is-create .ingredient-name{display:none}
 .is-create #topping-options .ah-choice{min-height:64px}

@@ -26,6 +26,25 @@
  sentence.setAttribute('role','region');sentence.setAttribute('aria-labelledby','builder-listen-title');
  while(output.firstChild)sentence.append(output.firstChild);
  output.append(listen,sentence);output.setAttribute('aria-labelledby','builder-listen-title');output.removeAttribute('aria-label');output.removeAttribute('data-i18n-aria-label');
+ if(document.currentScript.dataset.collapsibleListen==='true'){
+  sentence.id='builder-listen-sentence';
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.className='ah-button ah-button-icon builder-listen-toggle';
+  toggle.dataset.i18nAriaLabel='Listen sentence';
+  toggle.setAttribute('aria-label','Listen sentence');
+  toggle.setAttribute('aria-controls',sentence.id);
+  toggle.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const setCollapsed=collapsed=>{
+   sentence.hidden=collapsed;
+   toggle.setAttribute('aria-expanded',String(!collapsed));
+   if(collapsed)root.setAttribute('data-listen-collapsed','');
+   else root.removeAttribute('data-listen-collapsed');
+  };
+  setCollapsed(true);
+  toggle.onclick=()=>setCollapsed(!sentence.hidden);
+  listen.append(toggle);
+ }
  root.classList.add('builder-split-panels');
  // The new options scroller owns its own overflow cue; the outer column no longer scrolls.
  window.BuilderScrollCue(options,options.firstElementChild);

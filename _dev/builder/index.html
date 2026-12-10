@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Builder Lab · Local prototype</title>
 <script data-basic-page="basic.html" src="../../shared/app-startup.js?v=2e417d123a2d"></script><script src="../../shared/theme.js?v=2608f49a27f9"></script><link rel="stylesheet" href="../../shared/tokens.css?v=f6b2d30b83a9">
-<link rel="stylesheet" href="lab.css?v=f4f4ea1c137d">
+<link rel="stylesheet" href="lab.css?v=15df95db84df">
 <link rel="stylesheet" href="../../shared/builder-layout.css?v=0ca328d3e63a">
-<link rel="stylesheet" href="../../shared/controls.css?v=4f781f9707e8">
-<link rel="stylesheet" href="../../shared/pronunciation.css?v=a94ed3855bfd">
+<link rel="stylesheet" href="../../shared/controls.css?v=eebed1ed4960">
+<link rel="stylesheet" href="../../shared/pronunciation.css?v=6c937a228a41">
 <link rel="stylesheet" href="../../shared/choice-pager.css?v=7cc74ea8e7f3">
 <link rel="stylesheet" href="../../shared/builder-responsive.css?v=34feb05bdcfc">
 <link rel="stylesheet" href="../../shared/builder-card-sizing.css?v=7b98070a341c">
@@ -17,7 +17,7 @@
 <script defer src="../../shared/viewport.js?v=73288be70c74"></script>
 <script defer src="../../apps/sandwich/config.js?v=ff74bf2e503d"></script>
 <script defer src="../../assets/audio/library.js?v=eb92b2904e0f"></script>
-<script defer src="../../shared/pronunciation.js?v=91c2629eade2"></script>
+<script defer src="../../shared/pronunciation.js?v=aecb50954058"></script>
 <script defer src="../../shared/builder.js?v=d2ed171a2bc1"></script>
 <script defer src="../../shared/piece-gestures.js?v=d81be2fd34b8"></script>
 <script defer src="../../shared/creative-builder.js?v=bc8b5ee9f9ff"></script>
@@ -41,15 +41,15 @@
 <section class="pantry" id="lab-menu">
 <div class="first-heading"><h2 class="ah-section-heading"><span class="ah-section-number">1</span><span class="learn-only">Choose items</span><span class="play-only">Items</span></h2><span class="build-mode-controls"><label class="ah-mode-toggle build-toggle"><input id="free-mode" type="checkbox" role="switch" aria-label="Play mode" data-i18n-aria-label="Play mode"><span class="switch-track" aria-hidden="true"><span class="switch-knob">✦</span><span class="mode-easy">LEARN</span><span class="mode-hard">PLAY</span></span></label><button id="free-info" class="ah-button ah-button-icon" type="button" aria-label="About LEARN mode" data-i18n-aria-label="About LEARN mode"><img src="../../shared/icons/info.svg?v=e357ff2be2d5" alt=""></button></span>
 </div><div class="learn-only"><div id="lab-slots" class="builder-slots" role="group" aria-label="Chosen items"></div><div id="slot-options" class="lab-grid"></div></div>
-<div id="piece-picker-wrap" hidden><label class="sr-only" for="piece-picker">Select a piece</label><select id="piece-picker"></select></div>
+<div id="piece-picker-wrap" hidden><label class="sr-only" for="piece-picker">Select a piece</label><span class="ah-select-wrap"><select class="ah-select" id="piece-picker"></select></span></div>
 <h2 class="ah-section-heading learn-only quantity-title"><span class="ah-section-number">2</span>Add more</h2>
 <div class="choice-pager" data-choice-pager data-page-size="4"><button type="button" class="ah-button ah-button-icon" data-choice-previous aria-label="Previous ingredients">‹</button><div id="topping-options" data-choice-list></div><button type="button" class="ah-button ah-button-icon" data-choice-next aria-label="Next ingredients">›</button><p data-choice-status role="status"></p></div>
-<div class="learn-only lab-dropdown"><label class="ah-section-heading" for="example-choice"><span class="ah-section-number">3</span>Serve on</label><select id="example-choice"><option value="a plate">a plate</option><option value="a picnic tray">a picnic tray</option><option value="a very large wooden serving board">a very large wooden serving board</option></select></div>
+<div class="learn-only lab-dropdown"><label class="ah-section-heading" for="example-choice"><span class="ah-section-number">3</span>Serve on</label><span class="ah-select-wrap"><select class="ah-select" id="example-choice"><option value="a plate">a plate</option><option value="a picnic tray">a picnic tray</option><option value="a very large wooden serving board">a very large wooden serving board</option></select></span></div>
 <div id="sauce-options" hidden></div>
 <div class="builder-actions"><button id="clear" class="ah-button" type="button"><img src="../../shared/icons/reset.svg?v=212c760ad024" alt=""><span data-i18n="Reset">Reset</span></button><button id="share" class="ah-button ah-button-secondary" type="button"><img src="../../shared/icons/camera.svg?v=623148490479" alt=""><span data-i18n="Save">Save</span></button></div>
 </section></div></div></main>
 <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
 <dialog class="ah-dialog" id="language-dialog" aria-labelledby="language-title"><div class="dialog-heading"><h2 id="language-title"><span data-i18n="Language">Language</span></h2><button class="dialog-close icon-button ah-button ah-button-icon" type="button" aria-label="Close language settings" data-i18n-aria-label="Close language settings">×</button></div><div class="language-options"><button type="button" class="ah-button" data-language="en" lang="en" aria-pressed="true">English</button><button type="button" class="ah-button" data-language="ja" lang="ja" aria-pressed="false">日本語</button></div><p data-i18n="English practice words and sentences stay in English.">English practice words and sentences stay in English.</p></dialog>
-<dialog class="ah-dialog" id="free-info-dialog" aria-labelledby="free-info-title"><div class="dialog-heading"><h2 id="free-info-title">About LEARN mode</h2><button id="free-info-close" class="ah-button ah-button-icon" aria-label="Close help">×</button></div><p id="mode-help-text"></p><label for="sentence-example">Output length</label><select id="sentence-example"><option value="live">From current choices</option><option value="short">Short sentence</option><option value="long">Long sentence</option><option value="stress">Overflow test</option></select><p>This local prototype tests layout and shared controls. Save opens a sample preview; it does not export or publish.</p></dialog>
+<dialog class="ah-dialog" id="free-info-dialog" aria-labelledby="free-info-title"><div class="dialog-heading"><h2 id="free-info-title">About LEARN mode</h2><button id="free-info-close" class="ah-button ah-button-icon" aria-label="Close help">×</button></div><p id="mode-help-text"></p><label for="sentence-example">Output length</label><span class="ah-select-wrap"><select class="ah-select" id="sentence-example"><option value="live">From current choices</option><option value="short">Short sentence</option><option value="long">Long sentence</option><option value="stress">Overflow test</option></select></span><p>This local prototype tests layout and shared controls. Save opens a sample preview; it does not export or publish.</p></dialog>
 <dialog class="ah-dialog" id="sample-share" aria-labelledby="sample-title"><div class="dialog-heading"><h2 id="sample-title">Sample save preview</h2><button id="close-share" class="ah-button ah-button-icon" aria-label="Close preview">×</button></div><p id="sample-caption"></p><p>Layout demonstration only. No image is exported or published.</p></dialog>
 </div></body></html>

@@ -146,6 +146,13 @@ dialog:not([open]){display:none!important}
 
 /* Opt-in native select: consistent closed control, native picker/keyboard retained. */
 .ah-select-wrap{position:relative;display:block;min-width:0;color:var(--ah-ink)}
-.ah-select-wrap::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
-select.ah-select{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;padding-right:40px;cursor:pointer}
+.ah-select-wrap::after{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select.ah-select{
+  -webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;
+  width:100%;min-width:0;min-height:max(44px,2.75em);line-height:1.4;
+  padding:6px 32px 6px 10px;font-family:inherit;
+  border:1px solid var(--ah-border);border-radius:var(--ah-radius-control);
+  background:var(--ah-surface);color:var(--ah-ink);cursor:pointer;
+}
+select.ah-select:disabled{cursor:default}
 @media(forced-colors:active){.ah-select-wrap::after{color:ButtonText}}

@@ -123,7 +123,6 @@ header{flex-wrap:wrap}
 .free-toolbar{display:flex;flex-direction:column;align-items:center;gap:6px}
 
 
-#piece-picker{max-width:100%;width:145px;min-height:44px;font:inherit;font-size:14px;color:var(--ah-ink);background:var(--ah-surface);border:1px solid var(--ah-border);border-radius:12px;padding:8px}
 #piece-picker:focus-visible{outline:3px solid var(--ah-focus);outline-offset:3px}
 .is-free .dots,.is-free .topping-section>.hint{display:none}
 .is-free .pizza{isolation:isolate}
@@ -134,8 +133,7 @@ header{flex-wrap:wrap}
 .build-toggle{margin-left:0}
 #piece-picker-wrap{min-width:0;width:100%;margin:2px 0 8px;flex-shrink:0}
 #piece-picker-wrap[hidden]{display:none}
-#piece-picker{width:145px;max-width:100%;padding:6px;font-weight:normal}
-@media(max-width:950px){#piece-picker{width:125px}.topping-legend{font-size:18px}}
+@media(max-width:950px){.topping-legend{font-size:18px}}
 
 .play-label{display:none}.sauce-legend{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;flex-wrap:wrap}.section-label{display:inline-flex;align-items:center;gap:8px}
 
@@ -156,7 +154,7 @@ header{flex-wrap:wrap}
 /* Keep the PLAY piece picker beside its section label without widening the tray. */
 .ah-builder .is-create #pizza-menu .topping-legend{flex-wrap:nowrap;gap:6px}
 .ah-builder .is-create #piece-picker-wrap{flex:1;min-width:0;width:auto;margin:0 0 0 auto}
-.ah-builder .is-create #piece-picker{width:100%;min-width:0;font-size:14px;padding:6px 2px}
+.ah-builder .is-create #piece-picker{width:100%;min-width:0;font-size:14px}
 .ah-builder .is-create .topping-legend .step{flex-shrink:0}
 
 /* Saved toppings are already placed; only newly added toppings sprinkle in. */

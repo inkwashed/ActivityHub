@@ -15,11 +15,26 @@ sauce.append(mode);toppings.append(difficulty);order.append(speaker);menu.append
 if(app==='town'){column.append(menu);}
 const picker=new Node();picker.onchange=()=>73;lookup['#piece-picker-wrap']=picker;toppings.append(picker);
 const handler=()=>42;speaker.onclick=handler;let applied=0,cue;
-vm.runInNewContext(fs.readFileSync('shared/builder-split-panels.js','utf8'),{document:{currentScript:{dataset:{panelApp:app,panelDirect:app==='town'?'true':undefined,headerPicker:app==='craft'?'true':undefined}},getElementById:id=>({builder:root,[app+'-menu']:menu}[id]),createElement:()=>new Node()},window:{BuilderScrollCue:(node)=>cue=node,ActivityHubI18n:{apply:()=>applied++}}});
+vm.runInNewContext(fs.readFileSync('shared/builder-split-panels.js','utf8'),{document:{currentScript:{dataset:{panelApp:app,panelDirect:app==='town'?'true':undefined,headerPicker:app==='craft'?'true':undefined,collapsibleListen:app==='craft'?'true':undefined}},getElementById:id=>({builder:root,[app+'-menu']:menu}[id]),createElement:()=>new Node()},window:{BuilderScrollCue:(node)=>cue=node,ActivityHubI18n:{apply:()=>applied++}}});
 const [header,options,footer]=menu.children,[listen,sentence]=output.children;
 assert.equal(header.children[app==='craft'?2:1],mode);
 if(app==='craft'){assert.equal(header.children[1],picker);assert.equal(picker.onchange(),73);}else assert.equal(picker.parentElement,toppings);assert.equal(footer,actions);assert.deepEqual(options.children,[sauce,toppings]);assert.equal(cue,options);
-assert.deepEqual(listen.children.slice(1),[speaker,difficulty]);assert.equal(speaker.onclick,handler);assert.equal(speaker.onclick(),42);assert.equal(sentence.children[0],order);assert.equal(order.children.length,0);assert.equal(applied,1);
+assert.deepEqual(listen.children.slice(1,3),[speaker,difficulty]);assert.equal(speaker.onclick,handler);assert.equal(speaker.onclick(),42);assert.equal(sentence.children[0],order);assert.equal(order.children.length,0);assert.equal(applied,1);
+if(app==='craft'){
+ const toggle=listen.children[3];
+ assert.equal(toggle.attrs['aria-controls'],sentence.id);
+ assert.equal(sentence.hidden,true);
+ assert.equal(toggle.attrs['aria-expanded'],'false');
+ assert.ok('data-listen-collapsed' in root.attrs);
+ toggle.onclick();
+ assert.equal(sentence.hidden,false);
+ assert.equal(toggle.attrs['aria-expanded'],'true');
+ assert.ok(!('data-listen-collapsed' in root.attrs));
+ toggle.onclick();
+ assert.equal(sentence.hidden,true);
+ assert.equal(toggle.attrs['aria-expanded'],'false');
+ assert.ok('data-listen-collapsed' in root.attrs);
+}else assert.equal(listen.children.length,3);
 assert.equal(options.attrs['aria-labelledby'],'builder-create-title');assert.equal(sentence.attrs['aria-labelledby'],'builder-listen-title');
 console.log('PASS '+app+' shared panels relocates existing controls intact, isolates option/sentence scroll contents, and labels both regions.');
 
