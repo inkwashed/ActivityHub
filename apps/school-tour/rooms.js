@@ -1,6 +1,6 @@
 // Rooms appear in catalog order within each area. All lesson language stays in English.
 window.SchoolTour = (() => {
-  const mediaVersion = '2ffb807a5f27';
+  const mediaVersion = '3f94402cbd51';
   const asset = path => `${path}?v=${mediaVersion}`;
   const areas = ['Second floor', 'First floor', 'Front offices', 'Grounds & annex'];
   const rooms = [

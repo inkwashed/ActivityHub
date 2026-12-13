@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how the words in a short English sentence fit together.">
+  <title>Sentence Explorer · Let’s EiGo!</title>
+  <script src="../../shared/theme.js?v=2608f49a27f9"></script>
+  <link rel="icon" href="icon.svg?v=af44dc76912e">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../shared/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="../../shared/tokens.css?v=f6b2d30b83a9">
+  <link rel="stylesheet" href="styles.css?v=b5e52b3f1bc2">
+  <link rel="stylesheet" href="../../shared/controls.css?v=eebed1ed4960">
+  <link rel="stylesheet" href="../../shared/page-qr.css?v=a68fbbb331bb">
+  <link rel="stylesheet" href="../../shared/profile.css?v=4d21c47f4ffe">
+  <link rel="stylesheet" href="../../shared/app-shell.css?v=0cc10f83f5e7">
+  <script defer src="../../shared/i18n.js?v=dfcdbf06d2f6"></script>
+  <script defer src="../../shared/ui-ja.js?v=e2bd38eac0ee"></script>
+  <script defer src="../../shared/qr.js?v=0fca292feadc"></script>
+  <script defer src="../../shared/page-qr.js?v=14d58e5fd6de" data-app-path="/apps/sentence-explorer/"></script>
+  <script defer src="../../shared/autosave.js?v=36dbe627ea02"></script>
+  <script defer src="../avatar/config.js?v=1a71e7a2c372"></script>
+  <script defer src="../avatar/svg-parts.js?v=c356f314885e"></script>
+  <script defer src="../avatar/svg-art.js?v=fd72dbaac395"></script>
+  <script defer src="../../shared/achievements.js?v=88689b95bbd7"></script>
+  <script defer src="../../shared/profile.js?v=24fe2712c28b"></script>
+  <script defer src="ui-ja.js?v=d8f736d68a34"></script>
+  <script defer src="analyzer.js?v=3103c42f4a02"></script>
+  <script defer src="../../shared/builder-photo.js?v=2dd608f0b71b"></script>
+  <script defer src="diagram-image.js?v=9c0c145b263b"></script>
+  <script defer src="app.js?v=ee46fc3631ab"></script>
+  <script defer src="../../shared/copyright.js?v=9e2657db7b93"></script>
+</head>
+<body data-app-shell>
+  <header class="explorer-header">
+    <div class="header-brand">
+      <a class="ah-button ah-button-icon" href="../../index.html" aria-label="Back to activities" data-i18n-aria-label="Back to activities" title="Back to activities" data-i18n-title="Back to activities">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>
+      </a>
+      <img src="icon.svg?v=af44dc76912e" width="30" height="30" alt="">
+      <a class="ah-app-title" href="index.html" lang="en">Sentence Explorer</a>
+    </div>
+    <div class="header-actions">
+      <button id="language" class="ah-button ah-button-icon" type="button" aria-haspopup="dialog" aria-controls="language-dialog" aria-label="Language settings" data-i18n-aria-label="Language settings" title="Language settings" data-i18n-title="Language settings">
+        <img src="../../shared/icons/language.svg?v=dffd4d6da96f" alt="">
+      </button>
+      <button id="home-profile" class="ah-button ah-button-icon" type="button" aria-haspopup="dialog" aria-controls="profile-dialog" aria-label="Profile settings" data-i18n-aria-label="Profile settings" title="Profile settings" data-i18n-title="Profile settings">
+        <span id="home-profile-picture" aria-hidden="true">
+          <img src="../../shared/icons/profile-default.svg?v=90333e0a71f1" width="40" height="40" alt="">
+        </span>
+      </button>
+    </div>
+  </header>
+  <div class="app-scroll" data-site-scroll>
+    <main class="explorer-layout">
+      <div class="diagram-workspace" tabindex="0">
+        <form id="sentence-form" class="explorer-panel" novalidate>
+          <div class="panel-heading">
+            <h1 data-i18n="Explore a sentence">Explore a sentence</h1>
+          </div>
+          <label for="sentence" class="sr-only" data-i18n="English sentence">English sentence</label>
+          <textarea id="sentence" rows="1" lang="en" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-describedby="sentence-hint"></textarea>
+          <div class="sentence-actions">
+            <p id="sentence-hint" class="muted" data-i18n="Type or paste one short English sentence.">Type or paste one short English sentence.</p>
+            <button class="ah-button ah-button-secondary" type="submit">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h7m4 0h5M4 18h4m4 0h8"/></svg>
+              <span data-i18n="Diagram">Diagram</span>
+            </button>
+          </div>
+        </form>
+
+        <section class="explorer-panel result-panel" aria-labelledby="result-title">
+          <div class="panel-heading">
+            <div class="result-heading-label">
+              <h2 id="result-title" data-i18n="Your diagram">Your diagram</h2>
+              <span class="stale" id="stale" data-i18n="Out of date" hidden>Out of date</span>
+            </div>
+            <div class="ah-selector-tray views" id="diagram-views" data-view-pending data-storage-key="letseigo.sentence-explorer.view" role="group" aria-label="Diagram view" data-i18n-aria-label="Diagram view">
+              <button class="ah-button" type="button" data-view="structure" aria-pressed="true" data-i18n="Structure">Structure</button>
+              <button class="ah-button" type="button" data-view="words" aria-pressed="false" data-i18n="Words">Words</button>
+              <button class="ah-button" type="button" data-view="both" aria-pressed="false" data-i18n="Both">Both</button>
+            </div>
+            <script>
+              // Restore the selector while parsing, before the deferred app scripts run.
+              (function () {
+                const tray = document.getElementById('diagram-views');
+                try {
+                  const saved = window.localStorage.getItem(tray.dataset.storageKey);
+                  const buttons = Array.from(tray.querySelectorAll('[data-view]'));
+                  if (!buttons.some(button => button.dataset.view === saved)) return;
+                  buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === saved)));
+                } catch {
+                  // Keep the markup's default when storage is unavailable.
+                } finally {
+                  tray.removeAttribute('data-view-pending');
+                }
+              })();
+            </script>
+          </div>
+          <p id="result-status" class="muted" role="status" aria-atomic="true"></p>
+          <div id="diagram" class="diagram" lang="en" hidden></div>
+          <p id="notes" class="notes" role="status" aria-atomic="true" hidden></p>
+          <ul id="issues" class="issues" hidden></ul>
+        </section>
+      </div>
+
+      <aside class="options-panel">
+        <section class="explorer-panel history-panel" aria-labelledby="history-title">
+          <div class="panel-heading">
+            <h2 id="history-title" data-i18n="Recent sentences">Recent sentences</h2>
+          </div>
+          <p id="history-empty" class="muted" data-i18n="Sentences you diagram will appear here.">Sentences you diagram will appear here.</p>
+          <div id="history" class="example-list" role="group" aria-labelledby="history-title" hidden></div>
+          <div class="panel-actions">
+            <button id="reset-history" class="ah-button" type="button" disabled>
+              <img src="../../shared/icons/reset.svg?v=212c760ad024" alt="">
+              <span data-i18n="Reset">Reset</span>
+            </button>
+            <button id="share" class="ah-button ah-button-secondary" type="button" aria-haspopup="dialog" aria-controls="share-dialog" disabled>
+              <img src="../../shared/icons/camera.svg?v=623148490479" alt="">
+              <span data-i18n="Save">Save</span>
+            </button>
+          </div>
+        </section>
+        <section class="explorer-panel examples-panel" aria-labelledby="example-title">
+          <div class="panel-heading">
+            <h2 id="example-title" data-i18n="Try an example">Try an example</h2>
+          </div>
+          <div id="examples" class="example-list" role="group" aria-labelledby="example-title"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <dialog class="ah-dialog" id="language-dialog" aria-labelledby="language-title">
+    <div class="dialog-heading">
+      <h2 id="language-title" data-i18n="Language">Language</h2>
+      <button type="button" class="dialog-close ah-button ah-button-icon" aria-label="Close language settings" data-i18n-aria-label="Close language settings">×</button>
+    </div>
+    <div class="language-options">
+      <button type="button" class="ah-button" lang="en" data-language="en" aria-pressed="false">English</button>
+      <button type="button" class="ah-button" lang="ja" data-language="ja" aria-pressed="false">日本語</button>
+    </div>
+    <p data-i18n="English practice words and sentences stay in English.">English practice words and sentences stay in English.</p>
+  </dialog>
+  <dialog class="ah-dialog" id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-heading">
+      <h2 id="share-title" data-i18n="Save">Save</h2>
+      <button class="dialog-close ah-button ah-button-icon" type="button" aria-label="Close preview" data-i18n-aria-label="Close preview">×</button>
+    </div>
+    <p id="share-status" role="status"></p>
+    <img class="builder-photo-preview" id="diagram-image" alt="Your diagram" data-i18n-alt="Your diagram" hidden>
+    <a id="download-photo" class="ah-button ah-button-secondary builder-photo-download" download="sentence-diagram.png" hidden>
+      <img src="../../shared/icons/download.svg?v=1289b6a20879" alt="">
+      <span data-i18n="Download">Download</span>
+    </a>
+  </dialog>
+</body>
+</html>
