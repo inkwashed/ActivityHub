@@ -20,7 +20,7 @@
   const viewButtons = viewTray.querySelectorAll('[data-view]');
   const filterButton = document.getElementById('diagram-filter');
   const filterDialog = document.getElementById('diagram-filter-dialog');
-  const filterStorageKey = 'letseigo.sentence-explorer.filters';
+  const filterStorageKey = 'letseigo.app.sentence-explorer.filters';
   const filterGroups = {
     'Sentence roles': {
       subjectVerb: 'Subjects and verbs', objects: 'Objects', complements: 'Complements',
@@ -53,12 +53,27 @@
 
   function restoreFilters() {
     let saved;
+    let migrate = false;
     try {
-      saved = JSON.parse(window.localStorage.getItem(filterStorageKey));
+      const stored = window.localStorage.getItem(filterStorageKey);
+      saved = JSON.parse(stored ?? window.localStorage.getItem('letseigo.sentence-explorer.filters'));
+      migrate = stored === null && !!saved && typeof saved === 'object' && !Array.isArray(saved);
     } catch {
       // The current page still supports custom settings.
     }
-    return Object.fromEntries(filterKeys.map(key => [key, typeof saved?.[key] === 'boolean' ? saved[key] : true]));
+    const restored = Object.fromEntries(filterKeys.map(key => [key, typeof saved?.[key] === 'boolean' ? saved[key] : true]));
+    if (migrate) savePreference(filterStorageKey, restored);
+    return restored;
+  }
+
+  function savePreference(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // The selected preferences still apply to the current page.
+      return;
+    }
+    window.ActivityWorkFiles?.refresh();
   }
   let history = readHistory();
   let historySnapshot = null;
@@ -764,11 +779,7 @@
   viewButtons.forEach(function (button) {
     button.addEventListener('click', function () {
       view = button.dataset.view;
-      try {
-        window.localStorage.setItem(viewTray.dataset.storageKey, view);
-      } catch {
-        // The selection still applies to the current page.
-      }
+      savePreference(viewTray.dataset.storageKey, view);
       syncViewButtons();
       render();
     });
@@ -819,11 +830,7 @@
   }
 
   function applyFilters() {
-    try {
-      window.localStorage.setItem(filterStorageKey, JSON.stringify(filters));
-    } catch {
-      // Keep the new choices for this page.
-    }
+    savePreference(filterStorageKey, filters);
     syncFilterControls();
     render();
   }
