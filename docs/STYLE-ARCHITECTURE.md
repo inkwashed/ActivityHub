@@ -10,8 +10,9 @@ This is an ownership map and a record of the conservative cleanup, not a replace
 | `shared/theme.js` | Validated site theme key, before-style restore, radio selection and cross-tab/page restore | Profile data and creations |
 | `shared/tokens.css` | Five curated site palettes, type, radii, spacing, control and icon sizes | SVG dimensions and illustrated colors |
 | `shared/controls.css` | Shared buttons, choices, focus/pressed/disabled states, mode switches, dialogs, native scrollbar appearance, visually hidden utility, fullscreen icon state | Activity geometry and specialized editing layouts |
-| `shared/app-shell.css` | Opt-in viewport header/content separation for Builders and POST, content overflow and Jump clearance | Artwork, applet main/panel geometry and scrollbar colors |
-| `shared/builder-layout.css` | Builder header and basic panel chrome | Food artwork |
+| `shared/app-shell.css` | Opt-in activity viewport grid, header/content separation, anchored copyright row where enabled, content overflow and Jump clearance | Artwork, applet main/panel geometry and scrollbar colors |
+| `shared/copyright.js` | Shared translated text-only notice and body vs. legacy scroller placement | Panel actions, footer geometry and homepage terms |
+| `shared/builder-layout.css` | Builder header and basic panel chrome | Food artwork and final adapter geometry |
 | `shared/builder-responsive.css` | Baseline responsive behavior | Final opted-in workspace policy |
 | `shared/builder-editor.css` | CreativeBuilder item positioning, minimum hit area, artwork transforms, inactive-layer pointer suppression and keyboard outline | App shadows, stacking groups, selected artwork decoration |
 | `shared/builder-workspace.css` | Final frame, nested toolbar and safe base-fitting region | Item-specific dimensions |
@@ -24,6 +25,8 @@ This is an ownership map and a record of the conservative cleanup, not a replace
 | App CSS and documented geometry adapters | Artwork, vocabulary-specific controls and deliberate exceptions | Copies of the editor coordinate contract |
 
 Every maintained suite entrypoint first loads blocking `shared/theme.js`, before CSS. Builder style order is tokens → app base → builder chrome → controls → optional components/responsive baseline → app geometry → editor → workspace → family panel density → panel-workspace → applicable app adapter and opt-in split panels → app shell. The editor sheet is required by Pizza, Parfait, Sandwich, Class Supplies and Lab. Opted-in Builders and POST load app-shell.css last for the outer header/content boundary; Blog and Journal retain their existing shells. Avatar and My Town do not use that coordinate contract.
+
+Standalone Builder-style apps reuse visual owners without importing the Builder engine or its geometry adapters. See the [Builder-style activity baseline](STYLE-GUIDE.md#builder-style-activity-baseline). School Tour uses shared tokens, Builder chrome, selectors, Listen disclosure, the app shell, and anchored copyright; its map and pane geometry remain app-local.
 
 Blog order remains tokens → blog shell → controls → optional design styles. POST intentionally retains its separate typography and postcard UI; its shared tokens/controls support shared utilities. Do not reorder every page into the Builder sequence.
 

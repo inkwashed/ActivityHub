@@ -1,4 +1,5 @@
 ActivityHubI18n.register({
+  Explore: '見学',
   'Activity mode': 'モード',
   LEARN: 'LEARN（見学）',
   QUIZ: 'QUIZ（クイズ）',

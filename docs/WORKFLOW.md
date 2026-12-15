@@ -16,7 +16,8 @@ Keep the collection maintainable: shared styles and behaviors should have one im
 | --- | --- |
 | What are our goals and how do we work? | This file: `docs/WORKFLOW.md` |
 | What should the interface look and feel like? | `docs/STYLE-GUIDE.md` |
-| Which colors, dimensions, and control behaviors actually render? | `shared/tokens.css` and `shared/controls.css` |
+| What must a Builder-style app look like, even without the Builder engine? | [Builder-style activity baseline](STYLE-GUIDE.md#builder-style-activity-baseline) and the [visual verification gate](#builder-style-visual-verification-gate) below |
+| Which colors, dimensions, and control behaviors actually render? | `shared/tokens.css`, `shared/controls.css`, `shared/builder-layout.css`, and the applicable shell/workspace adapters |
 | Who owns Profile across the homepage, My Blog and Journal? | `shared/profile.js` and `shared/profile.css`; see [Shared Profile integration](#shared-profile-integration) |
 | Who owns theme restore and the local preference? | `shared/theme.js`; visual contract in STYLE-GUIDE.md |
 | Which common icons should we use? | `shared/icons/` |
@@ -45,7 +46,7 @@ Written references define intent. Shared code implements it. Editing a Markdown 
 3. Put lesson vocabulary, item data, and quantities in configuration when useful. Keep rendering and activity state separate from that data. Avoid premature frameworks for hypothetical activities.
 4. Reuse existing common implementations. If a needed behavior exists only inside another applet, extract the genuinely common part into `shared/`, integrate both consumers, and check the original app rather than copying it.
 5. Implement the smallest complete requested activity, then add responsive behavior, accessibility, and relevant empty/error/reset states. Keep incomplete functionality visibly unavailable.
-6. Validate according to the checklist below. Record the entry point, checks, and limitations in the app README and in the inventory in this file.
+6. Validate according to the checklist below, including the Builder-style visual verification gate for applicable standalone apps. Record the entry point, checks, and limitations in the app README and in the inventory in this file.
 7. Explain what changed and how to open it. Do not create a ZIP or deploy by default when working-copy changes are the requested result.
 
 ## Update an existing applet
@@ -54,7 +55,7 @@ Written references define intent. Shared code implements it. Editing a Markdown 
 2. Classify the change: app-only content/rules, shared appearance/behavior, or project process. Edit the appropriate source of truth, not whichever file is most convenient.
 3. For a shared change, follow the rollout procedure below. For an app-only change, keep its styling limited to layout and artwork rather than overriding shared control conventions.
 4. Check the changed behavior and affected existing flows. Update documentation that would otherwise become misleading.
-5. Report the result and any outstanding visual/device checks. Never describe mock-based checks as browser testing.
+5. Apply the Builder-style visual verification gate to applicable layout work. Report the result and any outstanding visual/device checks. Never describe mock-based checks as browser testing.
 
 ## Change a shared standard and roll it out
 
@@ -76,6 +77,18 @@ Use checks proportional to the change; do not add tests that merely restate CSS 
 - Files: local assets resolve; shared relative paths survive hosting and local opening; no unnecessary network dependency has been introduced.
 - Exports/dialogs where present: opening/closing, error state, current-state capture, long captions, download behavior, and state preservation.
 - Evidence: distinguish syntax/source checks, mocked behavior checks, real browser checks, and physical-device checks. Missing device access is a limitation to report, not a reason to claim verification.
+
+### Builder-style visual verification gate
+
+For a new or restyled regular Builder or Builder-style standalone activity, read the [Builder-style activity baseline](STYLE-GUIDE.md#builder-style-activity-baseline) and identify the shared stylesheet/markup owners before editing. Document intentional exceptions in the app README. Compare against a current regular Builder with the same workspace roles, not the homepage, Basic Mode, or a screenshot of an old build.
+
+In a real browser, verify and report each of these with a populated activity in each relevant mode:
+
+- **Navigation:** compare computed font stack, title size/weight/tracking, row padding and height, logo and control targets. Check textbook context at 739/740px, and actual wrapping/focus in both interface languages and with enlarged text.
+- **App footer and action rows:** force overflow in the activity and independently in each pane. Check the nav and copyright positions before and after scrolling on both tablet and phone. Check that panel headers and action rows stay outside their own scrolling bodies, and do not jump with long feedback, hidden/visible controls, or content changes within the same state.
+- **Target text:** check both the above-stage prompt and the populated Listen text for size, line height, wrapping, English content in both UI languages, and usable audio controls even when collapsed. Check an actual long prompt or clue; do not judge from the empty state.
+- **Workspace:** inspect iPad landscape (e.g. 1133×744), iPad portrait (768×1024), short landscape (include ≤380px high), and a narrow phone (320–390px). In each, verify stage proportions, panel alignment and scroll ownership, 44px targets, and reachable last controls without horizontal overflow. Include one enlarged-text run and verify focus/keyboard scrolling.
+- Record the entrypoint, viewports, findings and any exceptions in the app notes. If a browser check can’t run, report it as unverified, not as a source or logic test pass. Physical iPad Safari touch, VoiceOver and audible playback are separate checks.
 
 ## Applet inventory and current shared coverage
 
@@ -398,7 +411,7 @@ For shared changes, run `node tests/check-profile-browser.cjs` (Playwright, opti
 
 ## App page overflow rollout
 
-Keep activity headers outside content scroll regions. Builders and POST use the shared app-shell.css contract in STYLE-GUIDE.md; My Blog and Journal already own separate header/panel shells. Most classroom-sized workspaces fit, while narrow/short screens and enlarged content retain intentional scrolling. Future app content and footers belong in the named data-site-scroll region; shared copyright targets it automatically. Preserve Builder Jump behavior through nested scroll events. Do not hide necessary content or move artwork geometry into the shell.
+Keep activity headers outside content scroll regions. Builders and POST use the shared app-shell.css contract in STYLE-GUIDE.md; My Blog and Journal already own separate header/panel shells. Most classroom-sized workspaces fit, while narrow/short screens and enlarged content retain intentional scrolling. Put activity content in the named `data-site-scroll` region. New and restyled Builder-style shells use the [anchored copyright baseline](STYLE-GUIDE.md#builder-style-activity-baseline); existing in-flow footers are a compatibility exception until migrated. Preserve Builder Jump behavior through nested scroll events. Do not hide necessary content or move artwork geometry into the shell.
 
 After changing the shell, inspect all seven production applets and Lab, plus all four Blog/Journal consumers for global scrollbar regressions. Run tests/check-app-scroll-browser.cjs and the applicable existing workspace/geometry, jump, fullscreen and export checks; refresh/check asset hashes. Publish shared shell/styles and all opted-in entrypoints together only when requested. The old apps/mytown redirect is not a shell consumer.
 

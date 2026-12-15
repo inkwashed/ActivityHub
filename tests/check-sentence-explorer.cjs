@@ -749,6 +749,70 @@ assert.deepEqual(checkTree(whQuestion, analyze(whQuestion).structure), [
 assert.deepEqual(Array.from(analyze(whQuestion).issues), []);
 assert.ok(analyze('I know who she slept.').issues.includes('unmarked'));
 
+const relativeThat = analyze('The book that the teacher borrowed is funny.').wordClasses.find(word => word.text === 'that');
+const contentThat = analyze('I think that she likes music.').wordClasses.find(word => word.text === 'that');
+const objectThat = analyze('He did that.').wordClasses.find(word => word.text === 'that');
+assert.equal(relativeThat.relative, true);
+assert.equal(contentThat.clauseMarker, true);
+assert.ok(!objectThat.relative && !objectThat.clauseMarker);
+
+const worthReading = analyze('The book wasn’t worth reading.').structure.at(-1);
+assert.equal(worthReading.worth, true);
+assert.deepEqual(checkTree('The book wasn’t worth reading.', [worthReading]), [
+  ['complement', 'worth reading', [['ing-clause', 'reading', [['verb', 'reading']]]]]
+]);
+
+const negativeForms = [
+  ['ca', 'can', 'read.', true], ['could', 'could', 'read.', true],
+  ['might', 'might', 'leave.', true], ['must', 'must', 'leave.', true],
+  ['sha', 'shall', 'go.', true], ['should', 'should', 'leave.', true],
+  ['wo', 'will', 'leave.', true], ['would', 'would', 'leave.', true],
+  ['do', 'do', 'read.'], ['does', 'does', 'read.'], ['did', 'did', 'read.'],
+  ['has', 'has', 'eaten.'], ['have', 'have', 'eaten.'], ['had', 'had', 'eaten.'],
+  ['is', 'is', 'ready.'], ['are', 'are', 'ready.'],
+  ['was', 'was', 'ready.'], ['were', 'were', 'ready.']
+];
+for (const apostrophe of ["'", '’']) {
+  for (const [stem, base, ending, modal = false] of negativeForms) {
+    const contracted = stem + 'n' + apostrophe + 't';
+    const sentence = 'They ' + contracted + ' ' + ending;
+    const result = analyze(sentence);
+    assert.deepEqual(Array.from(result.issues), [], sentence);
+    const mark = result.wordClasses.find(word => word.text === contracted);
+    assert.equal(sentence.slice(mark.start, mark.end), contracted, sentence);
+    assert.equal(mark.negative, true, sentence);
+    assert.equal(mark.modal, modal, sentence);
+    assert.equal(mark.expansion, base === 'can' ? 'cannot' : base + ' not', sentence);
+    assert.equal(mark.role, /^(is|are|was|were)$/.test(base) ? 'verb' : 'auxiliary', sentence);
+  }
+  const expandedHave = analyze('We' + apostrophe + 've not finished.');
+  assert.deepEqual(Array.from(expandedHave.issues), []);
+  assert.equal(expandedHave.wordClasses[1].expansion, 'have');
+  assert.equal(expandedHave.wordClasses[2].role, 'negation');
+}
+const cannot = analyze('We cannot be late.');
+assert.deepEqual(Array.from(cannot.issues), []);
+assert.equal(cannot.wordClasses[1].text, 'cannot');
+assert.equal(cannot.wordClasses[1].modal, true);
+assert.equal(cannot.wordClasses[1].negative, true);
+
+for (const [sentence, subject] of [
+  ['There’s no problem.', 'no problem'],
+  ["There's been a problem.", 'a problem'],
+  ['Isn’t there a problem?', 'a problem'],
+  ['Hasn’t there been a problem?', 'a problem'],
+  ['Are there not any books?', 'any books']
+]) {
+  const result = analyze(sentence);
+  assert.deepEqual(Array.from(result.issues), [], sentence);
+  assert.ok(result.structure.some(mark => mark.role === 'existential-marker' && /^there$/i.test(mark.text)), sentence);
+  assert.ok(result.structure.some(mark => mark.role === 'subject' && mark.text === subject), sentence);
+}
+const possessiveAndNegative = analyze('The dog’s legs aren’t long.');
+assert.deepEqual(Array.from(possessiveAndNegative.issues), []);
+assert.equal(possessiveAndNegative.wordClasses.find(word => word.text === '’s').role, 'possessive-marker');
+assert.equal(possessiveAndNegative.wordClasses.find(word => word.text === 'aren’t').negative, true);
+
 const egg = analyze('El Psy Kongroo.');
 assert.equal(egg.easterEgg, true);
 assert.equal(egg.issues.length + egg.structure.length + egg.wordClasses.length, 0);

@@ -26,7 +26,7 @@
     return null;
   }
   const nouns = words('apple bag ball banana baseball basketball bear bed bicycle bike bird boat book box boy bread breakfast brother bus cake camera card car cat chair child city class classroom clock coat computer cookie cup dad desk dinner doctor dog door egg elephant eye family farm father fish flower food friend frog game garden girl glass hat home horse house ice island jacket juice key kitchen lake lamp language lesson library lunch map market milk mom money morning mother mountain movie music name night notebook nurse office orange paper park pen pencil picture pizza place plant plate playground pond present rabbit radio rain rice river road room salad sandwich school sea shirt shop sister snow soccer song soup station store street student table teacher team telescope tennis time toy train tree umbrella village wall water window woman man word zoo air homework work people children men women mice feet teeth news scissors');
-  words('comic ear fan giraffe member painting part performance piece pool preschool tongue').forEach(noun => nouns.add(noun));
+  words('comic ear fan giraffe leg member painting part performance piece pool preschool tongue').forEach(noun => nouns.add(noun));
   const ofComplementHeads = words('fan fans friend friends member members part parts piece pieces group groups');
   const bareNouns = words('air baseball basketball bread breakfast dinner fish food homework ice juice lunch milk money music news paper pizza rain rice salad scissors snow soccer soup tennis water work people children men women mice feet teeth');
   const barePlaces = words('home school work');
@@ -142,7 +142,7 @@
   const compoundPrepositions = ['in front of', 'next to', 'out of', 'across from'].map(phrase => phrase.split(' '));
   const movementPlaces = words('across along around from into onto through to');
   const ambiguousAdverbs = words('back fast hard outside');
-  const modals = words('can could may might must should will would');
+  const modals = words('can could may might must shall should will would');
   const finiteBe = words('am is are was were');
   const be = words('am is are was were be been being');
   const have = words('have has had');
@@ -165,9 +165,9 @@
     ['of', words('afraid tired proud scared')], ['about', words('excited nervous worried')]
   ]);
   const negativeAuxiliaries = Object.assign(Object.create(null), {
-    "can't": 'can', "couldn't": 'could', "didn't": 'did', "doesn't": 'does', "don't": 'do',
+    "can't": 'can', cannot: 'can', "couldn't": 'could', "didn't": 'did', "doesn't": 'does', "don't": 'do',
     "hasn't": 'has', "haven't": 'have', "hadn't": 'had', "isn't": 'is', "aren't": 'are',
-    "mustn't": 'must', "shouldn't": 'should', "wasn't": 'was', "weren't": 'were',
+    "mightn't": 'might', "mustn't": 'must', "shan't": 'shall', "shouldn't": 'should', "wasn't": 'was', "weren't": 'were',
     "won't": 'will', "wouldn't": 'would'
   });
 
@@ -318,15 +318,17 @@
     while ((match = pattern.exec(text))) {
       const raw = match[0];
       const word = raw.toLowerCase();
-      const ending = word.match(/['’](s|re|m|d|ll)$/)?.[1] ?? (/[s]['’]$/.test(word) ? '' : undefined);
+      const ending = word.match(/['’](s|re|m|d|ll|ve)$/)?.[1] ?? (/[s]['’]$/.test(word) ? '' : undefined);
       const suffixLength = ending === undefined ? 0 : ending.length + 1;
       const base = suffixLength ? word.slice(0, -suffixLength) : word;
-      const beEnding = (ending === 're' && /^(we|you|they)$/.test(base)) || (ending === 'm' && base === 'i');
+      const beEnding = (ending === 're' && (/^(we|you|they|there)$/.test(base) || whAdverbs.has(base))) ||
+        (ending === 'm' && base === 'i');
+      const haveEnding = ending === 've' && /^(i|you|we|they)$/.test(base);
       const sEnding = ending === 's' && base !== 'let' &&
-          (subjects.has(base) || demonstratives.has(base) || whPronouns.has(base) || whAdverbs.has(base) ||
+          (subjects.has(base) || demonstratives.has(base) || base === 'there' || whPronouns.has(base) || whAdverbs.has(base) ||
            nouns.has(base) || /^[A-Z]/.test(raw));
       const modalEnding = /^(d|ll)$/.test(ending) && (subjects.has(base) || demonstratives.has(base) || nouns.has(base) || /^[A-Z]/.test(raw));
-      if (beEnding || sEnding || modalEnding || (ending === '' && pluralNouns.has(base))) {
+      if (beEnding || haveEnding || sEnding || modalEnding || (ending === '' && pluralNouns.has(base))) {
         const seam = pattern.lastIndex - suffixLength;
         tokens.push({ word: base, start: match.index, end: seam, text: raw.slice(0, -suffixLength) });
         tokens.push({ word: "'" + ending, start: seam, end: pattern.lastIndex, text: raw.slice(-suffixLength), joined: true });
@@ -531,6 +533,7 @@
     function contractedAuxiliary(index, limit) {
       if (word(index) === "'re") return 'are';
       if (word(index) === "'m") return 'am';
+      if (word(index) === "'ve") return 'have';
       if (word(index) === "'ll") return 'will';
       const main = skipVerbAdverbs(index + 1, limit);
       const value = word(main);
@@ -616,7 +619,7 @@
           mark.modal = role === 'auxiliary' && modals.has(tokens[index].joined ? verb.expansion : normalizedAuxiliary(index));
           mark.linking = role === 'verb' && isLinkingVerb(verb.kind) && !verb.passive;
           if (tokens[index].joined) mark.expansion = verb.expansion;
-          if (mark.negative) {
+          if (mark.negative && word(index) !== 'cannot') {
             const auxiliary = normalizedAuxiliary(index);
             const expansion = auxiliary === 'can' ? 'cannot' : auxiliary + ' not';
             mark.expansion = /^[A-Z]/.test(mark.text) ? expansion[0].toUpperCase() + expansion.slice(1) : expansion;
@@ -785,6 +788,7 @@
       details.push(span(head, action, 'adjective', referent));
       const mark = span(start, clause.end, 'complement');
       mark.describesSubject = true;
+      mark.worth = true;
       mark.children = [clause.mark];
       return { mark, end: clause.end };
     }
@@ -860,7 +864,7 @@
           bare: !overtSubject, finite: true, elidedObject: !!overtSubject, nested: true
         });
         if (inner && inner.end === end && issues.length === saved[2]) {
-          const marker = span(start, start + 1, 'pronoun');
+          const marker = Object.assign(span(start, start + 1, 'pronoun'), { relative: true });
           wordClasses.push(marker);
           const children = overtSubject ? inner.marks : [span(start, start + 1, 'subject'), ...inner.marks];
           return { mark: Object.assign(span(start, end, 'relative-clause'), { children }), end };
@@ -921,6 +925,11 @@
         mark.modal = mark.role === 'auxiliary' && modals.has(normalizedAuxiliary(helper));
         mark.expansion = options.invertedExpansion;
         marks.push(mark);
+        if (options.existential) {
+          const there = span(start - 1, start, 'existential-marker');
+          marks.push(there);
+          wordClasses.push(there);
+        }
       }
       if (subject) {
         const subjectMark = span(start, verbStart, 'subject');
@@ -1017,7 +1026,9 @@
               marks.push(tail.mark);
               index = tail.end;
             } else {
-              if (contentStart !== index) wordClasses.push(span(index, contentStart, 'conjunction'));
+              if (contentStart !== index) {
+                wordClasses.push(Object.assign(span(index, contentStart, 'conjunction'), { clauseMarker: true }));
+              }
               marks.push(Object.assign(span(index, content.end, 'content-clause'), { children: content.marks }));
               index = content.end;
               gap = content.gap;
@@ -1155,9 +1166,11 @@
         const nominal = whPronouns.has(first) || quantity;
         const copula = finiteBe.has(auxiliary);
         const frontObject = nominal && !(quantity && !whPhrase && copula) && (whPhrase || { end: head, head: 0, headRole: 'pronoun' });
-        const clause = parseClause(head + 1, limit, {
+        const existential = (!questionWord || !nominal) && word(head + 1) === 'there' &&
+          (finiteBe.has(auxiliary) || (have.has(auxiliary) && word(head + 2) === 'been'));
+        const clause = parseClause(head + (existential ? 2 : 1), limit, {
           inverted: head, invertedExpansion: expansion, frontObject, frontComplement: (nominal || degree) && copula,
-          placeQuestion: first === 'where', nested: true
+          placeQuestion: first === 'where', nested: true, bare: existential, existential
         });
         if (clause) {
           if (questionWord) {
@@ -1199,7 +1212,8 @@
     const beginning = word(0);
     const suggestion = /^let['’]s$/.test(beginning);
     const please = beginning === 'please';
-    const existential = beginning === 'there' && finiteBe.has(normalizedAuxiliary(1));
+    const thereAux = beginning === 'there' && (tokens[1]?.joined ? contractedAuxiliary(1, limit) : normalizedAuxiliary(1));
+    const existential = finiteBe.has(thereAux) || (have.has(thereAux) && word(skipVerbAdverbs(2, limit)) === 'been');
     const initialAux = normalizedAuxiliary(0);
     const possibleInversion = auxiliaries.has(initialAux) && nounPhrase(1, true, false);
     const invertedOrder = possibleInversion &&

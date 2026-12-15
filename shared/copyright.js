@@ -7,5 +7,6 @@
   notice.dataset.i18n = 'Let’s EiGo! © 2026 letseigo.com · All rights reserved.';
   notice.textContent = notice.dataset.i18n;
   footer.append(notice);
-  (document.querySelector('[data-site-scroll]') || document.body).append(footer);
+  const scroller = document.body.hasAttribute('data-anchored-copyright') ? null : document.querySelector('[data-site-scroll]');
+  (scroller || document.body).append(footer);
 })();

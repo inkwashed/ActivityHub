@@ -8,3 +8,7 @@ body[data-app-shell]>header{width:100%;box-sizing:border-box}
 @media(max-width:739px),(max-height:380px){
  body.ah-builder[data-app-shell]>.app-scroll{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 }
+
+/* The copyright stays in view while the workspace owns its own scrolling. */
+body[data-app-shell][data-anchored-copyright]{grid-template-rows:auto minmax(0,1fr) auto}
+body[data-app-shell][data-anchored-copyright]>.ah-copyright{max-height:15svh;overflow:auto}

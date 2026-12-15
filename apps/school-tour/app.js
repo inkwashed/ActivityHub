@@ -11,6 +11,8 @@
   const activity = document.querySelector('.workspace');
   const map = document.querySelector('.map');
   const side = document.querySelector('.side');
+  const heading = document.querySelector('.activity-heading');
+  const setListenCollapsed = BuilderListenCollapse(activity, document.querySelector('.listen-heading'), get('listen-text'));
   const stacked = matchMedia('(max-width: 739px)');
   const modeButtons = document.querySelectorAll('button[data-mode]');
   const audioButtons = document.querySelectorAll('button[data-audio]');
@@ -40,6 +42,7 @@
       const floor = document.createElement('section');
       floor.className = 'area';
       const heading = document.createElement('h3');
+      heading.className = 'sr-only';
       heading.id = `area-${index}`;
       heading.dataset.i18n = area;
       heading.textContent = t(area);
@@ -126,6 +129,7 @@
   function renderQuiz() {
     detective.hidden = mode !== 'quiz';
     next.hidden = mode !== 'quiz' || (!solved && !finished);
+    get('explore-actions').hidden = next.hidden;
     if (mode !== 'quiz') return;
     const room = currentQuestion();
     get('question').hidden = finished;
@@ -138,7 +142,7 @@
 
   function updateOrder() {
     const first = mode === 'quiz' ? side : map;
-    if (activity.firstElementChild !== first) activity.prepend(first);
+    if (heading.nextElementSibling !== first) heading.after(first);
   }
 
   function render() {
@@ -151,9 +155,11 @@
     renderMap();
     renderDetail();
     renderQuiz();
+    get('clue').hidden = mode !== 'quiz' || finished;
+    get('model').hidden = detail.hidden;
     for (const button of audioButtons) {
       const room = button.dataset.audio === 'model' ? currentDetail() : currentQuestion();
-      button.hidden = !room?.audio[button.dataset.audio];
+      button.hidden = !room?.audio[button.dataset.audio] || (button.dataset.audio === 'clue' && finished);
     }
   }
 
@@ -206,6 +212,7 @@
     if (mode === button.dataset.mode) return;
     stopAudio();
     mode = button.dataset.mode;
+    if (mode === 'quiz') setListenCollapsed(false);
     if (mode === 'quiz' && !round.length) startRound();
     render();
   }));

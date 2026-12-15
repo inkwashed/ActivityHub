@@ -1,6 +1,6 @@
 // Rooms appear in catalog order within each area. All lesson language stays in English.
 window.SchoolTour = (() => {
-  const mediaVersion = '3f94402cbd51';
+  const mediaVersion = 'fcec5872c76e';
   const asset = path => `${path}?v=${mediaVersion}`;
   const areas = ['Second floor', 'First floor', 'Front offices', 'Grounds & annex'];
   const rooms = [
@@ -12,9 +12,9 @@ window.SchoolTour = (() => {
     ['science', 'science room', 1, 'We can do experiments.', 'We look at tiny things with a microscope.', 'microscope'],
     ['cooking', 'cooking room', 1, 'We can cook food.', 'We use a stove to make food.', 'pot'],
     ['lunch', 'lunch room', 1, 'We can eat lunch here.', 'We eat together at the long tables.', 'lunch tray'],
-    ['nurse', 'school nurse’s office', 2, 'We can rest here when we feel sick.', 'If we feel sick, we can lie down on a bed here.', 'bed'],
+    ['nurse', 'nurse’s office', 2, 'We can rest here when we feel sick.', 'If we feel sick, we can lie down on a bed here.', 'bed'],
     ['teachers', 'teachers’ office', 2, 'Teachers work at their desks here.', 'Teachers sit together to plan their lessons.', 'lesson notebook'],
-    ['principal', 'school principal’s office', 2, 'Our principal meets visitors here.', 'The head of our school meets visitors here.', 'visitor chair'],
+    ['principal', 'principal’s office', 2, 'Our principal meets visitors here.', 'The head of our school meets visitors here.', 'visitor chair'],
     ['office', 'school office', 2, 'School staff help visitors here.', 'Visitors stop at the window to get a pass.', 'visitor pass'],
     ['entrance', 'entrance', 3, 'We change our shoes here.', 'We put our outdoor shoes in cubbies here.', 'indoor shoes'],
     ['restroom', 'restroom', 3, 'We can wash our hands here.', 'There are toilets and sinks here.', 'sink'],

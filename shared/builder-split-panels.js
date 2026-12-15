@@ -18,6 +18,7 @@ window.BuilderListenCollapse=(root,listen,sentence)=>{
  setCollapsed(true);
  toggle.onclick=()=>setCollapsed(!sentence.hidden);
  listen.append(toggle);
+ return setCollapsed;
 };
 
 (() => {

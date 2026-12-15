@@ -97,6 +97,17 @@ async function verify(browser, origin) {
 
     assert.equal(await page.locator('[data-room]').count(), 16);
     assert.equal(await text('#model p:first-child'), 'This is the library.');
+    const listenToggle = page.locator('.builder-listen-toggle');
+    const listenText = page.locator('#listen-text');
+    const explore = page.locator('.explore-panel');
+    const collapsedHeight = (await explore.boundingBox()).height;
+    assert.equal(await listenText.isVisible(), false);
+    assert.equal(await page.locator('[data-audio="model"]').isVisible(), true);
+    await listenToggle.click();
+    assert.equal(await listenText.isVisible(), true);
+    assert.ok((await explore.boundingBox()).height < collapsedHeight);
+    await listenToggle.click();
+    assert.equal(await listenText.isVisible(), false);
     await room('library').focus();
     assert.equal(await room('library').evaluate(button => getComputedStyle(button).outlineStyle), 'solid');
     await page.keyboard.press('Enter');
@@ -112,6 +123,7 @@ async function verify(browser, origin) {
     assert.equal(await page.locator('[data-room][aria-pressed="true"]').count(), 0);
     assert.equal(await shown('#detail'), false);
     assert.equal(await text('#clue'), expected[0][1]);
+    assert.equal(await shown('#clue'), true);
     await play('clue', 'library');
     await page.locator('#hint-toggle').click();
     assert.equal(await page.locator('#hint').getAttribute('alt'), '');

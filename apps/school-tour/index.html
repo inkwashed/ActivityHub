@@ -7,26 +7,28 @@
   <script src="../../shared/app-startup.js?v=2e417d123a2d"></script><script src="../../shared/theme.js?v=2608f49a27f9"></script>
   <link rel="icon" href="art/library-hint.webp">
   <link rel="stylesheet" href="../../shared/tokens.css?v=f6b2d30b83a9">
-  <link rel="stylesheet" href="styles.css?v=fcc323831f0a">
+  <link rel="stylesheet" href="styles.css?v=524ac93a1701">
+  <link rel="stylesheet" href="../../shared/builder-layout.css?v=0ca328d3e63a">
   <link rel="stylesheet" href="../../shared/controls.css?v=eebed1ed4960">
-  <link rel="stylesheet" href="../../shared/work-files.css?v=6d933872bfb7"><link rel="stylesheet" href="../../shared/app-shell.css?v=0cc10f83f5e7">
+  <link rel="stylesheet" href="../../shared/work-files.css?v=6d933872bfb7"><link rel="stylesheet" href="../../shared/app-shell.css?v=87cecd686b6f">
   <script defer src="../../shared/i18n.js?v=dfcdbf06d2f6"></script>
   <script defer src="../../shared/ui-ja.js?v=e2bd38eac0ee"></script>
   <script defer src="../../shared/language-dialog.js?v=3104c801fc43"></script>
   <script defer src="../../shared/local-links.js?v=0040b3f45d65"></script>
-  <script defer src="../../shared/copyright.js?v=9e2657db7b93"></script>
-  <script defer src="rooms.js?v=85f1773e18fe"></script>
-  <script defer src="ui-ja.js?v=55498f0159ed"></script>
-  <script defer src="app.js?v=c7c23113dde3"></script>
+  <script defer src="../../shared/copyright.js?v=a0164f954119"></script>
+  <script defer src="rooms.js?v=b53e05165333"></script>
+  <script defer src="ui-ja.js?v=40d256ffc362"></script>
+  <script defer src="../../shared/builder-split-panels.js?v=5c9eb653441c"></script>
+  <script defer src="app.js?v=a4aabbe6c00c"></script>
 <script defer src="../../shared/work-files.js?v=ea1f6111c853"></script></head>
-<body data-startup-app data-app-shell>
+<body class="ah-builder school-tour" data-startup-app data-app-shell data-anchored-copyright>
   <header>
     <div class="brand">
-      <a class="ah-button ah-button-icon" href="../../#lets-try-2" aria-label="Back to textbook activities" data-i18n-aria-label="Back to textbook activities">
+      <a class="icon-button back-button ah-button ah-button-icon" href="../../#lets-try-2" aria-label="Back to textbook activities" data-i18n-aria-label="Back to textbook activities">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
       </a>
-      <img src="art/library-hint.webp" width="34" height="34" alt="">
-      <a class="ah-app-title" href="index.html" lang="en">School Tour</a>
+      <img class="site-logo" src="art/library-hint.webp" width="30" height="30" alt="">
+      <a class="ah-app-title" href="index.html" lang="en">SCHOOL TOUR</a>
     </div>
     <div class="header-actions">
       <button id="language" class="ah-button ah-button-icon" type="button" aria-label="Language settings" data-i18n-aria-label="Language settings" aria-haspopup="dialog" aria-controls="language-dialog"><img src="../../shared/icons/language.svg?v=dffd4d6da96f" alt=""></button>
@@ -35,68 +37,83 @@
   </header>
   <div class="app-scroll" data-site-scroll role="region" aria-label="Activity content" data-i18n-aria-label="Activity content" tabindex="0">
     <main>
-      <div class="activity-heading">
-        <h1 lang="en">This is my favorite place.</h1>
-        <div class="ah-selector-tray" role="group" aria-label="Activity mode" data-i18n-aria-label="Activity mode">
-          <button class="ah-button" type="button" data-mode="learn" aria-pressed="true" data-i18n="LEARN">LEARN</button>
-          <button class="ah-button" type="button" data-mode="quiz" aria-pressed="false" data-i18n="QUIZ">QUIZ</button>
-        </div>
-      </div>
       <div class="workspace" data-mode="learn">
-        <section class="map panel" aria-labelledby="map-title">
-          <div class="map-heading">
+        <div class="heading activity-heading">
+          <h1 class="sr-only">School Tour</h1>
+          <p class="question" lang="en">This is my favorite place.</p>
+        </div>
+        <section class="map panel" aria-labelledby="map-title" tabindex="0">
+          <div class="sr-only">
             <h2 id="map-title" data-i18n="School map">School map</h2>
             <p id="map-instructions" data-i18n="Tap a place to explore.">Tap a place to explore.</p>
           </div>
           <div id="campus"></div>
         </section>
         <div class="side">
-          <section id="detective" class="panel" aria-labelledby="detective-title" hidden>
+          <section class="panel explore-panel" aria-labelledby="explore-title">
             <div class="panel-heading">
-              <h2 id="detective-title" tabindex="-1" data-i18n="School Detective">School Detective</h2>
-              <p id="progress"></p>
-            </div>
-            <div id="question">
-              <div class="prompt">
-                <p id="clue" lang="en"></p>
-                <button class="ah-button ah-button-secondary" type="button" data-audio="clue" aria-label="Listen to the clue" data-i18n-aria-label="Listen to the clue">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 6 8H3v8h3l5 4zM15 8q4 4 0 8m3-11q6 7 0 14"/></svg>
-                  <span data-i18n="Listen">Listen</span>
-                </button>
-              </div>
-              <div class="hint-row">
-                <button id="hint-toggle" class="ah-button" type="button" aria-pressed="false" aria-controls="hint" data-i18n="Picture hint">Picture hint</button>
-                <img id="hint" width="72" height="72" alt="" hidden>
+              <h2 id="explore-title" data-i18n="Explore">Explore</h2>
+              <div class="ah-selector-tray" role="group" aria-label="Activity mode" data-i18n-aria-label="Activity mode">
+                <button class="ah-button" type="button" data-mode="learn" aria-pressed="true" data-i18n="LEARN">LEARN</button>
+                <button class="ah-button" type="button" data-mode="quiz" aria-pressed="false" data-i18n="QUIZ">QUIZ</button>
               </div>
             </div>
-            <p id="feedback" role="status"></p>
+            <div class="panel-body explore-body" tabindex="0" role="region" aria-labelledby="explore-title">
+              <section id="detective" aria-labelledby="detective-title" hidden>
+                <div class="section-heading">
+                  <h2 id="detective-title" tabindex="-1" data-i18n="School Detective">School Detective</h2>
+                  <p id="progress"></p>
+                </div>
+                <div class="section-body">
+                  <div id="question">
+                    <div class="hint-row">
+                      <button id="hint-toggle" class="ah-button" type="button" aria-pressed="false" aria-controls="hint" data-i18n="Picture hint">Picture hint</button>
+                      <img id="hint" width="72" height="72" alt="" hidden>
+                    </div>
+                  </div>
+                  <p id="feedback" role="status"></p>
+                </div>
+              </section>
+              <section id="detail" aria-labelledby="room-title">
+                <div class="section-heading">
+                  <h2 id="room-title" tabindex="-1" lang="en"></h2>
+                  <button id="back-to-room" class="ah-button" type="button" data-i18n="Back to map">Back to map</button>
+                </div>
+                <div class="section-body">
+                  <img id="scene" alt="" width="480" height="220">
+                  <div id="favorite-area">
+                    <button id="favorite" class="ah-button" type="button" aria-pressed="false">
+                      <span id="favorite-icon" aria-hidden="true">☆</span><span data-i18n="My favorite">My favorite</span>
+                    </button>
+                    <div id="partner" hidden>
+                      <h3 data-i18n="Point and talk with a partner">Point and talk with a partner</h3>
+                      <p lang="en">“What’s your favorite place?”</p>
+                      <p id="partner-answer" lang="en"></p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div id="explore-actions" class="panel-actions" hidden>
+              <button id="next" class="ah-button ah-button-secondary" type="button" hidden></button>
+            </div>
           </section>
-          <section id="detail" class="panel" aria-labelledby="room-title">
-            <div class="panel-heading">
-              <h2 id="room-title" tabindex="-1" lang="en"></h2>
-              <button id="back-to-room" class="ah-button" type="button" data-i18n="Back to map">Back to map</button>
-            </div>
-            <img id="scene" alt="" width="480" height="220">
-            <div class="prompt">
-              <div id="model" lang="en"><p></p><p></p></div>
-              <button class="ah-button ah-button-secondary" type="button" data-audio="model" aria-label="Listen to the model" data-i18n-aria-label="Listen to the model">
+          <section class="panel listen-panel" aria-labelledby="listen-title">
+            <div class="panel-heading listen-heading">
+              <h2 id="listen-title" data-i18n="Listen">Listen</h2>
+              <button class="ah-button ah-button-icon" type="button" data-audio="clue" aria-label="Listen to the clue" data-i18n-aria-label="Listen to the clue">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 6 8H3v8h3l5 4zM15 8q4 4 0 8m3-11q6 7 0 14"/></svg>
-                <span data-i18n="Listen">Listen</span>
+              </button>
+              <button class="ah-button ah-button-icon" type="button" data-audio="model" aria-label="Listen to the model" data-i18n-aria-label="Listen to the model">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 6 8H3v8h3l5 4zM15 8q4 4 0 8m3-11q6 7 0 14"/></svg>
               </button>
             </div>
-            <div id="favorite-area">
-              <button id="favorite" class="ah-button" type="button" aria-pressed="false">
-                <span id="favorite-icon" aria-hidden="true">☆</span><span data-i18n="My favorite">My favorite</span>
-              </button>
-              <div id="partner" hidden>
-                <h3 data-i18n="Point and talk with a partner">Point and talk with a partner</h3>
-                <p lang="en">“What’s your favorite place?”</p>
-                <p id="partner-answer" lang="en"></p>
-              </div>
+            <div class="panel-body listen-body" id="listen-text" tabindex="0" role="region" aria-labelledby="listen-title" hidden>
+              <p id="clue" lang="en"></p>
+              <div id="model" lang="en"><p></p><p></p></div>
             </div>
+            <p id="audio-status" role="status"></p>
           </section>
-          <button id="next" class="ah-button ah-button-secondary" type="button" hidden></button>
-          <p id="audio-status" role="status"></p>
         </div>
       </div>
     </main>

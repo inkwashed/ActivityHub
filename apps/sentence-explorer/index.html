@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../../shared/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="../../shared/tokens.css?v=f6b2d30b83a9">
-  <link rel="stylesheet" href="styles.css?v=b5e52b3f1bc2">
+  <link rel="stylesheet" href="styles.css?v=8d965883e7bf">
   <link rel="stylesheet" href="../../shared/controls.css?v=eebed1ed4960">
   <link rel="stylesheet" href="../../shared/page-qr.css?v=a68fbbb331bb">
   <link rel="stylesheet" href="../../shared/profile.css?v=4d21c47f4ffe">
@@ -25,11 +25,11 @@
   <script defer src="../avatar/svg-art.js?v=fd72dbaac395"></script>
   <script defer src="../../shared/achievements.js?v=88689b95bbd7"></script>
   <script defer src="../../shared/profile.js?v=24fe2712c28b"></script>
-  <script defer src="ui-ja.js?v=d8f736d68a34"></script>
-  <script defer src="analyzer.js?v=3103c42f4a02"></script>
+  <script defer src="ui-ja.js?v=0ebd628e23b5"></script>
+  <script defer src="analyzer.js?v=4bd395233f3b"></script>
   <script defer src="../../shared/builder-photo.js?v=2dd608f0b71b"></script>
   <script defer src="diagram-image.js?v=9c0c145b263b"></script>
-  <script defer src="app.js?v=ee46fc3631ab"></script>
+  <script defer src="app.js?v=adb654d8917e"></script>
   <script defer src="../../shared/copyright.js?v=9e2657db7b93"></script>
 </head>
 <body data-app-shell>
@@ -76,10 +76,15 @@
               <h2 id="result-title" data-i18n="Your diagram">Your diagram</h2>
               <span class="stale" id="stale" data-i18n="Out of date" hidden>Out of date</span>
             </div>
-            <div class="ah-selector-tray views" id="diagram-views" data-view-pending data-storage-key="letseigo.sentence-explorer.view" role="group" aria-label="Diagram view" data-i18n-aria-label="Diagram view">
-              <button class="ah-button" type="button" data-view="structure" aria-pressed="true" data-i18n="Structure">Structure</button>
-              <button class="ah-button" type="button" data-view="words" aria-pressed="false" data-i18n="Words">Words</button>
-              <button class="ah-button" type="button" data-view="both" aria-pressed="false" data-i18n="Both">Both</button>
+            <div class="diagram-controls">
+              <div class="ah-selector-tray views" id="diagram-views" data-view-pending data-storage-key="letseigo.sentence-explorer.view" role="group" aria-label="Diagram view" data-i18n-aria-label="Diagram view">
+                <button class="ah-button" type="button" data-view="structure" aria-pressed="true" data-i18n="Structure">Structure</button>
+                <button class="ah-button" type="button" data-view="words" aria-pressed="false" data-i18n="Words">Words</button>
+                <button class="ah-button" type="button" data-view="both" aria-pressed="false" data-i18n="Both">Both</button>
+              </div>
+              <button class="ah-button ah-button-icon" id="diagram-filter" type="button" aria-haspopup="dialog" aria-controls="diagram-filter-dialog" aria-label="Diagram filters" data-i18n-aria-label="Diagram filters" title="Diagram filters" data-i18n-title="Diagram filters">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16l-6.5 7v5l-3 1.5V13Z"/></svg>
+              </button>
             </div>
             <script>
               // Restore the selector while parsing, before the deferred app scripts run.
@@ -101,6 +106,7 @@
           <p id="result-status" class="muted" role="status" aria-atomic="true"></p>
           <div id="diagram" class="diagram" lang="en" hidden></div>
           <p id="notes" class="notes" role="status" aria-atomic="true" hidden></p>
+          <div id="phrase-detail" hidden></div>
           <ul id="issues" class="issues" hidden></ul>
         </section>
       </div>
@@ -133,6 +139,22 @@
     </main>
   </div>
 
+  <dialog class="ah-dialog" id="diagram-filter-dialog" aria-labelledby="diagram-filter-title">
+    <div class="dialog-heading">
+      <h2 id="diagram-filter-title" data-i18n="Diagram filters">Diagram filters</h2>
+      <button type="button" class="dialog-close ah-button ah-button-icon" aria-label="Close diagram filters" data-i18n-aria-label="Close diagram filters">×</button>
+    </div>
+    <p data-i18n="Filters apply to the selected view and the saved image.">Filters apply to the selected view and the saved image.</p>
+    <div class="filter-presets" role="group" aria-label="Filter presets" data-i18n-aria-label="Filter presets">
+      <button type="button" class="ah-button ah-button-secondary" data-preset="core" aria-pressed="false" data-i18n="Core sentence">Core sentence</button>
+      <button type="button" class="ah-button ah-button-secondary" data-preset="structure" aria-pressed="false" data-i18n="Detailed structure">Detailed structure</button>
+      <button type="button" class="ah-button ah-button-secondary" data-preset="all" aria-pressed="true" data-i18n="All details">All details</button>
+    </div>
+    <details class="filter-customize">
+      <summary data-i18n="Customize">Customize</summary>
+      <div id="diagram-filter-options"></div>
+    </details>
+  </dialog>
   <dialog class="ah-dialog" id="language-dialog" aria-labelledby="language-title">
     <div class="dialog-heading">
       <h2 id="language-title" data-i18n="Language">Language</h2>
