@@ -7,22 +7,22 @@ const { pathToFileURL } = require('node:url');
 const { runInNewContext } = require('node:vm');
 
 const expected = [
-  ['library', 'We can read books here.'],
-  ['classroom', 'We sit at our own desks and study together.'],
-  ['computer', 'Everyone can use a computer here.'],
-  ['music', 'We can sing and play the piano here.'],
-  ['art', 'We use brushes and paint to make pictures.'],
-  ['science', 'We look at tiny things with a microscope.'],
-  ['cooking', 'We use a stove to make food.'],
-  ['lunch', 'We eat together at the long tables.'],
-  ['nurse', 'If we feel sick, we can lie down on a bed here.'],
-  ['teachers', 'Teachers sit together to plan their lessons.'],
-  ['principal', 'The head of our school meets visitors here.'],
-  ['office', 'Visitors stop at the window to get a pass.'],
-  ['entrance', 'We put our outdoor shoes in cubbies here.'],
-  ['restroom', 'There are toilets and sinks here.'],
-  ['playground', 'We can go down the slide outside.'],
-  ['gym', 'We can shoot baskets on an indoor court.']
+  ['library', 'We can read books.'],
+  ['classroom', 'We study with our class.'],
+  ['computer', 'We can use computers.'],
+  ['music', 'We can play the piano.'],
+  ['art', 'We can paint pictures.'],
+  ['science', 'We can do experiments.'],
+  ['cooking', 'We can cook food.'],
+  ['lunch', 'We can eat lunch here.'],
+  ['nurse', 'We can rest here when we feel sick.'],
+  ['teachers', 'Teachers work at their desks here.'],
+  ['principal', 'Our principal meets visitors here.'],
+  ['office', 'School staff help visitors here.'],
+  ['entrance', 'We change our shoes here.'],
+  ['restroom', 'We can wash our hands here.'],
+  ['playground', 'We can play outside.'],
+  ['gym', 'We can play basketball.']
 ];
 
 function verifyLocalFiles() {
@@ -40,10 +40,34 @@ function verifyLocalFiles() {
   }
   const sandbox = { window: {} };
   runInNewContext(readFileSync(local('rooms.js'), 'utf8'), sandbox);
-  const { rooms } = sandbox.window.SchoolTour;
+  const { rooms, mapRows, targetAudio } = sandbox.window.SchoolTour;
+  runInNewContext(readFileSync(local('route.js'), 'utf8'), sandbox);
+  const routeModel = sandbox.window.SchoolTourRoute;
+  const nodes = routeModel.build(mapRows);
+  for (const start of rooms) {
+    for (const end of rooms) {
+      const path = routeModel.pathBetween(nodes, start.id, end.id);
+      if (start === end) { assert.equal(path.length, 0); continue; }
+      assert.equal(path[0].id, start.id);
+      assert.equal(path.at(-1).id, end.id);
+      for (let index = 1; index < path.length; index++) {
+        assert.ok(path[index - 1].links.includes(path[index]));
+      }
+      const directions = routeModel.directions(path, end.label).map(step => step.text);
+      const stair = path[0].floor === path.at(-1).floor ? null : path[0].floor < path.at(-1).floor ? 'Go down the stairs.' : 'Go up the stairs.';
+      assert.equal(directions.filter(line => line.includes('the stairs')).length, stair ? 1 : 0);
+      if (stair) assert.ok(directions.includes(stair));
+      assert.ok(directions.at(-1).startsWith(`The ${end.label} is `));
+    }
+  }
+  assert.equal(mapRows.length, 4);
+  assert.ok(mapRows.every(row => row.length === 4));
+  assert.deepEqual(Array.from(mapRows.flat()).sort(), Array.from(rooms, room => room.id).sort());
   assert.deepEqual(Array.from(rooms, room => [room.id, room.clue]), expected);
-  const assets = rooms.flatMap(room => [room.art, room.hint.art, room.audio.model, room.audio.clue]);
-  const urls = Array.from(assets, local).sort((a, b) => a.pathname < b.pathname ? -1 : 1);
+  assert.deepEqual(Array.from(rooms, room => room.clue), Array.from(rooms, room => room.model[1]));
+  assert.ok(rooms.every(room => room.model[1].includes(room.phrase)));
+  const assets = rooms.flatMap(room => [room.art, ...Object.values(room.audio)]);
+  const urls = Array.from([...assets, targetAudio], local).sort((a, b) => a.pathname < b.pathname ? -1 : 1);
   const hash = createHash('sha256');
   for (const url of urls) hash.update(readFileSync(url));
   const version = hash.digest('hex').slice(0, 12);
@@ -77,7 +101,13 @@ async function verify(browser, origin) {
     page.on('request', request => { if (!request.url().startsWith(origin + '/')) errors.push(request.url()); });
     await page.goto(origin + '/apps/school-tour/');
     const room = id => page.locator(`button[data-room="${id}"]`);
-    const mode = name => page.locator(`button[data-mode="${name}"]`);
+    const viewToggle = page.locator('#quiz-view-toggle');
+    const workspace = page.locator('.workspace');
+    const setMode = async name => {
+      if (await workspace.getAttribute('data-mode') !== name) await viewToggle.click();
+      assert.equal(await workspace.getAttribute('data-mode'), name);
+      await viewToggle.waitFor();
+    };
     const shown = selector => page.locator(selector).isVisible();
     const text = selector => page.locator(selector).textContent();
     const verifyImage = (image, filename, width, height) => image.evaluate(async (element, expectedImage) => {
@@ -86,9 +116,9 @@ async function verify(browser, origin) {
         && element.naturalWidth === expectedImage.width
         && element.naturalHeight === expectedImage.height;
     }, { filename, width, height });
-    const play = async (kind, id) => {
+    const play = async (kind, id, button = page.locator(`[data-audio="${kind}"]`)) => {
       const prior = await page.evaluate(() => window.schoolTourPlayback.length);
-      await page.locator(`[data-audio="${kind}"]`).click();
+      await button.click();
       await page.waitForFunction(({ prior, kind, id }) => {
         const path = window.schoolTourPlayback.at(-1)?.split('?')[0];
         return window.schoolTourPlayback.length > prior && path?.endsWith(`/${id}-${kind}.mp3`);
@@ -96,16 +126,23 @@ async function verify(browser, origin) {
     };
 
     assert.equal(await page.locator('[data-room]').count(), 16);
+    await page.getByRole('button', { name: 'Listen: This is my favorite place.', exact: true }).click();
+    await page.waitForFunction(() => window.schoolTourPlayback.at(-1)?.split('?')[0].endsWith('/target.mp3'));
     assert.equal(await text('#model p:first-child'), 'This is the library.');
     const listenToggle = page.locator('.builder-listen-toggle');
     const listenText = page.locator('#listen-text');
     const explore = page.locator('.explore-panel');
+    assert.equal(await listenText.isVisible(), true);
+    assert.equal(await listenToggle.getAttribute('aria-expanded'), 'true');
+    await listenToggle.click();
     const collapsedHeight = (await explore.boundingBox()).height;
     assert.equal(await listenText.isVisible(), false);
     assert.equal(await page.locator('[data-audio="model"]').isVisible(), true);
     await listenToggle.click();
     assert.equal(await listenText.isVisible(), true);
     assert.ok((await explore.boundingBox()).height < collapsedHeight);
+    await play('name', 'library', page.getByRole('button', { name: 'Listen: library', exact: true }));
+    await play('phrase', 'library', page.getByRole('button', { name: 'Listen: read books', exact: true }));
     await listenToggle.click();
     assert.equal(await listenText.isVisible(), false);
     await room('library').focus();
@@ -118,28 +155,28 @@ async function verify(browser, origin) {
     const mapPositions = () => page.locator('[data-room]').evaluateAll(buttons =>
       buttons.map(button => [button.dataset.room, button.offsetLeft, button.offsetTop]));
     const learnPositions = await mapPositions();
-    await mode('quiz').click();
+    assert.equal((await viewToggle.textContent()).trim(), 'Quiz');
+    await setMode('quiz');
+    assert.equal((await viewToggle.textContent()).trim(), 'Learn');
     assert.deepEqual(await mapPositions(), learnPositions);
     assert.equal(await page.locator('[data-room][aria-pressed="true"]').count(), 0);
     assert.equal(await shown('#detail'), false);
     assert.equal(await text('#clue'), expected[0][1]);
     assert.equal(await shown('#clue'), true);
     await play('clue', 'library');
-    await page.locator('#hint-toggle').click();
-    assert.equal(await page.locator('#hint').getAttribute('alt'), '');
-    assert.ok(await verifyImage(page.locator('#hint'), 'library-hint.webp', 120, 120));
+    assert.equal(await page.locator('#hint-toggle, #hint').count(), 0);
     await play('clue', 'library');
 
     await room('gym').click();
     assert.equal(await text('#feedback'), 'Try another place.');
-    assert.equal(await room('gym').locator('.room-mark').textContent(), '×');
+    assert.equal(await room('gym').getAttribute('data-verdict'), 'incorrect');
     assert.equal(await shown('#next'), false);
-    await mode('learn').click();
+    await setMode('learn');
     assert.equal(await shown('#partner'), true);
     await room('music').click();
     await page.locator('#favorite').click();
     assert.equal(await room('library').locator('.room-mark').isVisible(), false);
-    await mode('quiz').click();
+    await setMode('quiz');
     assert.equal(await text('#clue'), expected[0][1]);
     assert.equal(await text('#feedback'), 'Try another place.');
 
@@ -148,28 +185,61 @@ async function verify(browser, origin) {
       assert.equal(await text('#clue'), clue);
       assert.equal(await page.locator('[data-room][aria-pressed="true"]').count(), 0);
       assert.deepEqual(await mapPositions(), learnPositions);
+      assert.equal(await page.locator('[data-verdict="correct"]').count(), 0);
       const label = await room(id).locator('.room-name').textContent();
-      assert.ok(!clue.toLowerCase().includes(label));
-      if (!(await shown('#hint'))) await page.locator('#hint-toggle').click();
-      assert.ok(await verifyImage(page.locator('#hint'), id + '-hint.webp', 120, 120), id);
+      assert.notEqual(clue, `This is the ${label}.`);
       assert.ok(await verifyImage(room(id).locator('img'), id + '.webp', 480, 220), id);
       await room(id).click();
       assert.equal(await text('#feedback'), 'That’s right!');
+      assert.equal(await room(id).getAttribute('data-verdict'), 'correct');
       assert.equal(await text('#room-title'), label);
       assert.ok(await verifyImage(page.locator('#scene'), id + '.webp', 480, 220), id);
-      assert.equal(await text('#model p:first-child'), `This is the ${label}.`);
+      assert.equal(await shown('#model'), false);
+      assert.equal(await shown('[data-audio="model"]'), false);
+      assert.equal(await shown('[data-audio="clue"]'), true);
       assert.equal(await page.locator('[data-room][aria-pressed="true"]').count(), 1);
       assert.equal(await text('#clue'), clue);
-      if (question === 0) await play('model', 'library');
+      if (question === 0) await play('clue', 'library');
       await page.locator('#next').click();
       if (question % 8 === 7) {
         assert.equal(await text('#feedback'), 'Round complete!');
         assert.equal(await shown('#detail'), false);
+        assert.equal(await shown('#quiz-sticker'), true);
         await page.locator('#next').click();
       }
     }
 
-    await mode('learn').click();
+    await page.getByRole('switch', { name: 'Play mode' }).check();
+    assert.equal(await shown('#route-map'), true);
+    const slotA = page.locator('.route-slot[data-slot="A"]');
+    const slotB = page.locator('.route-slot[data-slot="B"]');
+    await room('library').click();
+    await room('library').click();
+    assert.equal(await slotA.getAttribute('data-filled'), null);
+    assert.equal(await slotA.getAttribute('aria-pressed'), 'true');
+    assert.equal(await slotB.locator('.route-room').textContent(), 'library');
+    assert.equal(await page.locator('#route-directions li').count(), 0);
+    await page.locator('#clear-route').click();
+    await room('library').click();
+    await room('principal').click();
+    assert.equal(await page.locator('.route-slot[data-slot="A"] .route-room').textContent(), 'library');
+    assert.equal(await page.locator('.route-slot[data-slot="B"] .route-room').textContent(), 'principal’s office');
+    assert.match(await page.locator('.route-slot[data-slot="A"][data-filled] img:visible').getAttribute('src'), /art\/library\.webp/);
+    assert.match(await page.locator('.route-slot[data-slot="B"][data-filled] img:visible').getAttribute('src'), /art\/principal\.webp/);
+    assert.match(await text('#route-directions'), /Go down the stairs/);
+    assert.equal(await page.locator('#route-directions li .route-step-icon path[d]').count(), await page.locator('#route-directions li').count());
+    assert.equal(await page.locator('#route-map polyline').count(), 2);
+    await slotB.click();
+    await room('library').click();
+    assert.equal(await slotA.locator('.route-room').textContent(), 'principal’s office');
+    assert.equal(await slotB.locator('.route-room').textContent(), 'library');
+    assert.match(await text('#route-directions'), /Go up the stairs/);
+    await page.locator('#clear-route').click();
+    assert.equal(await page.locator('.route-slot[data-filled], .route-slot img:visible').count(), 0);
+    assert.equal(await page.locator('#route-directions li').count(), 0);
+    await page.getByRole('switch', { name: 'Play mode' }).uncheck();
+    assert.equal(await shown('#route-map'), false);
+    await setMode('learn');
     await page.locator('#language').click();
     await page.locator('[data-language="ja"]').click();
     await page.keyboard.press('Escape');
@@ -179,7 +249,7 @@ async function verify(browser, origin) {
     for (const [width, height] of [[1133, 744], [1024, 768], [768, 1024], [390, 844], [320, 568], [1440, 900]]) {
       await page.setViewportSize({ width, height });
       for (const name of ['learn', 'quiz']) {
-        await mode(name).click();
+        await setMode(name);
         const layout = await page.evaluate(() => {
           const scroll = document.querySelector('.app-scroll');
           const map = document.querySelector('.map').getBoundingClientRect();
@@ -199,7 +269,7 @@ async function verify(browser, origin) {
       }
     }
     await page.setViewportSize({ width: 320, height: 568 });
-    await mode('learn').click();
+    await setMode('learn');
     await room('principal').click();
     assert.equal(await page.locator('#room-title').evaluate(el => el === document.activeElement), true);
     await page.locator('#back-to-room').click();

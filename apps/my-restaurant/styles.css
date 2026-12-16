@@ -3,7 +3,7 @@
 .restaurant{min-width:0;padding:12px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(350px,42%);align-items:stretch}
 .restaurant h1{font-size:24px;line-height:1.3;margin:0}.restaurant h2{font-size:24px;line-height:1.3;margin:0}.restaurant h3{font-size:18px;line-height:1.3;margin:0 0 10px}.restaurant h4{margin:0 0 8px}.restaurant p{margin:8px 0}.restaurant .hint{font-size:14px;color:var(--ah-muted)}
 .menu-column{display:flex;flex-direction:column;min-width:0;min-height:0;gap:8px}.preview-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;min-height:44px}.preview-heading .question{width:100%;letter-spacing:normal;text-align:center}.menu-preview{min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--ah-play-surface);border-radius:var(--ah-radius-panel);padding:12px;flex:1;scrollbar-gutter:stable}.menu-preview>svg{display:block;width:100%;height:auto;max-width:900px;margin:auto}
-.restaurant .builder-menu-scroll{display:grid;grid-template-rows:minmax(0,3fr) minmax(140px,1fr);min-height:0;min-width:0;gap:8px}
+.restaurant .builder-menu-scroll{display:grid;grid-template-rows:var(--builder-create-row,minmax(0,3fr)) var(--builder-listen-height,minmax(140px,1fr));min-height:0;min-width:0;gap:8px}
 .restaurant .builder-output{border:1px solid var(--ah-divider);border-radius:var(--ah-radius-panel);background:var(--ah-surface);min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column}
 .restaurant .builder-panel-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px;border-bottom:1px solid var(--ah-divider);flex:none}.restaurant .builder-panel-header h2{margin:0;align-self:center}
 .restaurant .builder-options-scroll{padding:12px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;min-height:0;flex:1;display:block}.restaurant .builder-options-scroll>section+section{border-top:1px solid var(--ah-divider);padding-top:16px;margin-top:16px}.restaurant .builder-sentence-scroll{overflow:auto;padding:10px 12px;min-height:0;flex:1;scrollbar-gutter:stable}
@@ -113,7 +113,7 @@
 }
 
 /* COOK uses the whole right column. SERVE shares it with Listen. */
-.my-restaurant #builder.restaurant[data-mode="cook"] .builder-menu-scroll{grid-template-rows:minmax(0,1fr)}
+.my-restaurant #builder.restaurant[data-mode="cook"] .builder-menu-scroll{grid-template-rows:var(--builder-create-row,minmax(0,1fr))}
 .restaurant #listen-header .builder-listen-toggle{margin-left:auto}
 #restaurant-name-controls{display:flex;align-items:center;gap:6px;flex:1 1 142px;min-width:94px}
 .restaurant .builder-panel-header #restaurant-name{flex:1 1 96px;width:auto;min-width:44px;max-width:100%}
@@ -154,3 +154,6 @@
 .design-options [data-design-value="modern"]{font-family:Trebuchet MS,Arial,sans-serif}
 .design-options [data-design-value="fredoka"]{font-family:Fredoka,Trebuchet MS,Arial,sans-serif}
 .design-options [data-design-value="handwritten"]{font-family:Caveat,Trebuchet MS,Arial,sans-serif}
+@media(min-width:740px) and (min-height:381px){
+ .my-restaurant #builder.restaurant[data-mode="serve"][data-listen-collapsed] .builder-menu-scroll{grid-template-rows:var(--builder-create-row,minmax(0,1fr)) minmax(66px,max-content)}
+}

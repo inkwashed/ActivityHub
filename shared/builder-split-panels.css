@@ -15,9 +15,9 @@
 .ah-builder #builder.builder-split-panels .builder-sentence-scroll{padding:10px 12px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 .ah-builder #builder.builder-split-panels :is(.builder-options-scroll,.builder-sentence-scroll):focus-visible{outline:3px solid var(--ah-focus);outline-offset:-3px}
 @media(min-width:740px) and (min-height:381px){
- .ah-builder #builder.builder-split-panels .builder-menu-scroll{display:grid;grid-template-rows:minmax(0,3fr) minmax(140px,1fr);gap:8px;overflow:hidden;padding:0;scrollbar-gutter:auto;box-shadow:none}
+ .ah-builder #builder.builder-split-panels .builder-menu-scroll{display:grid;grid-template-rows:var(--builder-create-row,minmax(0,3fr)) var(--builder-listen-height,minmax(140px,1fr));gap:8px;overflow:hidden;padding:0;scrollbar-gutter:auto;box-shadow:none}
  /* Reserve the 44px controls, header padding and panel border even when WebKit under-sizes an auto row. */
- .ah-builder #builder.builder-split-panels[data-listen-collapsed] .builder-menu-scroll{grid-template-rows:minmax(0,1fr) minmax(66px,max-content)}
+ .ah-builder #builder.builder-split-panels[data-listen-collapsed] .builder-menu-scroll{grid-template-rows:var(--builder-create-row,minmax(0,1fr)) minmax(66px,max-content)}
  .ah-builder #builder.builder-split-panels .builder-create-container{height:100%;min-height:0;display:flex;flex-direction:column}
  .ah-builder #builder.builder-split-panels :is(#pizza-menu,#parfait-menu,#supplies-menu,#craft-menu,#town-menu,#sandwich-menu).builder-create-panel{height:100%;min-height:0;width:100%;display:flex;flex-direction:column}
  .ah-builder #builder.builder-split-panels .builder-options-scroll{flex:1 1 0}
@@ -25,9 +25,16 @@
 }
 @media(max-width:739px),(max-height:380px){
  .ah-builder #builder.builder-split-panels .builder-options-scroll{max-height:55vh}
- .ah-builder #builder.builder-split-panels .builder-output{height:220px;margin-top:8px}
- .ah-builder #builder.builder-split-panels .builder-sentence-scroll{flex:1}
+ .ah-builder #builder.builder-split-panels .builder-output{height:auto;margin-top:8px}
+ .ah-builder #builder.builder-split-panels .builder-sentence-scroll{flex:1;max-height:55vh}
 }
 
 /* Natural option height must overflow the body rather than shrink its sections. */
 .ah-builder #builder.builder-split-panels .builder-options-scroll>*{flex-shrink:0}
+
+/* These also apply to standalone Builder-style apps that mount the shared controls. */
+.builder-listen-content{display:flow-root}
+.builder-create-toggle{flex:0 0 44px}
+.builder-create-toggle[aria-expanded="false"] svg{transform:rotate(180deg)}
+[data-create-collapsed]>.builder-panel-header,[data-create-collapsed]>.panel-heading{border-bottom-color:transparent}
+.builder-priority-hidden,.builder-sentence-scroll[hidden]{display:none!important}

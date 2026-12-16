@@ -24,7 +24,17 @@
  };
  const blockRect=(i,blocks=[])=>{const [x,y]=lot(i),top=[86,0,316,446][y];return {x:116+x*130,y:top+shift(top,blocks),width:98,height:98};};
  const heading=(a,b)=>{const [x,y]=xy(a),[u,v]=xy(b);return dirs.findIndex(([dx,dy])=>Math.sign(u-x)===dx&&Math.sign(v-y)===dy)};
- const initial=()=>({topology:3,blocks:Array(12).fill(null),route:[17],facing:0,destination:null});
+ // Start at the southwest street corner of the selected lot, facing north.
+ const defaultStart=17;
+ const initial=()=>({topology:3,blocks:Array(12).fill(null),route:[defaultStart],facing:0,startNode:null,destination:null});
+ function selectStart(state,node){
+  if(!valid(node)||!activeNode(node,state.blocks)||state.startNode===node)return state;
+  return {...state,startNode:node,route:[node],facing:0};
+ }
+ function selectDestination(state,block){
+  if(!Number.isInteger(block)||!state.blocks[block]||state.destination===block)return state;
+  return {...state,destination:block,route:[state.startNode??defaultStart],facing:0};
+ }
  function movePlace(blocks,from,to){
   if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||from>=12||to<0||to>=12||!blocks[from]||from===to)return blocks;
   const next=[...blocks];[next[from],next[to]]=[next[to],next[from]];return next;
@@ -72,8 +82,13 @@
   const s=initial();if(!raw||!Array.isArray(raw.blocks)||raw.blocks.length!==12)return s;
   s.blocks=raw.blocks.map(x=>places.includes(x)?x:null);
   s.facing=0;
+  // Earlier drafts stored the Start landmark, whose southwest corner was used.
+  const start=raw.startNode===undefined&&Number.isInteger(raw.start)&&s.blocks[raw.start]
+   ?[20,10,15][Math.floor(raw.start/4)]+raw.start%4:raw.startNode;
+  if(valid(start)&&activeNode(start,s.blocks))s.startNode=start;
   s.destination=Number.isInteger(raw.destination)&&s.blocks[raw.destination]?raw.destination:null;
-  if(Array.isArray(raw.route)&&raw.route[0]===17&&(raw.facing===0||raw.facing===undefined)){
+  s.route=[s.startNode??defaultStart];
+  if(Array.isArray(raw.route)&&raw.route[0]===s.route[0]&&(raw.facing===0||raw.facing===undefined)){
    let route=raw.route.slice(0,40);
    if(!raw.topology||raw.topology<2){
     const migrated=[route[0]];
@@ -104,5 +119,5 @@
   return best;
  }
 
- window.TownModel={pluralPlace,hitNode,heading,places,initial,movePlace,extend,side,directions,inventory,restore,xy,bridge,point,blockRect,railRows,railNode,track,railSpacing,activeNode,mapHeight,shift,nodeCount:40};
+ window.TownModel={pluralPlace,hitNode,heading,places,initial,defaultStart,selectStart,selectDestination,movePlace,extend,side,directions,inventory,restore,xy,bridge,point,blockRect,railRows,railNode,track,railSpacing,activeNode,mapHeight,shift,nodeCount:40};
 })();

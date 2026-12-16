@@ -128,12 +128,31 @@
   }
   out+='</g>';
  }
- if(routeMode&&state.destination!==null){const i=state.destination,{x,y}=window.TownModel.blockRect(i,state.blocks);out+=`<rect x="${x}" y="${y}" width="98" height="98" rx="10" fill="none" stroke="#417655" stroke-width="3"/>`;}
+ if(routeMode&&Number.isInteger(state.destination)){
+  const {x,y,width,height}=M.blockRect(state.destination,state.blocks);
+  out+=`<g data-route-endpoint="B"><rect x="${x}" y="${y}" width="${width}" height="${height}" rx="10" fill="none" stroke="#417655" stroke-width="3"/>${endpointBadge(x+width-12,y+12,'B')}</g>`;
+ }
  if(routeMode&&state.route.length>1)out+=`<polyline points="${state.route.map(n=>point(n).join(',')).join(' ')}" fill="none" stroke="#ffe581" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`;
+ if(routeMode&&Number.isInteger(state.startNode)){
+  const [x,y]=point(state.startNode);
+  out+=`<g data-route-endpoint="A">${endpointBadge(x+25,y+16,'A')}</g>`;
+ }
  const carNode=routeMode?state.route.at(-1):state.route[0];
  const carHeading=routeMode&&state.route.length>1?window.TownModel.heading(state.route.at(-2),carNode):state.facing;
  const [x,y]=point(carNode);
- out+=`<g data-town-car="" transform="translate(${x} ${y}) rotate(${carHeading*90})" stroke="#31483f" stroke-width="1.5" stroke-linejoin="round">
+ out+=`<g data-town-car="" transform="translate(${x} ${y}) rotate(${carHeading*90})">${carArt()}</g>`;
+ // Coordinate guides occupy the unused north/west margins and follow railway row shifts.
+ out+='<g data-map-coordinates="true" font-family="Arial,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#ffe581" stroke="#111" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">';
+ for(let col=0;col<4;col++){const r=M.blockRect(col,state.blocks);out+=`<text x="${r.x+r.width/2}" y="29">${String.fromCharCode(65+col)}</text>`;}
+ for(let row=0;row<3;row++){const r=M.blockRect(row*4,state.blocks);out+=`<text x="60" y="${r.y+r.height/2}">${row+1}</text>`;}
+ out+='</g>';
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 720 ${height}"><defs><clipPath id="town-map-crop"><rect width="720" height="${height}"/></clipPath></defs><g clip-path="url(#town-map-crop)">${out}</g></svg>`;
+ }
+ function endpointBadge(x,y,letter){
+  return `<circle cx="${x}" cy="${y}" r="12" fill="#31483f" stroke="#fff4c8" stroke-width="1.5"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#fff4c8">${letter}</text>`;
+ }
+ function carArt(){
+  return `<g stroke="#31483f" stroke-width="1.5" stroke-linejoin="round">
  <path d="M-12-10V-4M12-10V-4M-12 7V13M12 7V13" stroke-width="4" stroke-linecap="round"/>
  <rect x="-11" y="-19" width="22" height="38" rx="7" fill="#83b9d8"/>
  <path d="M-7-8Q0-11 7-8L6-2H-6Z" fill="#e4f2f3"/>
@@ -142,12 +161,7 @@
  <path d="M-7-15H-4M4-15H7" stroke="#fff4c8" stroke-width="2.5" stroke-linecap="round"/>
  <path d="M-7 17H-4M4 17H7" stroke="#c66b65" stroke-width="2"/>
  </g>`;
- // Coordinate guides occupy the unused north/west margins and follow railway row shifts.
- out+='<g data-map-coordinates="true" font-family="Arial,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#ffe581" stroke="#111" stroke-width="4" stroke-linejoin="round" paint-order="stroke fill">';
- for(let col=0;col<4;col++){const r=M.blockRect(col,state.blocks);out+=`<text x="${r.x+r.width/2}" y="29">${String.fromCharCode(65+col)}</text>`;}
- for(let row=0;row<3;row++){const r=M.blockRect(row*4,state.blocks);out+=`<text x="60" y="${r.y+r.height/2}">${row+1}</text>`;}
- out+='</g>';
- return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 720 ${height}"><defs><clipPath id="town-map-crop"><rect width="720" height="${height}"/></clipPath></defs><g clip-path="url(#town-map-crop)">${out}</g></svg>`;
  }
- window.TownArt={icon,map,point};
+ const carIcon=()=>`<svg viewBox="-22 -22 44 44" aria-hidden="true">${carArt()}</svg>`;
+ window.TownArt={icon,map,point,carIcon};
 })();

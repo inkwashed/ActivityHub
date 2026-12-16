@@ -21,6 +21,82 @@ window.BuilderListenCollapse=(root,listen,sentence)=>{
  return setCollapsed;
 };
 
+// Measure the natural text height independently of its scroll region.
+window.BuilderPanePriority=({column,create,options,actions,listen,sentence})=>{
+ const createPanel=create.parentElement,listenPanel=listen.parentElement;
+ const content=document.createElement('div');
+ content.className='builder-listen-content';
+ content.append(...sentence.childNodes);
+ sentence.append(content);
+ const toggle=document.createElement('button');
+ toggle.type='button';
+ toggle.className='ah-button ah-button-icon builder-create-toggle';
+ const label=create.querySelector('h2').dataset.i18n||'Create';
+ const sectionLabel=label==='Explore'?'Explore options':'Create options';
+ window.ActivityHubI18n?.register?.({'Create options':'作成オプション','Explore options':'探索オプション'});
+ toggle.dataset.i18nAriaLabel=sectionLabel;
+ toggle.setAttribute('aria-label',window.ActivityHubI18n?.t(sectionLabel)||sectionLabel);
+ options.id=options.id||'builder-create-options';
+ if(actions)actions.id=actions.id||'builder-create-actions';
+ toggle.setAttribute('aria-controls',[options.id,actions?.id].filter(Boolean).join(' '));
+ toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+ create.append(toggle);
+ const stacked=matchMedia('(max-width:739px),(max-height:380px)');
+ let manualCreate=null, collapsed=false, frame=0;
+ const height=node=>node?.offsetHeight||0;
+ const borders=node=>node.offsetHeight-node.clientHeight;
+ const pixels=value=>parseFloat(value)||0;
+ const setCreateCollapsed=value=>{
+  collapsed=value;
+  if(value)column.style.setProperty('--builder-create-row','max-content');
+  else column.style.removeProperty('--builder-create-row');
+  options.classList.toggle('builder-priority-hidden',value);
+  actions?.classList.toggle('builder-priority-hidden',value);
+  createPanel.toggleAttribute('data-create-collapsed',value);
+  toggle.setAttribute('aria-expanded',String(!value));
+ };
+ function layout(){
+  frame=0;
+  const listenCanGrow=!stacked.matches&&!sentence.hidden&&!listenPanel.hidden;
+  if(!listenCanGrow){
+   if(manualCreate===true)manualCreate=null;
+   column.style.removeProperty('--builder-listen-height');
+   setCreateCollapsed(manualCreate===false);
+   return;
+  }
+  const available=column.clientHeight-pixels(getComputedStyle(column).rowGap);
+  const sentenceStyle=getComputedStyle(sentence);
+  const listenChrome=[...listenPanel.children].filter(node=>node!==sentence).reduce((sum,node)=>sum+height(node),borders(listenPanel));
+  const wanted=listenChrome+height(content)+pixels(sentenceStyle.paddingTop)+pixels(sentenceStyle.paddingBottom);
+  const createHeader=height(create)+borders(createPanel);
+  // Cache the action row while visible. It is removed from layout when collapsed.
+  if(!collapsed)actionHeight=height(actions);
+  const initial=Math.max(140,available/4,listenChrome);
+  const withCreate=Math.max(initial,available-createHeader-actionHeight-96);
+  const focusInCreate=options.contains(document.activeElement)||actions?.contains(document.activeElement);
+  const canCollapse=available-createHeader>withCreate;
+  setCreateCollapsed(manualCreate===false||(manualCreate===null&&canCollapse&&!focusInCreate&&wanted>withCreate+1));
+  const listenHeight=collapsed?available-createHeader:Math.min(Math.max(initial,wanted),withCreate);
+  column.style.setProperty('--builder-listen-height',Math.floor(Math.max(0,listenHeight))+'px');
+ }
+ let actionHeight=height(actions);
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(layout);};
+ toggle.onclick=()=>{
+  if(!collapsed&&(options.contains(document.activeElement)||actions?.contains(document.activeElement))){
+   toggle.focus({preventScroll:true});
+  }
+  manualCreate=collapsed;
+  layout();
+ };
+ const resize=new ResizeObserver(schedule);
+ for(const node of [column,create,content,...listenPanel.children,actions].filter(Boolean))resize.observe(node);
+ const disclosure=new MutationObserver(schedule);
+ for(const node of [sentence,listenPanel])disclosure.observe(node,{attributes:true,attributeFilter:['hidden']});
+ stacked.addEventListener('change',schedule);
+ column.addEventListener('focusout',schedule);
+ layout();
+};
+
 (() => {
  const app=document.currentScript.dataset.panelApp;
  if(!app)return;
@@ -51,6 +127,9 @@ window.BuilderListenCollapse=(root,listen,sentence)=>{
  output.append(listen,sentence);output.setAttribute('aria-labelledby','builder-listen-title');output.removeAttribute('aria-label');output.removeAttribute('data-i18n-aria-label');
  window.BuilderListenCollapse(root,listen,sentence);
  root.classList.add('builder-split-panels');
+ if(typeof ResizeObserver==='function'){
+  window.BuilderPanePriority({column:output.parentElement,create,options,actions,listen,sentence});
+ }
  // The new options scroller owns its own overflow cue; the outer column no longer scrolls.
  window.BuilderScrollCue(options,options.firstElementChild);
  window.ActivityHubI18n?.apply?.();

@@ -91,3 +91,5 @@ Regular My Restaurant now uses the shared Builder column budget (`minmax(0,1fr) 
 ## Recorded audio — December 10, 2026
 
 Regular mode now uses approved shared audio for the current catalogue orders and the tappable “What would you like?” question. Counts 1–99 use direct plurals where configured, otherwise “orders of” plus the food name. The response ends after “I’d like ….” Unsupported custom set names and failed recordings use whole-sentence device-speech fallback. Basic remains text-only. Run `node tests/check-restaurant-audio.cjs` and the shared audio/playback checks. Recording provenance is in assets/audio/README.md; physical iPad/Safari listening remains separate.
+
+In SERVE, open Listen grows with long orders and can fold Create to its header. COOK uses the full right column. The [shared pane standard](../../docs/STYLE-GUIDE.md#builder-create--listen-panels) covers disclosure and scrolling.

@@ -1,30 +1,39 @@
-// Rooms appear in catalog order within each area. All lesson language stays in English.
+// Map rows list room IDs from left to right. All lesson language stays in English.
 window.SchoolTour = (() => {
-  const mediaVersion = 'fcec5872c76e';
+  const mediaVersion = 'a01499cded08';
   const asset = path => `${path}?v=${mediaVersion}`;
-  const areas = ['Second floor', 'First floor', 'Front offices', 'Grounds & annex'];
+  const mapRows = [
+    ['science', 'cooking', 'computer', 'music'],
+    ['art', 'library', 'classroom', 'lunch'],
+    ['nurse', 'teachers', 'principal', 'restroom'],
+    ['gym', 'entrance', 'office', 'playground']
+  ];
   const rooms = [
-    ['library', 'library', 0, 'We can read books.', 'We can read books here.', 'open book'],
-    ['classroom', 'classroom', 0, 'We study with our class.', 'We sit at our own desks and study together.', 'desk'],
-    ['computer', 'computer room', 0, 'We can use computers.', 'Everyone can use a computer here.', 'computer'],
-    ['music', 'music room', 0, 'We can play the piano.', 'We can sing and play the piano here.', 'piano'],
-    ['art', 'arts and crafts room', 1, 'We can paint pictures.', 'We use brushes and paint to make pictures.', 'paint palette'],
-    ['science', 'science room', 1, 'We can do experiments.', 'We look at tiny things with a microscope.', 'microscope'],
-    ['cooking', 'cooking room', 1, 'We can cook food.', 'We use a stove to make food.', 'pot'],
-    ['lunch', 'lunch room', 1, 'We can eat lunch here.', 'We eat together at the long tables.', 'lunch tray'],
-    ['nurse', 'nurse’s office', 2, 'We can rest here when we feel sick.', 'If we feel sick, we can lie down on a bed here.', 'bed'],
-    ['teachers', 'teachers’ office', 2, 'Teachers work at their desks here.', 'Teachers sit together to plan their lessons.', 'lesson notebook'],
-    ['principal', 'principal’s office', 2, 'Our principal meets visitors here.', 'The head of our school meets visitors here.', 'visitor chair'],
-    ['office', 'school office', 2, 'School staff help visitors here.', 'Visitors stop at the window to get a pass.', 'visitor pass'],
-    ['entrance', 'entrance', 3, 'We change our shoes here.', 'We put our outdoor shoes in cubbies here.', 'indoor shoes'],
-    ['restroom', 'restroom', 3, 'We can wash our hands here.', 'There are toilets and sinks here.', 'sink'],
-    ['playground', 'playground', 3, 'We can play outside.', 'We can go down the slide outside.', 'slide'],
-    ['gym', 'gym', 3, 'We can play basketball.', 'We can shoot baskets on an indoor court.', 'basketball']
-  ].map(([id, label, area, blurb, clue, object]) => ({
-    id, label, area, model: [`This is the ${label}.`, blurb], clue,
+    ['library', 'library', 'We can read books.', 'read books'],
+    ['classroom', 'classroom', 'We study with our class.', 'study with our class'],
+    ['computer', 'computer room', 'We can use computers.', 'use computers'],
+    ['music', 'music room', 'We can play the piano.', 'play the piano'],
+    ['art', 'arts and crafts room', 'We can paint pictures.', 'paint pictures'],
+    ['science', 'science room', 'We can do experiments.', 'do experiments'],
+    ['cooking', 'cooking room', 'We can cook food.', 'cook food'],
+    ['lunch', 'lunch room', 'We can eat lunch here.', 'eat lunch'],
+    ['nurse', 'nurse’s office', 'We can rest here when we feel sick.', 'feel sick'],
+    ['teachers', 'teachers’ office', 'Teachers work at their desks here.', 'work at their desks'],
+    ['principal', 'principal’s office', 'Our principal meets visitors here.', 'meets visitors'],
+    ['office', 'school office', 'School staff help visitors here.', 'help visitors'],
+    ['entrance', 'entrance', 'We change our shoes here.', 'change our shoes'],
+    ['restroom', 'restroom', 'We can wash our hands here.', 'wash our hands'],
+    ['playground', 'playground', 'We can play outside.', 'play outside'],
+    ['gym', 'gym', 'We can play basketball.', 'play basketball']
+  ].map(([id, label, blurb, phrase]) => ({
+    id, label, model: [`This is the ${label}.`, blurb], clue: blurb, phrase,
     art: asset(`art/${id}.webp`),
-    hint: { object, art: asset(`art/${id}-hint.webp`) },
-    audio: { model: asset(`audio/${id}-model.mp3`), clue: asset(`audio/${id}-clue.mp3`) }
+    audio: {
+      model: asset(`audio/${id}-model.mp3`),
+      clue: asset(`audio/${id}-clue.mp3`),
+      name: asset(`audio/${id}-name.mp3`),
+      phrase: asset(`audio/${id}-phrase.mp3`)
+    }
   }));
-  return { areas, rooms };
+  return { mapRows, rooms, targetAudio: asset('audio/target.mp3') };
 })();

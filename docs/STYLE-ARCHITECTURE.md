@@ -19,7 +19,7 @@ This is an ownership map and a record of the conservative cleanup, not a replace
 | `shared/builder-food-panels.css` | Food-builder density and content-aware choices | Supplies color swatches or map menus |
 | `shared/builder-reference-panels.css` | Class Supplies and Lab density | Other app families |
 | `shared/builder-panel-workspace.css/js` | Base choices/output adapter, natural sentence text, and single-scroller layout for unmigrated consumers | Final split-panel headers, sections and scrolling |
-| `shared/builder-split-panels.css/js` | Create / Listen layout, control relocation and default-collapsed Listen disclosure | App-specific activity rules, artwork geometry and Basic Mode |
+| `shared/builder-split-panels.css/js` | Create / Listen layout, content-based height priority, control relocation and disclosure | App-specific activity rules, artwork geometry and Basic Mode |
 | `shared/blog-post.css`, `shared/blog-design.css` | Blog shell and optional design editor | Builder layout conventions |
 | `home.css` | Homepage cards, filters, fixed header row and independent content scroll region | Profile modal layout and copies of shared control states |
 | App CSS and documented geometry adapters | Artwork, vocabulary-specific controls and deliberate exceptions | Copies of the editor coordinate contract |
@@ -132,6 +132,10 @@ Existing workspace, base-fit, artwork-fit, panel-workspace, photo-framing, fulls
 ## Basic Mode layout ownership
 
 STYLE-GUIDE.md owns the Basic header, section-link and scrolling specification; WORKFLOW.md owns migration/verification. NH6-6 basic.html/basic.css/basic.js are the reviewed implementation reference, with local lesson content and native anchor-based section navigation. `shared/basic-shell.css` and `shared/basic-navigation.js` now own the header, notice, viewport/content scroller and native section/hash/details integration across NH6-6 and all eight Builder/Lab Basic pages. `shared/builder-basic.css/js` retain Builder activity appearance/behavior; NH6-6 retains local reading/writing/dictionary content and its draft owner. Below or at 300px height, the shell deliberately falls back to page flow to keep wrapped navigation/content reachable. The shell adds no dialog or workspace dependency. [Shape Builder Basic](STYLE-GUIDE.md#builder-basic-workspace-shape-builder-reference) supplies the approved Builder split-layout reference; its current implementation stays in `apps/paper-craft/basic-workspace.css/js`. Its editor, gestures, renderer and draft are not shared layout dependencies. Other Basic layouts have not been migrated by this decision. Preserve reduced-mode compatibility and existing storage owners. See MY-BLOG-ENGINE.md for NH6-6’s exceptional shared full/basic draft contract.
+
+## App navigation ownership
+
+[Standard app navigation](STYLE-GUIDE.md#standard-app-navigation) owns utility order and responsive visibility for regular pages; [Workflow](WORKFLOW.md#app-navigation-integration-and-verification) owns integration and verification. App entry markup supplies the brand, Language trigger/dialog, optional textbook context, Save & Sync trigger and optional Profile trigger. `shared/page-qr.js` adds QR after Language. Shared controls and each suite shell supply the existing layout and visual primitives; reuse them instead of reimplementing controls or creating app-local CSS reordering. `shared/language-dialog.js` handles Language open/close, `shared/work-files.js/css` own Save & Sync, and `shared/profile.js/css` own the opt-in Profile. A Profile opt-in adds a trigger and shared dependencies, not a fork or a dependency for Save & Sync. The Basic shell stays isolated.
 
 ## Save & Sync ownership — December 9, 2026
 

@@ -650,7 +650,16 @@
   }
  }
  if(!basic&&window.BuilderListenCollapse){
-  window.BuilderListenCollapse($('builder'),$('listen-header'),$('builder-listen-sentence'));
+  const listen=$('listen-header'),sentence=$('builder-listen-sentence');
+  window.BuilderListenCollapse($('builder'),listen,sentence);
+  if(typeof ResizeObserver==='function'){
+   const column=listen.parentElement.parentElement;
+   window.BuilderPanePriority({
+    column,create:column.querySelector('.create-panel > .builder-panel-header'),
+    options:column.querySelector('.builder-options-scroll'),
+    actions:column.querySelector('.restaurant-actions'),listen,sentence
+   });
+  }
  }
  if(receivedMenu){state=receivedMenu;serve=true;}
  renderAll();

@@ -17,6 +17,7 @@ Keep the collection maintainable: shared styles and behaviors should have one im
 | What are our goals and how do we work? | This file: `docs/WORKFLOW.md` |
 | What should the interface look and feel like? | `docs/STYLE-GUIDE.md` |
 | What must a Builder-style app look like, even without the Builder engine? | [Builder-style activity baseline](STYLE-GUIDE.md#builder-style-activity-baseline) and the [visual verification gate](#builder-style-visual-verification-gate) below |
+| Which nav controls does every new regular app need, and in what order? | [Standard app navigation](STYLE-GUIDE.md#standard-app-navigation) and [integration and verification](#app-navigation-integration-and-verification) below |
 | Which colors, dimensions, and control behaviors actually render? | `shared/tokens.css`, `shared/controls.css`, `shared/builder-layout.css`, and the applicable shell/workspace adapters |
 | Who owns Profile across the homepage, My Blog and Journal? | `shared/profile.js` and `shared/profile.css`; see [Shared Profile integration](#shared-profile-integration) |
 | Who owns theme restore and the local preference? | `shared/theme.js`; visual contract in STYLE-GUIDE.md |
@@ -36,18 +37,19 @@ Written references define intent. Shared code implements it. Editing a Markdown 
 - Preserve accessibility: native semantic controls, accessible labels, keyboard operation, visible focus, adequate touch targets, and reduced-motion behavior. Detailed visual specifications belong in the style guide.
 - Let the main activity grow with available width and height. Allow scrolling when needed rather than clipping controls, long prompts, or enlarged text.
 - Keep optional language complexity in EASY/HARD modes where relevant. Do not force a mode switch into an activity with no meaningful difference between modes.
-- Preserve the common header order defined by the style guide. Textbook-back destinations must be explicit rather than relying on browser history. Unavailable destinations/languages must be clearly marked; do not present placeholders as completed features.
+- Follow the [standard app navigation](STYLE-GUIDE.md#standard-app-navigation): Language, QR and Save & Sync are required on new regular app pages, with Profile available as an opt-in. Textbook-back destinations must be explicit rather than relying on browser history. Unavailable destinations/languages must be clearly marked; do not present placeholders as completed features.
 - Keep repository source authoritative. Old chat attachments, generated output folders, and ZIP releases are snapshots, not working copies.
 
 ## Build a new applet
 
 1. Read this file and the style guide. Identify the textbook/unit, learning goal, target phrases, student interaction, and requested scope. Resolve only decisions that materially affect the activity; do not expand into unrelated features.
 2. Create `apps/<name>/` (or `myblog/<textbook-unit>/` for My Blog lessons) with a clear entry point and small activity-specific files. Reuse `shared/` assets via relative paths. Follow the stylesheet order in STYLE-GUIDE.md; keep any final app geometry overrides explicitly scoped and documented.
-3. Put lesson vocabulary, item data, and quantities in configuration when useful. Keep rendering and activity state separate from that data. Avoid premature frameworks for hypothetical activities.
-4. Reuse existing common implementations. If a needed behavior exists only inside another applet, extract the genuinely common part into `shared/`, integrate both consumers, and check the original app rather than copying it.
-5. Implement the smallest complete requested activity, then add responsive behavior, accessibility, and relevant empty/error/reset states. Keep incomplete functionality visibly unavailable.
-6. Validate according to the checklist below, including the Builder-style visual verification gate for applicable standalone apps. Record the entry point, checks, and limitations in the app README and in the inventory in this file.
-7. Explain what changed and how to open it. Do not create a ZIP or deploy by default when working-copy changes are the requested result.
+3. Wire and verify [standard app navigation](#app-navigation-integration-and-verification) before polishing the activity layout. Note the textbook/unit context or its absence and the Profile decision in the app README.
+4. Put lesson vocabulary, item data, and quantities in configuration when useful. Keep rendering and activity state separate from that data. Avoid premature frameworks for hypothetical activities.
+5. Reuse existing common implementations. If a needed behavior exists only inside another applet, extract the genuinely common part into `shared/`, integrate both consumers, and check the original app rather than copying it.
+6. Implement the smallest complete requested activity, then add responsive behavior, accessibility, and relevant empty/error/reset states. Keep incomplete functionality visibly unavailable.
+7. Validate according to the checklist below, including the Builder-style visual verification gate for applicable standalone apps. Record the entry point, checks, and limitations in the app README and in the inventory in this file.
+8. Explain what changed and how to open it. Do not create a ZIP or deploy by default when working-copy changes are the requested result.
 
 ## Update an existing applet
 
@@ -78,15 +80,28 @@ Use checks proportional to the change; do not add tests that merely restate CSS 
 - Exports/dialogs where present: opening/closing, error state, current-state capture, long captions, download behavior, and state preservation.
 - Evidence: distinguish syntax/source checks, mocked behavior checks, real browser checks, and physical-device checks. Missing device access is a limitation to report, not a reason to claim verification.
 
+### App navigation integration and verification
+
+Use the [standard app navigation](STYLE-GUIDE.md#standard-app-navigation) for new regular pages and header migrations. Use Pizza or Parfait as the textbook header reference and Sentence Explorer as an example of the Profile add-on without a textbook label. For a textbook header with Profile, inspect a current My Blog lesson. Check the rendered header: the QR button is injected at runtime and won’t appear in a static HTML comparison.
+
+| Control | Wire it to the shared implementation |
+| --- | --- |
+| Language (required) | Use the shared Language icon and labelled `#language` button and `#language-dialog`; load `shared/i18n.js`, `shared/ui-ja.js` and `shared/language-dialog.js` in the established order. Translate the interface, not the activity’s English model/target text. |
+| QR (required) | Load `shared/qr.js` then `shared/page-qr.js` (with the canonical public `data-app-path`) and `shared/page-qr.css`. The script inserts the trigger immediately after Language. The QR opens the public app entry only; verify the intended path and note if it is not yet published. |
+| Save & Sync (required) | Use one `#work-file-status` trigger with the canonical status SVG from the asset versioner. Load `shared/work-files.css` and `shared/work-files.js`; use the existing flush/restore integration for any app draft. See [Work files and Save & Sync](#shared-work-files-and-save--sync). Keep this separate from the activity’s Save image, its local draft and optional Profile. |
+| Profile (opt-in) | Add `#home-profile` with the `#home-profile-picture` slot after Save & Sync and follow [Shared Profile integration](#shared-profile-integration) for script/CSS order. No placeholder and no new profile format. |
+
+Before handoff, verify the rendered order and exact button count (one of each required utility, plus Profile only on opt-in pages). Check with and without textbook context, in English/Japanese, at 739/740px, at a narrow phone width and with enlarged text. Check keyboard order, translated accessible names, each modal’s open/Close/Escape and focus return, and that loading or closing a modal does not reset activity work. Exercise QR’s public URL and Save & Sync’s manual path in an isolated browser context; linked-file support is optional and must fall back to manual export/import. For Profile opt-ins also verify avatar/placeholder, preferences, and no changes on cancel. Reuse `tests/check-page-qr.cjs`, `tests/check-work-files-apps-browser.cjs` and, when applicable, `tests/check-profile-browser.cjs`, plus the asset version check. Report browser evidence separately from real iPad/Safari and OS file picker verification.
+
 ### Builder-style visual verification gate
 
 For a new or restyled regular Builder or Builder-style standalone activity, read the [Builder-style activity baseline](STYLE-GUIDE.md#builder-style-activity-baseline) and identify the shared stylesheet/markup owners before editing. Document intentional exceptions in the app README. Compare against a current regular Builder with the same workspace roles, not the homepage, Basic Mode, or a screenshot of an old build.
 
 In a real browser, verify and report each of these with a populated activity in each relevant mode:
 
-- **Navigation:** compare computed font stack, title size/weight/tracking, row padding and height, logo and control targets. Check textbook context at 739/740px, and actual wrapping/focus in both interface languages and with enlarged text.
+- **Navigation:** compare computed font stack, title size/weight/tracking, row padding and height, logo and control targets. Run the [app navigation checks](#app-navigation-integration-and-verification), including textbook context at 739/740px and wrapping/focus in both interface languages and with enlarged text.
 - **App footer and action rows:** force overflow in the activity and independently in each pane. Check the nav and copyright positions before and after scrolling on both tablet and phone. Check that panel headers and action rows stay outside their own scrolling bodies, and do not jump with long feedback, hidden/visible controls, or content changes within the same state.
-- **Target text:** check both the above-stage prompt and the populated Listen text for size, line height, wrapping, English content in both UI languages, and usable audio controls even when collapsed. Check an actual long prompt or clue; do not judge from the empty state.
+- **Target text:** verify that short text keeps the initial split, longer text grows Listen, and very long text can fold Create. Check manual reopening, restored Create space after closing Listen and the stacked layout. Run `tests/check-builder-pane-priority-browser.cjs` for the shared behavior. Also check both the above-stage prompt and the populated Listen text for size, line height, wrapping, English content in both UI languages, and usable audio controls even when collapsed. Check an actual long prompt or clue; do not judge from the empty state.
 - **Workspace:** inspect iPad landscape (e.g. 1133×744), iPad portrait (768×1024), short landscape (include ≤380px high), and a narrow phone (320–390px). In each, verify stage proportions, panel alignment and scroll ownership, 44px targets, and reachable last controls without horizontal overflow. Include one enlarged-text run and verify focus/keyboard scrolling.
 - Record the entrypoint, viewports, findings and any exceptions in the app notes. If a browser check can’t run, report it as unverified, not as a source or logic test pass. Physical iPad Safari touch, VoiceOver and audible playback are separate checks.
 
@@ -128,6 +143,7 @@ Deploy only when requested as part of the current work. Identify the destination
 
 ## Decision history
 
+- December 15, 2026: open Listen panes grow with their text and may fold Create to its header in bounded layouts. School Tour keeps its open default.
 - December 10, 2026: approved the Paper Craft Listen collapse trial for regular Builders with a Listen pane. The header stays available and the sentence starts collapsed.
 
 - November 16, 2026: approved the Paper Craft layer-arrow trial for all CreativeBuilder consumers. Replaced TOP with one-step forward/backward controls, shared translations and nine-tool workspace sizing; preserved category boundaries and saved state formats.
@@ -405,9 +421,9 @@ The homepage (`index.html`), My Blog lessons (`myblog/NH1-5/`, `myblog/NH2-4/`, 
 
 Consumers supply the `home-profile` trigger with its `home-profile-picture` slot and dialog accessibility attributes. Load shared controls before profile.css. Load profile.js deferred after i18n/common translations, autosave, avatar config/renderers and achievements; it creates the dialog before DOMContentLoaded, when theme.js binds the picker. Keep theme.js blocking before CSS for saved-theme first paint. The component resolves icons, badges and Edit Selfie from its own script URL so nested app and local-file paths remain valid.
 
-My Blog and Journal use Profile instead of fullscreen; Builder fullscreen behavior remains independent. Successful name saves emit `letseigo:profilechange` on window. BlogPost refreshes its author presentation and Journal re-renders the current page on that event; storage events cover other tabs. Name, avatar, theme and achievements retain separate existing keys, independent of lesson drafts. Opening Profile or editing its settings must not replace writing, photos or layout state.
+Profile is an opt-in app header utility, placed after Save & Sync. It does not replace or move any Builder fullscreen controls. Successful name saves emit `letseigo:profilechange` on window. BlogPost refreshes its author presentation and Journal re-renders the current page on that event; storage events cover other tabs. Name, avatar, theme and achievements retain separate existing keys, independent of lesson drafts. Opening Profile or editing its settings must not replace writing, photos or layout state.
 
-For shared changes, run `node tests/check-profile-browser.cjs` (Playwright, optional CHROME_PATH), checking homepage plus every Blog/Journal consumer, immediate author updates, save/cancel/failure behavior, responsive layouts and file loading. Keep physical iPad/Safari and VoiceOver limitations explicit. Refresh asset hashes with `node scripts/version-builder-assets.cjs` and check with `--check`. When publishing is requested, publish the shared files and all five consumer entrypoints together; local changes do not update the live site until published.
+For shared changes, run `node tests/check-profile-browser.cjs` (Playwright, optional CHROME_PATH), checking homepage plus every Blog/Journal consumer, immediate author updates, save/cancel/failure behavior, responsive layouts and file loading. Keep physical iPad/Safari and VoiceOver limitations explicit. Refresh asset hashes with `node scripts/version-builder-assets.cjs` and check with `--check`. When publishing is requested, publish the shared files and all affected consumer entrypoints together; local changes do not update the live site until published.
 
 ## App page overflow rollout
 
