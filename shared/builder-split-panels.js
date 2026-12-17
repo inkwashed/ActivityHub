@@ -43,7 +43,7 @@ window.BuilderPanePriority=({column,create,options,actions,listen,sentence})=>{
  create.append(toggle);
  const stacked=matchMedia('(max-width:739px),(max-height:380px)');
  let manualCreate=null, collapsed=false, frame=0;
- const height=node=>node?.offsetHeight||0;
+ const height=node=>node?.getBoundingClientRect().height||0;
  const borders=node=>node.offsetHeight-node.clientHeight;
  const pixels=value=>parseFloat(value)||0;
  const setCreateCollapsed=value=>{
@@ -67,7 +67,8 @@ window.BuilderPanePriority=({column,create,options,actions,listen,sentence})=>{
   const available=column.clientHeight-pixels(getComputedStyle(column).rowGap);
   const sentenceStyle=getComputedStyle(sentence);
   const listenChrome=[...listenPanel.children].filter(node=>node!==sentence).reduce((sum,node)=>sum+height(node),borders(listenPanel));
-  const wanted=listenChrome+height(content)+pixels(sentenceStyle.paddingTop)+pixels(sentenceStyle.paddingBottom);
+  // Round up after measuring so fractional line heights fit in the scroll pane.
+  const wanted=Math.ceil(listenChrome+height(content)+pixels(sentenceStyle.paddingTop)+pixels(sentenceStyle.paddingBottom));
   const createHeader=height(create)+borders(createPanel);
   // Cache the action row while visible. It is removed from layout when collapsed.
   if(!collapsed)actionHeight=height(actions);

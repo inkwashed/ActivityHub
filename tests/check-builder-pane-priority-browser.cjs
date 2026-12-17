@@ -30,6 +30,17 @@ const path=require('node:path');
    await content.evaluate(el=>el.textContent='Go straight.');
    await page.waitForFunction(()=>document.querySelector('.builder-create-toggle').getAttribute('aria-expanded')==='true');
    const before=await pane.evaluate(el=>el.clientHeight);
+   if(app==='my-town'){
+    await content.evaluate(el=>{el.style.minHeight='173.375px';});
+    await page.waitForFunction(before=>document.querySelector('.builder-listen-content').parentElement.clientHeight>before,before);
+    assert.ok(await pane.evaluate(el=>{
+     const style=getComputedStyle(el);
+     const required=el.firstElementChild.getBoundingClientRect().height+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+     return el.getBoundingClientRect().height>=required;
+    }),'Listen fits fractional-height route steps when Create has room');
+    await content.evaluate(el=>{el.style.minHeight='';});
+    await page.waitForFunction(before=>document.querySelector('.builder-listen-content').parentElement.clientHeight===before,before);
+   }
    await content.evaluate(el=>el.textContent=('Go straight and turn left at the next corner. ').repeat(5));
    await page.waitForFunction(before=>document.querySelector('.builder-listen-content').parentElement.clientHeight>before,before);
    const middle=await pane.evaluate(el=>el.clientHeight);

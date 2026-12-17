@@ -1,11 +1,11 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 class El{
  constructor(){this.children=[];this.style={setProperty(){}};this.attrs={};this.dataset={};this.classList={toggle(){},remove(){}};this.listeners={};this.textContent='';}
- append(x){this.children.push(x)}setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}addEventListener(k,f){this.listeners[k]=f}querySelector(){return null}showModal(){this.open=true}close(){this.open=false;this.listeners.close?.()}focus(){this.focused=true}
+ append(...nodes){this.children.push(...nodes)}replaceChildren(...nodes){this.children=nodes}setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}addEventListener(k,f){this.listeners[k]=f}querySelector(){return null}showModal(){this.open=true}close(){this.open=false;this.listeners.close?.()}focus(){this.focused=true}
 }
 const els=new Map(),get=s=>{if(!els.has(s))els.set(s,new El());return els.get(s)};
 let lang='en',writes=0,stored,session;
-const context={window:{addEventListener(){},ActivityHubI18n:{t:s=>lang==='ja'?({'Street':'交差点','North side of tracks':'線路の北側','Empty block':'空き区画'}[s]||s):s}},document:{querySelector:get,createElement:()=>new El(),addEventListener(){},body:new El()},console:{error(){}},queueMicrotask:f=>f()};
+const context={window:{addEventListener(){},ActivityHubI18n:{t:s=>lang==='ja'?({'Street':'交差点','North side of tracks':'線路の北側','Empty block':'空き区画'}[s]||s):s}},document:{querySelector:get,createElement:()=>new El(),createElementNS:()=>new El(),addEventListener(){},body:new El()},console:{error(){}},queueMicrotask:f=>f()};
 context.window.FoodBuilder={prototype:{setSentence(text){get('#sentence').textContent=text}}};context.window.BuilderPhoto=()=>{};
 context.window.ActivityAutosave={connect(id,adapter){session=adapter;return {flush(){if(adapter.canSave()){stored=JSON.stringify(adapter.capture());writes++}}}}};
 vm.createContext(context);for(const f of ['apps/my-town/model.js','apps/my-town/art.js','shared/builder-autosave.js','apps/my-town/app.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context);
@@ -85,6 +85,13 @@ assert(!get('#sentence').textContent.includes('Cross the bridge.'));
 get('#advanced-mode').onchange({target:{checked:true}});assert.match(get('#sentence').textContent,/Cross the bridge/);assert.equal(JSON.parse(stored).hard,true);
 const hardDraft=JSON.parse(stored);get('#advanced-mode').onchange({target:{checked:false}});assert(!get('#sentence').textContent.includes('Cross the bridge.'));assert.deepEqual(JSON.parse(stored).route,hardDraft.route);
 session.restore(hardDraft);assert.equal(get('#advanced-mode').checked,true);assert.match(get('#sentence').textContent,/Cross the bridge/);
+const steps=get('#town-route-directions').children.map(step=>step.children[0].children);
+assert.deepEqual(steps.map(([,label])=>label.textContent),['Go straight for two blocks.','Cross the bridge.','Go straight for one block.']);
+assert.ok(steps.every(([icon])=>icon.attrs['aria-hidden']==='true'&&icon.children[0].attrs.d));
+assert.equal(get('#sentence').hidden,true);
+get('#route-mode').onchange({target:{checked:false}});
+assert.equal(get('#town-route-directions').hidden,true);
+assert.equal(get('#sentence').hidden,false);
 console.log('PASS My Town EASY/HARD updates route output without changing route, persists and restores difficulty.');
 
 const endpointTown=context.window.TownModel.initial();

@@ -33,6 +33,7 @@
 .ah-builder #builder.builder-split-panels .builder-options-scroll>*{flex-shrink:0}
 
 /* These also apply to standalone Builder-style apps that mount the shared controls. */
+.builder-sentence-scroll{font-size:1.2rem;line-height:1.4}
 .builder-listen-content{display:flow-root}
 .builder-create-toggle{flex:0 0 44px}
 .builder-create-toggle[aria-expanded="false"] svg{transform:rotate(180deg)}

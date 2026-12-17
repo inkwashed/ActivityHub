@@ -235,7 +235,7 @@
     get('clear-route').hidden = !playing || !(endpoints.A || endpoints.B);
     get('explore-actions').hidden = playing && !(endpoints.A || endpoints.B);
     routeMap.toggleAttribute('hidden', !playing);
-    document.querySelector('.listen-panel').hidden = playing;
+    get('route-listen').hidden = !playing;
     if (!playing) return;
     for (const button of routeSlots) {
       const slot = button.dataset.slot;
@@ -251,8 +251,12 @@
     }
     route = SchoolTourRoute.pathBetween(routeNodes, endpoints.A?.id, endpoints.B?.id);
     const directions = SchoolTourRoute.directions(route, endpoints.B?.label);
-    get('route-status').textContent = directions.length ? '' : t('Choose two different rooms.');
-    get('route-directions').replaceChildren(...directions.map(({ icon, text }) => {
+    const status = get('route-status');
+    const list = get('route-directions');
+    status.hidden = directions.length > 0;
+    status.textContent = directions.length ? '' : t('Choose a slot, then tap a room on the map.');
+    list.hidden = !directions.length;
+    list.replaceChildren(...directions.map(({ icon, text }) => {
       const step = document.createElement('li');
       const content = document.createElement('span');
       content.className = 'route-step';
@@ -351,6 +355,7 @@
     if (playMode.checked) {
       learnView = mode;
       mode = 'play';
+      setListenCollapsed(false);
     } else {
       mode = learnView;
     }

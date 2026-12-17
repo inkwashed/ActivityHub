@@ -126,7 +126,8 @@
  .my-restaurant #builder[data-mode="serve"] #received-menu-actions{margin:8px}
 }
 #listen-header{justify-content:flex-start}
-#order-sentence{font-size:var(--output-font-size,21px);line-height:1.4;margin:0;overflow-wrap:anywhere}
+#order-sentence{margin:0;overflow-wrap:anywhere}
+.restaurant-basic #order-sentence{font-size:21px;line-height:1.4}
 #listen-empty{margin:0;color:var(--ah-muted)}
 
 .restaurant-basic-help{margin-bottom:12px}.restaurant-basic-help summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:bold}.restaurant-basic-help p{font-size:14px}

@@ -64,19 +64,35 @@
   const cross=dx*oy-dy*ox;
   return Math.abs(cross)===.5?(cross>0?'right':'left'):null;
  }
- function directions(state,includeCrossings=true){
-
-  let h=state.facing,run=0,result=[];
-  const flush=()=>{if(run)result.push(`Go straight for ${numbers[run]||run} ${run===1?'block':'blocks'}.`);run=0};
-  for(let i=1;i<state.route.length;i++){
-   const next=heading(state.route[i-1],state.route[i]),turn=(next-h+4)%4;
-   if(turn){flush();result.push(turn===1?'Turn right.':'Turn left.');h=next;}
-   if(track(state.route[i-1],state.route[i])){if(includeCrossings){flush();result.push('Cross the tracks.');}}else if(bridge(state.route[i-1],state.route[i])){if(includeCrossings){flush();result.push('Cross the bridge.');}}else run++;
+ function directionSteps(state,includeCrossings=true){
+  let facing=state.facing,run=0;
+  const steps=[];
+  function finishStraightRun(){
+   if(!run)return;
+   steps.push({icon:'straight',text:`Go straight for ${numbers[run]||run} ${run===1?'block':'blocks'}.`});
+   run=0;
   }
-  flush();const arrival=side(state.route,state.destination,state.facing,state.blocks);
-  if(arrival)result.push(`You can see it on your ${arrival}.`);
-  return result.join(' ');
+  for(let i=1;i<state.route.length;i++){
+   const from=state.route[i-1],to=state.route[i];
+   const next=heading(from,to),turn=(next-facing+4)%4;
+   if(turn){
+    finishStraightRun();
+    steps.push(turn===1?{icon:'turn-right',text:'Turn right.'}:{icon:'turn-left',text:'Turn left.'});
+    facing=next;
+   }
+   const crossing=track(from,to)?'tracks':bridge(from,to)?'bridge':null;
+   if(!crossing)run++;
+   else if(includeCrossings){
+    finishStraightRun();
+    steps.push({icon:crossing,text:`Cross the ${crossing}.`});
+   }
+  }
+  finishStraightRun();
+  const arrival=side(state.route,state.destination,state.facing,state.blocks);
+  if(arrival)steps.push({icon:`destination-${arrival}`,text:`You can see it on your ${arrival}.`});
+  return steps;
  }
+ const directions=(state,includeCrossings)=>directionSteps(state,includeCrossings).map(step=>step.text).join(' ');
  function inventory(blocks){const counts=new Map();blocks.filter(Boolean).forEach(x=>counts.set(x,(counts.get(x)||0)+1));const phrases=[...counts].map(([x,n])=>n===1?`${/^[aeiou]/.test(x)?'an':'a'} ${x}`:`${n} ${pluralPlace(x)}`);return phrases.length?'We have '+(phrases.length===1?phrases[0]:phrases.slice(0,-1).join(', ')+' and '+phrases.at(-1))+'.':'We have ….';}
  function restore(raw){
   const s=initial();if(!raw||!Array.isArray(raw.blocks)||raw.blocks.length!==12)return s;
@@ -119,5 +135,5 @@
   return best;
  }
 
- window.TownModel={pluralPlace,hitNode,heading,places,initial,defaultStart,selectStart,selectDestination,movePlace,extend,side,directions,inventory,restore,xy,bridge,point,blockRect,railRows,railNode,track,railSpacing,activeNode,mapHeight,shift,nodeCount:40};
+ window.TownModel={pluralPlace,hitNode,heading,places,initial,defaultStart,selectStart,selectDestination,movePlace,extend,side,directionSteps,directions,inventory,restore,xy,bridge,point,blockRect,railRows,railNode,track,railSpacing,activeNode,mapHeight,shift,nodeCount:40};
 })();

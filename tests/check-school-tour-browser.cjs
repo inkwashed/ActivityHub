@@ -211,6 +211,8 @@ async function verify(browser, origin) {
 
     await page.getByRole('switch', { name: 'Play mode' }).check();
     assert.equal(await shown('#route-map'), true);
+    assert.equal(await listenToggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(await listenText.locator('#route-status').isVisible(), true);
     const slotA = page.locator('.route-slot[data-slot="A"]');
     const slotB = page.locator('.route-slot[data-slot="B"]');
     await room('library').click();
@@ -227,7 +229,12 @@ async function verify(browser, origin) {
     assert.match(await page.locator('.route-slot[data-slot="A"][data-filled] img:visible').getAttribute('src'), /art\/library\.webp/);
     assert.match(await page.locator('.route-slot[data-slot="B"][data-filled] img:visible').getAttribute('src'), /art\/principal\.webp/);
     assert.match(await text('#route-directions'), /Go down the stairs/);
+    assert.equal(await listenText.locator('ol#route-directions').isVisible(), true);
     assert.equal(await page.locator('#route-directions li .route-step-icon path[d]').count(), await page.locator('#route-directions li').count());
+    await listenToggle.click();
+    assert.equal(await page.locator('#route-directions').isVisible(), false);
+    await listenToggle.click();
+    assert.equal(await page.locator('#route-directions').isVisible(), true);
     assert.equal(await page.locator('#route-map polyline').count(), 2);
     await slotB.click();
     await room('library').click();

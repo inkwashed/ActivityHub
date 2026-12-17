@@ -14,7 +14,46 @@
   return to<0||to>=12||(Math.abs(delta)===1&&Math.floor(from/4)!==Math.floor(to/4))?null:to;
  }
  const canTrace=()=>state.destination!==null&&(state.startNode!==null||state.route.length>1);
- function sentence(){const text=routeMode?((canTrace()||state.route.length>1?M.directions(state,hard):'')||'Go straight for … blocks.'):M.inventory(state.blocks);window.FoodBuilder.prototype.setSentence.call(voice,text);}
+ const directionIconPaths={
+  straight:'M12 20V4 M6 10l6-6 6 6',
+  'turn-left':'M18 20v-5a6 6 0 0 0-6-6H4 M9 4 4 9l5 5',
+  'turn-right':'M6 20v-5a6 6 0 0 1 6-6h8 M15 4l5 5-5 5',
+  bridge:'M3 16h18 M5 16c0-7 14-7 14 0 M3 20q2-2 4 0t4 0 4 0 4 0l2-1',
+  tracks:'M8 3v18 M16 3v18 M5 6h14 M5 12h14 M5 18h14',
+  'destination-left':'M5 5h7v14H5Z M9 12h.1 M21 12h-6 M18 9l-3 3 3 3',
+  'destination-right':'M12 5h7v14h-7Z M15 12h.1 M3 12h6 M6 9l3 3-3 3'
+ };
+ function renderDirectionStep({icon,text}){
+  const step=document.createElement('li');
+  const content=document.createElement('span');
+  content.className='town-route-step';
+  const graphic=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  graphic.setAttribute('viewBox','0 0 24 24');
+  graphic.setAttribute('aria-hidden','true');
+  graphic.setAttribute('focusable','false');
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',directionIconPaths[icon]);
+  graphic.append(path);
+  const label=document.createElement('span');
+  label.textContent=text;
+  content.append(graphic,label);
+  step.append(content);
+  return step;
+ }
+ let lastDirections;
+ function sentence(){
+  const steps=routeMode&&(canTrace()||state.route.length>1)?M.directionSteps(state,hard):[];
+  const directions=steps.map(step=>step.text).join(' ');
+  const list=$('#town-route-directions');
+  list.hidden=!steps.length;
+  $('#sentence').hidden=!list.hidden;
+  if(directions!==lastDirections){
+   list.replaceChildren(...steps.map(renderDirectionStep));
+   lastDirections=directions;
+  }
+  const text=routeMode?directions||'Go straight for … blocks.':M.inventory(state.blocks);
+  window.FoodBuilder.prototype.setSentence.call(voice,text);
+ }
  function renderEndpoints(){
   const start=$('#route-start'),startArt=$('#route-start-art'),destination=$('#route-destination');
   const place=state.blocks[state.destination],hasStart=state.startNode!==null;

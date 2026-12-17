@@ -3,7 +3,6 @@ ActivityHubI18n.register({
   'Play mode': 'プレイモード',
   'Give directions': '道案内をしよう',
   'Choose a slot, then tap a room on the map.': 'AかBを選んで、地図の部屋をタップしよう。',
-  'Choose two different rooms.': 'ちがう部屋を２つ選ぼう。',
   Start: '出発',
   Destination: '行き先',
   'Clear route': 'ルートを消す',
