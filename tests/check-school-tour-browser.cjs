@@ -67,6 +67,13 @@ function verifyLocalFiles() {
   assert.deepEqual(Array.from(rooms, room => room.clue), Array.from(rooms, room => room.model[1]));
   assert.ok(rooms.every(room => room.model[1].includes(room.phrase)));
   const assets = rooms.flatMap(room => [room.art, ...Object.values(room.audio)]);
+  const manifest = JSON.parse(readFileSync(local('audio-manifest.json'), 'utf8'));
+  const known = new Set([...assets, targetAudio].map(path => path.split('?')[0]));
+  for (const clip of manifest) {
+    const path = `audio/${clip.file}`;
+    assert.equal(createHash('sha256').update(readFileSync(local(path))).digest('hex'), clip.sha256);
+    if (!known.has(path)) assets.push(`${path}?v=${sandbox.window.SchoolTour.mediaVersion}`);
+  }
   const urls = Array.from([...assets, targetAudio], local).sort((a, b) => a.pathname < b.pathname ? -1 : 1);
   const hash = createHash('sha256');
   for (const url of urls) hash.update(readFileSync(url));

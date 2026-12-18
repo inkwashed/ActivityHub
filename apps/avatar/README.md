@@ -12,8 +12,22 @@ The active app uses user-authored SVG parts: Regular, Round and Slim faces; Chee
 - `svg-parts.js`: embedded SVG markup used for both direct-file opening and export.
 - `svg-art.js`: layer composition and recoloring.
 - `icon.svg`: static render of `renderAvatar(AvatarConfig.defaults)` from the current catalog and SVG renderer, shared by the app header and favicon. Regenerate when the default artwork changes and refresh both icon cache hashes in `index.html`.
-- `tracing-templates/hair-curly.svg`: retained user editing copy.
-- `tracing-templates/bob-fitted/`: current front/back bitmap references, placement instructions and preview against all three actual SVG heads. Bob is not yet integrated into the app.
+
+## Hair references and working files
+
+The editor offers Tousled, Curly, Short center part, Long with bangs and a no-hair option. Two more styles have tracing references ready for further work.
+
+- **Bob.** [Compare the fitted layers on all three heads](tracing-templates/bob-fitted/preview.html) and see the [placement notes](tracing-templates/bob-fitted/README.txt). The original single-piece [bob bitmap](tracing-templates/hair-bob-original.bmp) is also available for a manual split.
+- **Wavy Half-Up.** Use the [front layer with both tendrils](tracing-templates/wavy-half-up/wavy-half-up-front.bmp) and [back layer with the long waves](tracing-templates/wavy-half-up/wavy-half-up-back.bmp). Keep both 1254 × 1254 canvases aligned to the full page. The [ear-opening version](tracing-templates/hair-wavy-half-up-ear-openings.bmp) and [original bitmap](tracing-templates/hair-wavy-half-up.bmp) are earlier single-layer references.
+
+### Inkscape tracing settings
+
+In **Trace Bitmap → Multicolor → Colors**, start with **Speckles 10**, **Smooth corners 1.00** and **Optimize 5.00**. For Wavy Half-Up, use **5 scans for the front** and **4 for the back**, counting green as one color.
+
+- Checking **Smooth** gave a slightly better starting point on the back layer.
+- Leave **Remove background** unchecked. Automatic removal gave inconsistent results, so delete the green paths manually after tracing.
+
+`tracing-templates/` also holds the editable Inkscape files and earlier SVG drafts. The three head PNGs in `svg-assets/` are alignment guides. The editor, Basic Mode and profile previews all use the embedded SVG parts.
 
 ## Updating artwork
 

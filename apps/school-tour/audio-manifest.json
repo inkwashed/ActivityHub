@@ -1,0 +1,579 @@
+[
+  {
+    "file": "art-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We can paint pictures.",
+    "sha256": "ffa76a7fdf385717fd5ca0acdac057f23e5c6d34aa9784a46b07941a6faf4a85",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "art-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the arts and crafts room. We can paint pictures.",
+    "sha256": "ace4ae4ae9f8d26f1c061467a81620a5f8194381f6bb3c689c0d17384f7d1057",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "art-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "arts and crafts room",
+    "sha256": "12a79144a5937a82313e6b814c494a2360e667d715fb251b9b6c93936ad1dd0a",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "art-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "paint pictures",
+    "sha256": "9ee4ed9e7f4e1e91c6f35271e8ce8944a77547ea0d4c54398642daca8ff358db",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "classroom-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We study with our class.",
+    "sha256": "89cf527358c5bb57cd6959ff1c4392e942ef3079f1b42a68e8be1880041f0d97",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "classroom-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the classroom. We study with our class.",
+    "sha256": "9bb793d923515e7b292bb8e0ac3988c90cf94d3ee44d20efc923b8de4328e29d",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "classroom-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "classroom",
+    "sha256": "0f23aee10a096d43ad0f27e2c251357b921aa6175502e5043935464a25099e39",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "classroom-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "study with our class",
+    "sha256": "9f1b760ef467dae1e9c75128ea5e37a2fad95e6f06d794e1972a51024b966e4d",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "computer-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We can use computers.",
+    "sha256": "ef8263d53f55140943a17980ab0c7aca6dea976d522fed55ecb618b48bb58031",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "computer-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the computer room. We can use computers.",
+    "sha256": "3d3a653fd2a23ab84216ac30900b6bf1c7b9b26427fbbf603b5a842ab7b475f6",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "computer-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "computer room",
+    "sha256": "8e4eac191b9c2a8b1923b179669cebbe474a9e647f6e346246bdd9b4ab805510",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "computer-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "use computers",
+    "sha256": "68ef6085824a87a7e2d96a5fa1df72fa0c1c7f82ad3c0f85c94f8753038356b4",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "cooking-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We can cook food.",
+    "sha256": "a9b91b3c1f5c38873f77fc265c1e97ff2b253e298a5a286be920b29ba89e4ff0",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "cooking-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the cooking room. We can cook food.",
+    "sha256": "f59fca82cf55e47803844af54d07af82ce0b8e21e138535e83927db22ab9ae24",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "cooking-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "cooking room",
+    "sha256": "4830466bd69dcf10be25e182a25fb06a84ac4a98afbe6a1ab799198bf05536ab",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "cooking-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "cook food",
+    "sha256": "b481d9e4414af28e5563e88e0dd350699ab5569b3f56cd26b4bbb42b822b215a",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "entrance-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We change our shoes here.",
+    "sha256": "fa1b96f6bef0864779c3dc8d28a15efce65e24f9ec3c3b91f7a890a5c2091a4f",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "entrance-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the entrance. We change our shoes here.",
+    "sha256": "7286872d4d039c4e2be941b436e54237629ab13336ee0e9ed5217b41da25f412",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "entrance-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "entrance",
+    "sha256": "1fd4b1a8e69aba5026b12d36cc44368649936c1dced556d91259df8da869e67c",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "entrance-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "change our shoes",
+    "sha256": "7222730e49434877519c1d965fb14e1708553e49cee8f18dce36b15423cd20b7",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "gym-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We can play basketball.",
+    "sha256": "d1bcb2cbbd4d4869c1a6b8742711b4c753da949d02aa4a76cc470ddbdb7dec98",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "gym-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the gym. We can play basketball.",
+    "sha256": "12cdb459a55d7df873be25764c40c69745594bed503aba89ce67114fc120bd0d",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "gym-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "gym",
+    "sha256": "bdf492c35e61e0c8c655dbb8495a8e5924cd6baf53f7fc844b0a00d90fe429b2",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "gym-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "play basketball",
+    "sha256": "892b1aa1ca835ee97329d357f779b8dc61ddbb4b4e84c729987ab8456e2c9308",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "library-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We can read books.",
+    "sha256": "800618bcf382f68cff8231802e6a732a69eadc03382622a11b8f07665655eb92",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "library-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the library. We can read books.",
+    "sha256": "d1508a44e2027a89e658078de32661a1ebb447a99b389e3d01f385a3ff55d296",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "library-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "library",
+    "sha256": "3dfe7b657a37e023ab76f621fe8234cda3c2a38b15c2c3d5ee8f78d80a19369f",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "library-phrase.mp3",
+    "batch": "school-tour-read-books-20261217",
+    "text": "read books",
+    "sha256": "f56da2668c90af8635642530a82b0c9b12eb2cf9aab1423ed1d2b667dd26b8e1",
+    "review": "approved",
+    "reviewNote": "Explicit present-tense /ri\u02d0d/ correction approved after listening.",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "lunch-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We can eat lunch here.",
+    "sha256": "bf039abb9c21ffabd7e728f70f569ea80999bf583701197755db1087d33b40ac",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "lunch-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the lunch room. We can eat lunch here.",
+    "sha256": "95d512ae94b71283a442f5f6f18cb67c5bf49da3be600898be65b85035f68d5a",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "lunch-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "lunch room",
+    "sha256": "7e0315031e27229b3f1b7fcda94e55402d328e17c0f2850bf05e8f5948f8bfa7",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "lunch-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "eat lunch",
+    "sha256": "e6ff036c6eb75a5fac042415601ce0b84b4e3bf2123028402c143e3b06501edc",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "music-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We can play the piano.",
+    "sha256": "bc8dbca8ab49a3942f5b4396d4adb94c13e9987ab0dfe3ae0db1193f27fdf80b",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "music-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the music room. We can play the piano.",
+    "sha256": "23f0eca726467f36fd50c7481e600ee398ac22d4b33647024e9409f75374b42c",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "music-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "music room",
+    "sha256": "751f5d6f182924c0bc6bd01265b5493d61cf20ee1b2fa503ac46b726d1be5f17",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "music-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "play the piano",
+    "sha256": "914e903048b1846b2eea28192e4b2fed31c520890720e5cd6581ece596ce16eb",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "nurse-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We can rest here when we feel sick.",
+    "sha256": "e5d7dfc02c9bc552c2b282db7b0df50f8ea17c67132cbd6cf858bf6c4f87b320",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "nurse-model.mp3",
+    "batch": "school-tour-short-office-models",
+    "text": "This is the nurse\u2019s office. We can rest here when we feel sick.",
+    "sha256": "92aee9928fe38d6e969d0935341b5ca24a73713c1542dde186d9ac465bcbda0f",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "nurse-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "nurse\u2019s office",
+    "sha256": "15dfe66b449f8b65f52d75d60c1c1686ebbab12621654fb284db387d2d5d70d3",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "nurse-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "feel sick",
+    "sha256": "80f1712c341b00abb950061704767df830dca2a45c5704afe9a3853cbee46128",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "office-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "School staff help visitors here.",
+    "sha256": "4917c71e5a5bdbe5c796fac27b2533f3696cecbd9c2748b57bed6b4f3b7b08cc",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "office-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the school office. School staff help visitors here.",
+    "sha256": "4a4032f2bf2b29b04b176933dfd54c5631c8cc72660b7c4e268e71d0cb24b4ce",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "office-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "school office",
+    "sha256": "37029a6493198be34918ce2d777bd128dc562741dc34fde664c6a03ab56784f9",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "office-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "help visitors",
+    "sha256": "2dc5c94b9a7b2d8eefbfaaa17bbbdf06d39a383eb3e188da1f873d66166612e8",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "playground-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We can play outside.",
+    "sha256": "f25430d15d29a94f4d947062a5af09945b0f9a91ce2e029e66e09570c4e0f1e8",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "playground-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the playground. We can play outside.",
+    "sha256": "7698505a584f2403d2d495f500514783f7344c99ca3c09f5c0000dbed195680d",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "playground-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "playground",
+    "sha256": "08b6909860032f4d89b2aea049e802d18d49cac6d74d4cb1fbcda3d79d82b8d1",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "playground-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "play outside",
+    "sha256": "4936032bce0712e27e4fb6aad13128384fcefdcd7f1649efe9b9291afdb46c72",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "principal-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "Our principal meets visitors here.",
+    "sha256": "bff5ea78cc06ba62ad758ecfa45b58d0d1dadb65fe81a35d3880ea5f1549b0a9",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "principal-model.mp3",
+    "batch": "school-tour-short-office-models",
+    "text": "This is the principal\u2019s office. Our principal meets visitors here.",
+    "sha256": "71e54268884e37c9601a182e2f3f34105abacfb196277796c48858dee7234e16",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "principal-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "principal\u2019s office",
+    "sha256": "d8dc04c4d7b8c5c46a4fc355a3a57511c408f2ccaf186e6b9b541b47590ff158",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "principal-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "meets visitors",
+    "sha256": "5ffd86326711f6ecceae03a35ad1059f717ae2f0d470ab71861cfa33ea6f6248",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "restroom-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We can wash our hands here.",
+    "sha256": "dfa8c925dcfed698efdf650b6582fc985e5a94daea54839382739247ad0efa70",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "restroom-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the restroom. We can wash our hands here.",
+    "sha256": "92f039e4c9b1c9f205e9e7698c05fce4b21e0c64e3c9a431e20e0f23be01943c",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "restroom-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "restroom",
+    "sha256": "3a568231ca6b6b088fa6685e63f7857e56cff48956dc1a1b09c19ac3064fc7f6",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "restroom-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "wash our hands",
+    "sha256": "23b281c7e080fd72b59ed2efbb1825c200b97b39d716a95a21e49c549f2c308e",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "science-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "We can do experiments.",
+    "sha256": "ee7ae17044cb8c3937ff4746cddbdd08747309414ec599b45e165856c770deae",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "science-model.mp3",
+    "batch": "school-tour-preview-20261120",
+    "text": "This is the science room. We can do experiments.",
+    "sha256": "5f6af09d3cbcefcb20507f3704df83d4eb20d3c30fd57b09debfac5964731c7f",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "science-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "science room",
+    "sha256": "c4eccaf270fedc1d9b6ac776b0398c9e1a3f1f5e4209ed3f475f3890e1d50cdd",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "science-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "do experiments",
+    "sha256": "47854226634ba0956b587840b621bc42349e3f8cc8d134cd89611c357e9dbb47",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "target.mp3",
+    "batch": "school-tour-target",
+    "text": "This is my favorite place.",
+    "sha256": "f3bc03367b81549244ff42598508e61fc8def1e0e995d118a85ee7269fb410de",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "teachers-clue.mp3",
+    "batch": "school-tour-matching-clues",
+    "text": "Teachers work at their desks here.",
+    "sha256": "3caef6f5bbc3a54d2205e218252cdbbb69df72182dbce1d80bd5aedcd5d37f59",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "teachers-model.mp3",
+    "batch": "school-tour-teachers-office-20261120",
+    "text": "This is the teachers\u2019 office. Teachers work at their desks here.",
+    "sha256": "da477bb3c505fed59b487ba1ff2eeef08132faaf0869db5135161cc2c7b03601",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "teachers-name.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "teachers\u2019 office",
+    "sha256": "9fe13cb3ee98adaef5e2f2dfdba92ebe5eaa4790e9c96d953bf32cfa3bf75e88",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "teachers-phrase.mp3",
+    "batch": "school-tour-vocabulary",
+    "text": "work at their desks",
+    "sha256": "efd87a38698bf9341480b26ea53d05313a1c0c82445851d8ccc93dbf31a4b80a",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "go-straight.mp3",
+    "batch": "school-tour-routes-20261217",
+    "text": "Go straight.",
+    "sha256": "08b686ce7a2a3026b575bdd135a641331427e1f4a45c2f8ca5a752f068539562",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "go-up-the-stairs.mp3",
+    "batch": "school-tour-routes-20261217",
+    "text": "Go up the stairs.",
+    "sha256": "536928b87948bff67b4703fb4b8772badd2d209a25f8b46ce24813d1b64f2ba1",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "go-down-the-stairs.mp3",
+    "batch": "school-tour-routes-20261217",
+    "text": "Go down the stairs.",
+    "sha256": "14c36116120f448b6c0297aaccd4776b2b213179bc7ce1092e1b72276947ee4c",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "route-the.mp3",
+    "batch": "school-tour-routes-20261217",
+    "text": "the",
+    "sha256": "e7d57673c6158a1d724c39529de34652c8a9c44a189edd6f26aa23e2e91e3878",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "is-on-your-left.mp3",
+    "batch": "school-tour-routes-20261217",
+    "text": "is on your left.",
+    "sha256": "0df00e93d27fa21c76a0df3e3dc05bfeb15bdfb997ae982c79b4b81474818f00",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "is-on-your-right.mp3",
+    "batch": "school-tour-routes-20261217",
+    "text": "is on your right.",
+    "sha256": "af4f60c499b53cfb2b93e37c860fc6164f13ddeee39babca1f769fd513a221cd",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  },
+  {
+    "file": "is-straight-ahead.mp3",
+    "batch": "school-tour-routes-20261217",
+    "text": "is straight ahead.",
+    "sha256": "fced3fbd4cb93dc78b59d055c001bc194b7e4185912967b5742bb85a4a354223",
+    "review": "approved",
+    "approvedOn": "2026-12-17"
+  }
+]

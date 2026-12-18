@@ -51,6 +51,28 @@
   let feedback = '';
   let requestedAudio = 0;
 
+  class RoutePronunciation extends BuilderPronunciation {
+    recording(text) { return SchoolTourRouteAudio.resolve(text); }
+    speak(text, status, browserOnly) {
+      player.pause();
+      requestedAudio++;
+      get('audio-status').textContent = '';
+      super.speak(text, status, browserOnly);
+    }
+  }
+  const routeSpeaker = new RoutePronunciation(get('route-directions'));
+  get('listen-title').after(routeSpeaker.button);
+  routeSpeaker.button.id = 'route-audio';
+  const labelRouteAudio = () => {
+    routeSpeaker.labels();
+    const label = `${t('Listen')}: ${t('Give directions')}`;
+    routeSpeaker.button.setAttribute('aria-label', label);
+    routeSpeaker.button.title = label;
+    routeSpeaker.button.hidden = mode !== 'play';
+    routeSpeaker.button.disabled = !route.length;
+  };
+  document.addEventListener('activityhub:languagechange', labelRouteAudio);
+
   const currentQuestion = () => round[questionIndex];
   const currentDetail = () => mode === 'learn' ? selected : mode === 'quiz' && solved && !finished ? currentQuestion() : null;
 
@@ -95,6 +117,8 @@
   function stopAudio() {
     requestedAudio++;
     player.pause();
+    player.onerror = null;
+    routeSpeaker.stop();
     get('audio-status').textContent = '';
   }
 
@@ -103,9 +127,16 @@
     stopAudio();
     const request = requestedAudio;
     player.src = clip;
-    player.play().catch(() => {
-      if (request === requestedAudio) get('audio-status').textContent = t('Audio is unavailable.');
-    });
+    const fallback = () => {
+      if (request !== requestedAudio) return;
+      const room = rooms.find(room => Object.values(room.audio).includes(clip));
+      const kind = room && Object.keys(room.audio).find(kind => room.audio[kind] === clip);
+      const text = clip === targetAudio ? targetSentence.textContent : kind === 'model' ? room.model.join(' ') : kind === 'name' ? room.label : room?.[kind];
+      if (text) routeSpeaker.speak(text, undefined, true);
+      else get('audio-status').textContent = t('Audio is unavailable.');
+    };
+    player.onerror = fallback;
+    try { player.play().catch(fallback); } catch { fallback(); }
   }
 
   function renderMap() {
@@ -236,6 +267,7 @@
     get('explore-actions').hidden = playing && !(endpoints.A || endpoints.B);
     routeMap.toggleAttribute('hidden', !playing);
     get('route-listen').hidden = !playing;
+    labelRouteAudio();
     if (!playing) return;
     for (const button of routeSlots) {
       const slot = button.dataset.slot;
@@ -268,6 +300,7 @@
       step.append(content);
       return step;
     }));
+    labelRouteAudio();
     drawRoute();
   }
 
@@ -299,6 +332,7 @@
 
   function choose(room) {
     if (mode === 'play') {
+      stopAudio();
       const other = activeSlot === 'A' ? 'B' : 'A';
       if (endpoints[other] === room) {
         endpoints[other] = endpoints[activeSlot];
@@ -369,6 +403,7 @@
     });
   }
   get('clear-route').addEventListener('click', () => {
+    stopAudio();
     endpoints.A = endpoints.B = null;
     activeSlot = 'A';
     renderMap();

@@ -1,6 +1,6 @@
 // Map rows list room IDs from left to right. All lesson language stays in English.
 window.SchoolTour = (() => {
-  const mediaVersion = 'a01499cded08';
+  const mediaVersion = '6902480aebe2';
   const asset = path => `${path}?v=${mediaVersion}`;
   const mapRows = [
     ['science', 'cooking', 'computer', 'music'],
@@ -35,5 +35,5 @@ window.SchoolTour = (() => {
       phrase: asset(`audio/${id}-phrase.mp3`)
     }
   }));
-  return { mapRows, rooms, targetAudio: asset('audio/target.mp3') };
+  return { mediaVersion, mapRows, rooms, targetAudio: asset('audio/target.mp3') };
 })();
