@@ -8,10 +8,28 @@ The active app uses user-authored SVG parts: Regular, Round and Slim faces; Chee
 
 - `index.html`, `styles.css`, `app.js`: interface and state, using shared controls.
 - `config.js`, `ui-ja.js`: choices, defaults, palettes and translations.
-- `svg-assets/`: original supplied SVG sources. `01-face-neck.svg` is Regular; named Round/Slim files are alternatives. `06-hair.svg` is Tousled; `hair-curly.svg` is Curly; `hair-short-center-part.svg` is Short center part.
+- [`svg-assets/`](svg-assets/): approved source artwork and matching face alignment guides. See [Artwork filenames](#artwork-filenames) for the original names and saved choices.
 - `svg-parts.js`: embedded SVG markup used for both direct-file opening and export.
 - `svg-art.js`: layer composition and recoloring.
 - `icon.svg`: static render of `renderAvatar(AvatarConfig.defaults)` from the current catalog and SVG renderer, shared by the app header and favicon. Regenerate when the default artwork changes and refresh both icon cache hashes in `index.html`.
+
+## Artwork filenames
+
+Use lowercase, hyphenated names starting with the category (`face`, `eyes`, `nose`, `mouth`, `hair` or `clothes`). Name each option by its appearance so the files sort together even if the menu order changes. Face sources include the neck and shoulders. Their PNG guides share the same filename stem.
+
+| Current source | Previous filename | Saved choice | Embedded artwork key |
+| --- | --- | --- | --- |
+| [face-neck-regular.svg](svg-assets/face-neck-regular.svg) · [PNG guide](svg-assets/face-neck-regular.png) | `01-face-neck.svg` / `01-face-neck.png` | `classic` | `face` |
+| [clothes-t-shirt.svg](svg-assets/clothes-t-shirt.svg) | `02-clothes.svg` | `tee` | `clothes` |
+| [eyes-cheerful.svg](svg-assets/eyes-cheerful.svg) | `03-eyes-brows.svg` | `cheerful` | `eyes` |
+| [nose-small.svg](svg-assets/nose-small.svg) | `04-nose.svg` | `small` | `nose` |
+| [mouth-open-smile.svg](svg-assets/mouth-open-smile.svg) | `05-mouth.svg` | `smile` | `mouth` |
+| [hair-tousled.svg](svg-assets/hair-tousled.svg) | `06-hair.svg` | `tousled` | `hair` |
+| [hair-long-bangs.svg](svg-assets/hair-long-bangs.svg) | `hair-long-bangs-front-back.svg` | `longBangs` | `hairLongBangsFront`, `hairLongBangsBack` |
+
+For a layered hairstyle, use one name for a combined SVG (for example, `hair-wavy-half-up.svg`). If the artwork arrives in separate files, append `-front` and `-back` before the extension. Keep both layers under one saved hairstyle choice. Working files in `tracing-templates/` can keep their original names.
+
+Saved avatars and Teacher Tools transfers use the choice IDs in `config.js`. Keep those IDs stable when renaming artwork. The editor, Basic Mode and Profile render the embedded parts in `svg-parts.js` through `svg-art.js`. Renaming a source file alone requires no change to those keys.
 
 ## Hair references and working files
 
@@ -26,8 +44,6 @@ In **Trace Bitmap → Multicolor → Colors**, start with **Speckles 10**, **Smo
 
 - Checking **Smooth** gave a slightly better starting point on the back layer.
 - Leave **Remove background** unchecked. Automatic removal gave inconsistent results, so delete the green paths manually after tracing.
-
-`tracing-templates/` also holds the editable Inkscape files and earlier SVG drafts. The three head PNGs in `svg-assets/` are alignment guides. The editor, Basic Mode and profile previews all use the embedded SVG parts.
 
 ## Updating artwork
 
@@ -45,7 +61,7 @@ Superseded PNG prototypes, rejected artwork, duplicate exports and older tracing
 
 ## Hair layering
 
-Long with bangs uses `svg-assets/hair-long-bangs-front-back.svg`: g210 is back-right, g202 back-left, and g203 front. Preserve group geometry when rebuilding the embedded parts. Rendering order is background → back hair → face/body → clothes → eyes/nose/mouth → front hair → accessories (reserved). Both hair sections share the existing hair palette.
+Long with bangs uses [hair-long-bangs.svg](svg-assets/hair-long-bangs.svg). The back-right group is `g210`, back-left is `g202`, and front is `g203`. Preserve group geometry when rebuilding the embedded parts. Rendering order is background → back hair → face/body → clothes → eyes/nose/mouth → front hair → accessories (reserved). Both hair sections share the existing hair palette.
 
 ## Mouth artwork
 
